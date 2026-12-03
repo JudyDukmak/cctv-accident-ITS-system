@@ -1,0 +1,1114 @@
+{
+ "plan_sha256": "5e780e0982b2815d078e60e9b81d8ccaebaab021dc9309cb5545e4145dcfb99a",
+ "models": {
+  "motion_track": {
+   "n": 755,
+   "accuracy": 0.35496688741721855,
+   "macro_accuracy": 0.33258567782992826,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.3275862068965517,
+    "rear-end": 0.5451263537906137,
+    "t-bone": 0.24456521739130435,
+    "sideswipe": 0.08411214953271028,
+    "single": 0.46153846153846156
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     57,
+     54,
+     18,
+     8,
+     37,
+     0
+    ],
+    [
+     24,
+     151,
+     32,
+     18,
+     52,
+     0
+    ],
+    [
+     4,
+     80,
+     45,
+     13,
+     42,
+     0
+    ],
+    [
+     2,
+     69,
+     15,
+     9,
+     12,
+     0
+    ],
+    [
+     2,
+     4,
+     1,
+     0,
+     6,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.21875452460685543,
+     0.44475034074187564
+    ],
+    "mean": 0.33338882349382093
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2688749473470031,
+     0.39571564260617964
+    ],
+    "mean": 0.3321208666949847
+   },
+   "success": true,
+   "answer_distribution": {
+    "head-on": 89,
+    "rear-end": 358,
+    "t-bone": 111,
+    "sideswipe": 48,
+    "single": 149
+   },
+   "macro_two_vehicle_types": 0.300347481902795
+  },
+  "stage3_calibrated": {
+   "n": 755,
+   "accuracy": 0.32980132450331123,
+   "macro_accuracy": 0.3494639784416823,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.12643678160919541,
+    "rear-end": 0.17328519855595667,
+    "t-bone": 0.782608695652174,
+    "sideswipe": 0.2803738317757009,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     22,
+     2,
+     127,
+     9,
+     14,
+     0
+    ],
+    [
+     22,
+     48,
+     95,
+     91,
+     21,
+     0
+    ],
+    [
+     10,
+     2,
+     144,
+     22,
+     6,
+     0
+    ],
+    [
+     2,
+     25,
+     43,
+     30,
+     7,
+     0
+    ],
+    [
+     0,
+     0,
+     6,
+     2,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.193365270646951,
+     0.5314912637139374
+    ],
+    "mean": 0.3529938364808846
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.29055187628818,
+     0.41020023577051423
+    ],
+    "mean": 0.3498854142305663
+   },
+   "success": false,
+   "answer_distribution": {
+    "head-on": 56,
+    "rear-end": 77,
+    "t-bone": 415,
+    "sideswipe": 154,
+    "single": 53
+   },
+   "macro_two_vehicle_types": 0.3406761268982567
+  },
+  "stage2_greedy": {
+   "n": 755,
+   "accuracy": 0.3072847682119205,
+   "macro_accuracy": 0.343949923161215,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.0,
+    "rear-end": 0.10108303249097472,
+    "t-bone": 0.8695652173913043,
+    "sideswipe": 0.3644859813084112,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     0,
+     2,
+     151,
+     14,
+     7,
+     0
+    ],
+    [
+     0,
+     28,
+     125,
+     107,
+     17,
+     0
+    ],
+    [
+     0,
+     1,
+     160,
+     21,
+     2,
+     0
+    ],
+    [
+     0,
+     6,
+     60,
+     39,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     6,
+     2,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.15518967126646196,
+     0.6170255993498578
+    ],
+    "mean": 0.34825944484866445
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2855360355789097,
+     0.40392657094660034
+    ],
+    "mean": 0.34407848108241545
+   },
+   "success": false,
+   "answer_distribution": {
+    "head-on": 0,
+    "rear-end": 37,
+    "t-bone": 502,
+    "sideswipe": 183,
+    "single": 33
+   },
+   "macro_two_vehicle_types": 0.33378355779767255
+  },
+  "qlora_epoch1": {
+   "n": 755,
+   "accuracy": 0.30596026490066225,
+   "macro_accuracy": 0.25794838460859987,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.6264367816091954,
+    "rear-end": 0.007220216606498195,
+    "t-bone": 0.6467391304347826,
+    "sideswipe": 0.009345794392523364,
+    "single": 0.0
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     109,
+     11,
+     45,
+     7,
+     2,
+     0
+    ],
+    [
+     263,
+     2,
+     4,
+     0,
+     8,
+     0
+    ],
+    [
+     56,
+     4,
+     119,
+     1,
+     4,
+     0
+    ],
+    [
+     103,
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     10,
+     3,
+     0,
+     0,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.005522003666340519,
+     0.4275072354788337
+    ],
+    "mean": 0.2579851013286346
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2377789950012503,
+     0.278281032744642
+    ],
+    "mean": 0.2581534721809613
+   },
+   "success": false,
+   "answer_distribution": {
+    "head-on": 531,
+    "rear-end": 27,
+    "t-bone": 174,
+    "sideswipe": 9,
+    "single": 14
+   },
+   "macro_two_vehicle_types": 0.32243548076074985
+  },
+  "majority_scenario_folds": {
+   "n": 755,
+   "accuracy": 0.36688741721854307,
+   "macro_accuracy": 0.2,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.0,
+    "rear-end": 1.0,
+    "t-bone": 0.0,
+    "sideswipe": 0.0,
+    "single": 0.0
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     0,
+     174,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     277,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     184,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     107,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     13,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "mean": 0.20028333333333334
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2,
+     0.2
+    ],
+    "mean": 0.20000000000000004
+   },
+   "success": false,
+   "answer_distribution": {
+    "head-on": 0,
+    "rear-end": 755,
+    "t-bone": 0,
+    "sideswipe": 0,
+    "single": 0
+   },
+   "macro_two_vehicle_types": 0.25
+  }
+ },
+ "split_t_star_inside": {
+  "False": {
+   "motion_track": {
+    "n": 260,
+    "accuracy": 0.21923076923076923,
+    "macro_accuracy": 0.21152366247579835,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.07142857142857142,
+     "rear-end": 0.3333333333333333,
+     "t-bone": 0.13793103448275862,
+     "sideswipe": 0.014925373134328358,
+     "single": 0.5
+    },
+    "n_per_type": {
+     "head-on": 14,
+     "rear-end": 144,
+     "t-bone": 29,
+     "sideswipe": 67,
+     "single": 6
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      1,
+      4,
+      1,
+      4,
+      4,
+      0
+     ],
+     [
+      20,
+      48,
+      23,
+      15,
+      38,
+      0
+     ],
+     [
+      2,
+      12,
+      4,
+      2,
+      9,
+      0
+     ],
+     [
+      2,
+      45,
+      11,
+      1,
+      8,
+      0
+     ],
+     [
+      0,
+      2,
+      1,
+      0,
+      3,
+      0
+     ]
+    ]
+   },
+   "stage3_calibrated": {
+    "n": 260,
+    "accuracy": 0.23846153846153847,
+    "macro_accuracy": 0.29996078719701985,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.07142857142857142,
+     "rear-end": 0.16666666666666666,
+     "t-bone": 0.4482758620689655,
+     "sideswipe": 0.31343283582089554,
+     "single": 0.5
+    },
+    "n_per_type": {
+     "head-on": 14,
+     "rear-end": 144,
+     "t-bone": 29,
+     "sideswipe": 67,
+     "single": 6
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      1,
+      0,
+      5,
+      1,
+      7,
+      0
+     ],
+     [
+      16,
+      24,
+      42,
+      44,
+      18,
+      0
+     ],
+     [
+      6,
+      1,
+      13,
+      6,
+      3,
+      0
+     ],
+     [
+      1,
+      18,
+      23,
+      21,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      0,
+      3,
+      0
+     ]
+    ]
+   },
+   "stage2_greedy": {
+    "n": 260,
+    "accuracy": 0.2423076923076923,
+    "macro_accuracy": 0.33889889632298276,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.0,
+     "rear-end": 0.09722222222222222,
+     "t-bone": 0.7241379310344828,
+     "sideswipe": 0.373134328358209,
+     "single": 0.5
+    },
+    "n_per_type": {
+     "head-on": 14,
+     "rear-end": 144,
+     "t-bone": 29,
+     "sideswipe": 67,
+     "single": 6
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      0,
+      0,
+      7,
+      2,
+      5,
+      0
+     ],
+     [
+      0,
+      14,
+      61,
+      54,
+      15,
+      0
+     ],
+     [
+      0,
+      0,
+      21,
+      8,
+      0,
+      0
+     ],
+     [
+      0,
+      4,
+      36,
+      25,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      0,
+      3,
+      0
+     ]
+    ]
+   },
+   "qlora_epoch1": {
+    "n": 260,
+    "accuracy": 0.1076923076923077,
+    "macro_accuracy": 0.23193076081007113,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.42857142857142855,
+     "rear-end": 0.006944444444444444,
+     "t-bone": 0.7241379310344828,
+     "sideswipe": 0.0,
+     "single": 0.0
+    },
+    "n_per_type": {
+     "head-on": 14,
+     "rear-end": 144,
+     "t-bone": 29,
+     "sideswipe": 67,
+     "single": 6
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      6,
+      2,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      137,
+      1,
+      3,
+      0,
+      3,
+      0
+     ],
+     [
+      8,
+      0,
+      21,
+      0,
+      0,
+      0
+     ],
+     [
+      64,
+      0,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      5,
+      1,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "majority_scenario_folds": {
+    "n": 260,
+    "accuracy": 0.5538461538461539,
+    "macro_accuracy": 0.2,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.0,
+     "rear-end": 1.0,
+     "t-bone": 0.0,
+     "sideswipe": 0.0,
+     "single": 0.0
+    },
+    "n_per_type": {
+     "head-on": 14,
+     "rear-end": 144,
+     "t-bone": 29,
+     "sideswipe": 67,
+     "single": 6
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      0,
+      14,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      144,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      29,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      67,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "True": {
+   "motion_track": {
+    "n": 495,
+    "accuracy": 0.4262626262626263,
+    "macro_accuracy": 0.4035047295658501,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.35,
+     "rear-end": 0.7744360902255639,
+     "t-bone": 0.2645161290322581,
+     "sideswipe": 0.2,
+     "single": 0.42857142857142855
+    },
+    "n_per_type": {
+     "head-on": 160,
+     "rear-end": 133,
+     "t-bone": 155,
+     "sideswipe": 40,
+     "single": 7
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      56,
+      50,
+      17,
+      4,
+      33,
+      0
+     ],
+     [
+      4,
+      103,
+      9,
+      3,
+      14,
+      0
+     ],
+     [
+      2,
+      68,
+      41,
+      11,
+      33,
+      0
+     ],
+     [
+      0,
+      24,
+      4,
+      8,
+      4,
+      0
+     ],
+     [
+      2,
+      2,
+      0,
+      0,
+      3,
+      0
+     ]
+    ]
+   },
+   "stage3_calibrated": {
+    "n": 495,
+    "accuracy": 0.37777777777777777,
+    "macro_accuracy": 0.3335153407712831,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.13125,
+     "rear-end": 0.18045112781954886,
+     "t-bone": 0.8451612903225807,
+     "sideswipe": 0.225,
+     "single": 0.2857142857142857
+    },
+    "n_per_type": {
+     "head-on": 160,
+     "rear-end": 133,
+     "t-bone": 155,
+     "sideswipe": 40,
+     "single": 7
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      21,
+      2,
+      122,
+      8,
+      7,
+      0
+     ],
+     [
+      6,
+      24,
+      53,
+      47,
+      3,
+      0
+     ],
+     [
+      4,
+      1,
+      131,
+      16,
+      3,
+      0
+     ],
+     [
+      1,
+      7,
+      20,
+      9,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      2,
+      2,
+      0
+     ]
+    ]
+   },
+   "stage2_greedy": {
+    "n": 495,
+    "accuracy": 0.3414141414141414,
+    "macro_accuracy": 0.32755032743148194,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.0,
+     "rear-end": 0.10526315789473684,
+     "t-bone": 0.896774193548387,
+     "sideswipe": 0.35,
+     "single": 0.2857142857142857
+    },
+    "n_per_type": {
+     "head-on": 160,
+     "rear-end": 133,
+     "t-bone": 155,
+     "sideswipe": 40,
+     "single": 7
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      0,
+      2,
+      144,
+      12,
+      2,
+      0
+     ],
+     [
+      0,
+      14,
+      64,
+      53,
+      2,
+      0
+     ],
+     [
+      0,
+      1,
+      139,
+      13,
+      2,
+      0
+     ],
+     [
+      0,
+      2,
+      24,
+      14,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      2,
+      2,
+      0
+     ]
+    ]
+   },
+   "qlora_epoch1": {
+    "n": 495,
+    "accuracy": 0.4101010101010101,
+    "macro_accuracy": 0.2617053723017221,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.64375,
+     "rear-end": 0.007518796992481203,
+     "t-bone": 0.632258064516129,
+     "sideswipe": 0.025,
+     "single": 0.0
+    },
+    "n_per_type": {
+     "head-on": 160,
+     "rear-end": 133,
+     "t-bone": 155,
+     "sideswipe": 40,
+     "single": 7
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      103,
+      9,
+      42,
+      5,
+      1,
+      0
+     ],
+     [
+      126,
+      1,
+      1,
+      0,
+      5,
+      0
+     ],
+     [
+      48,
+      4,
+      98,
+      1,
+      4,
+      0
+     ],
+     [
+      39,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      5,
+      2,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "majority_scenario_folds": {
+    "n": 495,
+    "accuracy": 0.2686868686868687,
+    "macro_accuracy": 0.2,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.0,
+     "rear-end": 1.0,
+     "t-bone": 0.0,
+     "sideswipe": 0.0,
+     "single": 0.0
+    },
+    "n_per_type": {
+     "head-on": 160,
+     "rear-end": 133,
+     "t-bone": 155,
+     "sideswipe": 40,
+     "single": 7
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      0,
+      160,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      133,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      155,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      40,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      7,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "ref_source": {
+  "epoch-1 box": 755
+ }
+}

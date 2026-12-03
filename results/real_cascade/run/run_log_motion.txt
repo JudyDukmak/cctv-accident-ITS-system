@@ -1,0 +1,24 @@
+command: .venv-ml\Scripts\python.exe run_cascade.py --type --type-source motion_v1 --data real --out results\real_cascade\run   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system; HF_HUB_OFFLINE=1; attempt 1)
+start: 2026-11-30T14:45:35Z
+2026-11-30T14:45:35+00:00 START/RESUME motion_v1 (real): 0 clips done, 400 to do; run_cascade.py sha256 f9f3c7fdf48ce0e401a15da9a57dc6fa3f2607dd9a4bf49416b77271ff43f12d; PLAN.txt sha256 2278530f2a2eb3066d37b7c043701048b6ca895179432f52fbc28e867300b76d
+2026-11-30T14:45:37+00:00 motion v1: torch 2.10.0+cu128, ultralytics 8.4.220, GPU NVIDIA GeForce RTX 5060 Laptop GPU; power BatteryStatus 2 (2 = on AC mains), charge 80%
+2026-11-30T14:47:30+00:00 motion_v1 20/400 this session in 1.9 min (5.62 s/clip)
+2026-11-30T14:47:47+00:00 motion_v1 25/400 this session in 2.2 min (5.19 s/clip)
+2026-11-30T14:49:37+00:00 motion_v1 50/400 this session in 4.0 min (4.78 s/clip)
+2026-11-30T14:51:40+00:00 motion_v1 75/400 this session in 6.0 min (4.83 s/clip)
+2026-11-30T14:53:38+00:00 motion_v1 100/400 this session in 8.0 min (4.81 s/clip)
+2026-11-30T14:55:57+00:00 motion_v1 125/400 this session in 10.3 min (4.95 s/clip)
+2026-11-30T14:58:00+00:00 motion_v1 150/400 this session in 12.4 min (4.95 s/clip)
+2026-11-30T15:00:03+00:00 motion_v1 175/400 this session in 14.4 min (4.94 s/clip)
+2026-11-30T15:02:05+00:00 motion_v1 200/400 this session in 16.5 min (4.94 s/clip)
+2026-11-30T15:04:26+00:00 motion_v1 225/400 this session in 18.8 min (5.02 s/clip)
+2026-11-30T15:06:33+00:00 motion_v1 250/400 this session in 20.9 min (5.02 s/clip)
+2026-11-30T15:08:55+00:00 motion_v1 275/400 this session in 23.3 min (5.08 s/clip)
+2026-11-30T15:11:11+00:00 motion_v1 300/400 this session in 25.6 min (5.11 s/clip)
+2026-11-30T15:13:19+00:00 motion_v1 325/400 this session in 27.7 min (5.11 s/clip)
+2026-11-30T15:15:45+00:00 motion_v1 350/400 this session in 30.1 min (5.16 s/clip)
+2026-11-30T15:17:56+00:00 motion_v1 375/400 this session in 32.3 min (5.17 s/clip)
+2026-11-30T15:19:47+00:00 motion_v1 400/400 this session in 34.2 min (5.12 s/clip)
+2026-11-30T15:19:47+00:00 FINISHED motion_v1: 400 clips this session; power BatteryStatus 2 (2 = on AC mains), charge 80%
+exit 0
+end: 2026-11-30T15:19:48Z

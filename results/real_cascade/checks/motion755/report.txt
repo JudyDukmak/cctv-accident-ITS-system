@@ -1,0 +1,35 @@
+REAL CASCADE REPORT (synthetic; 755 clips; Classifier seed 0) - 2026-11-30T12:46:13+00:00
+Plan results/real_cascade/PLAN.txt sha256 2278530f2a2eb3066d37b7c043701048b6ca895179432f52fbc28e867300b76d. One run; no re-run or tuning after the results. PRIMARY type row: motion_v1; vlm8b_calibrated and vlm8b_cot are secondary rows (never used to choose).
+Metrics: accs_scorer.score_all (T at sigma 0.5 / 1 / 2 s; S with sigma_x 0.127199, sigma_y 0.118818; C = top-1 accuracy; ACCS = 3 / (1/T@1 + 1/S + 1/C)); 95% intervals: 2000 clip resamples, numpy default_rng(0), the same draws for every row.
+
+1. ROWS (value [95% interval])
+  motion_v1 (PRIMARY): n 755
+    T@0.5 0.4937 [0.4634, 0.5232]; T@1 0.5941 [0.5609, 0.6255]; T@2 0.6758 [0.6450, 0.7060]
+    S 0.6346 [0.6066, 0.6615]; C 0.3550 [0.3205, 0.3894]; ACCS 0.4937 [0.4665, 0.5201]
+    secondary: macro 0.3326 [0.2689, 0.3957]; recall head-on 0.3276; rear-end 0.5451; sideswipe 0.0841; single 0.4615; t-bone 0.2446
+    answer distribution: head-on 89, rear-end 358, t-bone 111, sideswipe 48, single 149
+    type fallbacks (rear-end): 134 {'both stationary': 77, 'too few frames': 44, 'no track at contact': 13}
+    confusion (rows true, columns predicted; head-on / rear-end / t-bone / sideswipe / single):
+      head-on         57      54      18       8      37   n 174
+      rear-end        24     151      32      18      52   n 277
+      t-bone           4      80      45      13      42   n 184
+      sideswipe        2      69      15       9      12   n 107
+      single           2       4       1       0       6   n 13
+
+2. BY TRUE TYPE (n; T@1, S, C, ACCS)
+  motion_v1         head-on                n  174; T@1 0.8536, S 0.7428, C 0.3276, ACCS 0.5386
+  motion_v1         rear-end               n  277; T@1 0.4308, S 0.5845, C 0.5451, ACCS 0.5113
+  motion_v1         sideswipe              n  107; T@1 0.3430, S 0.6315, C 0.0841, ACCS 0.1831
+  motion_v1         single                 n   13; T@1 0.5304, S 0.5240, C 0.4615, ACCS 0.5033
+  motion_v1         t-bone                 n  184; T@1 0.7451, S 0.6172, C 0.2446, ACCS 0.4255
+
+2. BY DAY NIGHT (n; T@1, S, C, ACCS)
+  motion_v1         day                    n  599; T@1 0.5964, S 0.6412, C 0.3856, ACCS 0.5146
+  motion_v1         night                  n  156; T@1 0.5855, S 0.6089, C 0.2372, ACCS 0.3965
+
+2. BY FRAMES RULE (n; T@1, S, C, ACCS) - DESCRIPTIVE split (PLAN.txt section 3)
+  motion_v1         training path (16:9)   n  755; T@1 0.5941, S 0.6346, C 0.3550, ACCS 0.4937
+
+3. FALLBACKS AND FRAME RULES
+  time: midpoint (no Classifier window) 0
+  place: invalid QLoRA answer -> frame centre 0; frames error 0; frame rules {'saved epoch-1 answer (no frames built)': 755}; clips with frames past the end repeated 0

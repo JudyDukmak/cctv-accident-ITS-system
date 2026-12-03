@@ -1,0 +1,3 @@
+﻿command: .venv-ml\Scripts\python.exe run_cascade.py --make-synthetic-place --out results\real_cascade\checks\motion755 --subset all
+2026-11-30T11:30:25+00:00 wrote C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\results\real_cascade\checks\motion755\predictions.csv: 755 clips (saved epoch-1 answers; manifest window A); sha256 8ca460f8eeee5798ee429ea3ce89d26a1adb94932c85d40c74624ce3eba74e9a
+exit 0

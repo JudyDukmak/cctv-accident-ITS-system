@@ -1,0 +1,101 @@
+command: .venv-ml\Scripts\python.exe run_cascade.py --score-rows --data real --out results\real_cascade\run   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system; HF_HUB_OFFLINE=1; attempt 1)
+start: 2026-11-30T17:00:17Z
+REAL CASCADE REPORT (real; 400 clips; Classifier seed 0) - 2026-11-30T17:00:18+00:00
+Plan results/real_cascade/PLAN.txt sha256 2278530f2a2eb3066d37b7c043701048b6ca895179432f52fbc28e867300b76d. One run; no re-run or tuning after the results. PRIMARY type row: motion_v1; vlm8b_calibrated and vlm8b_cot are secondary rows (never used to choose).
+Metrics: accs_scorer.score_all (T at sigma 0.5 / 1 / 2 s; S with sigma_x 0.127199, sigma_y 0.118818; C = top-1 accuracy; ACCS = 3 / (1/T@1 + 1/S + 1/C)); 95% intervals: 2000 clip resamples, numpy default_rng(0), the same draws for every row.
+
+1. ROWS (value [95% interval])
+  motion_v1 (PRIMARY): n 400
+    T@0.5 0.2314 [0.2006, 0.2655]; T@1 0.3980 [0.3615, 0.4367]; T@2 0.5751 [0.5372, 0.6148]
+    S 0.4009 [0.3644, 0.4382]; C 0.2500 [0.2050, 0.2950]; ACCS 0.3331 [0.3012, 0.3623]
+    secondary: macro 0.2269 [0.1853, 0.2689]; recall head-on 0.0870; rear-end 0.5205; sideswipe 0.0816; single 0.3387; t-bone 0.1069
+    answer distribution: head-on 6, rear-end 219, t-bone 29, sideswipe 19, single 127
+    type fallbacks (rear-end): 155 {'no track at contact': 78, 'too few frames': 41, 'both stationary': 36}
+    confusion (rows true, columns predicted; head-on / rear-end / t-bone / sideswipe / single):
+      head-on          2      11       5       0       5   n 23
+      rear-end         1      38       5       4      25   n 73
+      t-bone           3      72      14       5      37   n 131
+      sideswipe        0      24       3       4      18   n 49
+      single           0      74       2       6      42   n 124
+  vlm8b_calibrated: n 400
+    T@0.5 0.2314 [0.2006, 0.2655]; T@1 0.3980 [0.3615, 0.4367]; T@2 0.5751 [0.5372, 0.6148]
+    S 0.4009 [0.3644, 0.4382]; C 0.3300 [0.2850, 0.3775]; ACCS 0.3733 [0.3474, 0.3999]
+    secondary: macro 0.3189 [0.2687, 0.3718]; recall head-on 0.1739; rear-end 0.1370; sideswipe 0.5918; single 0.2339; t-bone 0.4580
+    answer distribution: head-on 72, rear-end 26, t-bone 79, sideswipe 174, single 49
+    type fallbacks (rear-end): 0 {}
+    confusion (rows true, columns predicted; head-on / rear-end / t-bone / sideswipe / single):
+      head-on          4       1       7       7       4   n 23
+      rear-end        11      10       1      47       4   n 73
+      t-bone          25       5      60      33       8   n 131
+      sideswipe        7       2       7      29       4   n 49
+      single          25       8       4      58      29   n 124
+  vlm8b_cot: n 400
+    T@0.5 0.2314 [0.2006, 0.2655]; T@1 0.3980 [0.3615, 0.4367]; T@2 0.5751 [0.5372, 0.6148]
+    S 0.4009 [0.3644, 0.4382]; C 0.3425 [0.2950, 0.3925]; ACCS 0.3785 [0.3519, 0.4042]
+    secondary: macro 0.2578 [0.2236, 0.2949]; recall head-on 0.0000; rear-end 0.4110; sideswipe 0.0816; single 0.1935; t-bone 0.6031
+    answer distribution: head-on 43, rear-end 109, t-bone 164, sideswipe 35, single 49
+    type fallbacks (rear-end): 1 {'CoT answer invalid: no JSON object': 1}
+    confusion (rows true, columns predicted; head-on / rear-end / t-bone / sideswipe / single):
+      head-on          0       2      17       0       4   n 23
+      rear-end        12      30      14      11       6   n 73
+      t-bone           6      25      79       8      13   n 131
+      sideswipe        7      16      20       4       2   n 49
+      single          18      36      34      12      24   n 124
+
+2. BY TRUE TYPE (n; T@1, S, C, ACCS)
+  motion_v1         head-on                n   23; T@1 0.6325, S 0.5189, C 0.0870, ACCS 0.1999
+  motion_v1         rear-end               n   73; T@1 0.4114, S 0.4488, C 0.5205, ACCS 0.4560
+  motion_v1         sideswipe              n   49; T@1 0.3706, S 0.3828, C 0.0816, ACCS 0.1708
+  motion_v1         single                 n  124; T@1 0.2550, S 0.4010, C 0.3387, ACCS 0.3202
+  motion_v1         t-bone                 n  131; T@1 0.4950, S 0.3601, C 0.1069, ACCS 0.2119
+  vlm8b_calibrated  head-on                n   23; T@1 0.6325, S 0.5189, C 0.1739, ACCS 0.3240
+  vlm8b_calibrated  rear-end               n   73; T@1 0.4114, S 0.4488, C 0.1370, ACCS 0.2509
+  vlm8b_calibrated  sideswipe              n   49; T@1 0.3706, S 0.3828, C 0.5918, ACCS 0.4285
+  vlm8b_calibrated  single                 n  124; T@1 0.2550, S 0.4010, C 0.2339, ACCS 0.2806
+  vlm8b_calibrated  t-bone                 n  131; T@1 0.4950, S 0.3601, C 0.4580, ACCS 0.4298
+  vlm8b_cot         head-on                n   23; T@1 0.6325, S 0.5189, C 0.0000, ACCS 0.0000
+  vlm8b_cot         rear-end               n   73; T@1 0.4114, S 0.4488, C 0.4110, ACCS 0.4230
+  vlm8b_cot         sideswipe              n   49; T@1 0.3706, S 0.3828, C 0.0816, ACCS 0.1708
+  vlm8b_cot         single                 n  124; T@1 0.2550, S 0.4010, C 0.1935, ACCS 0.2590
+  vlm8b_cot         t-bone                 n  131; T@1 0.4950, S 0.3601, C 0.6031, ACCS 0.4647
+
+2. BY DAY NIGHT (n; T@1, S, C, ACCS)
+  motion_v1         day                    n  268; T@1 0.3982, S 0.4023, C 0.2575, ACCS 0.3378
+  motion_v1         night                  n  132; T@1 0.3977, S 0.3979, C 0.2348, ACCS 0.3231
+  vlm8b_calibrated  day                    n  268; T@1 0.3982, S 0.4023, C 0.3619, ACCS 0.3866
+  vlm8b_calibrated  night                  n  132; T@1 0.3977, S 0.3979, C 0.2652, ACCS 0.3409
+  vlm8b_cot         day                    n  268; T@1 0.3982, S 0.4023, C 0.3470, ACCS 0.3808
+  vlm8b_cot         night                  n  132; T@1 0.3977, S 0.3979, C 0.3333, ACCS 0.3737
+
+2. BY FRAMES RULE (n; T@1, S, C, ACCS) - DESCRIPTIVE split (PLAN.txt section 3)
+  motion_v1         stretched              n  242; T@1 0.3665, S 0.3982, C 0.2562, ACCS 0.3281
+  motion_v1         training path (16:9)   n  158; T@1 0.4463, S 0.4050, C 0.2405, ACCS 0.3383
+  vlm8b_calibrated  stretched              n  242; T@1 0.3665, S 0.3982, C 0.3388, ACCS 0.3663
+  vlm8b_calibrated  training path (16:9)   n  158; T@1 0.4463, S 0.4050, C 0.3165, ACCS 0.3812
+  vlm8b_cot         stretched              n  242; T@1 0.3665, S 0.3982, C 0.3264, ACCS 0.3613
+  vlm8b_cot         training path (16:9)   n  158; T@1 0.4463, S 0.4050, C 0.3671, ACCS 0.4035
+
+3. FALLBACKS AND FRAME RULES
+  time: midpoint (no Classifier window) 1
+  place: invalid QLoRA answer -> frame centre 0; frames error 0; frame rules {'stretched to 448x256': 242, 'training path': 158}; clips with frames past the end repeated 0
+
+4. CLASSIFIER (time) FOR INFORMATION
+  seeds 1 and 2 on the same clips: seed1: T@0.5 0.2492, T@1 0.4060, T@2 0.5732; seed2: T@0.5 0.2459, T@1 0.4017, T@2 0.5689
+  all 2,027 clips (scored 2026-11-15, unchanged): results\real_test\stage_C2\report.txt
+    [all 2027] n = 2027 clips (fallback 3)
+                        predictor  T_0.5    T_1    T_2  within_2s
+    naive midpoint (duration / 2) 0.1068 0.1896 0.2952     0.2797
+                       C_v2_seed0 0.2655 0.4245 0.5908     0.5836
+                     C_cctv_seed0 0.2338 0.3976 0.5754     0.5649
+                     C_cctv_seed1 0.2430 0.3981 0.5671     0.5545
+                     C_cctv_seed2 0.2286 0.3846 0.5612     0.5491
+    [frozen 400] n = 400 clips (fallback 1)
+                        predictor  T_0.5    T_1    T_2  within_2s
+    naive midpoint (duration / 2) 0.1078 0.1932 0.2956     0.2850
+                       C_v2_seed0 0.2588 0.4210 0.5919     0.5800
+                     C_cctv_seed0 0.2314 0.3980 0.5751     0.5600
+                     C_cctv_seed1 0.2492 0.4060 0.5732     0.5550
+                     C_cctv_seed2 0.2459 0.4017 0.5689     0.5450
+
+exit 0
+end: 2026-11-30T17:00:18Z

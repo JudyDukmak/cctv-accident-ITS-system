@@ -1,0 +1,95 @@
+STAGE 4 PLAN: TWO PRE-REGISTERED RUNS OF THE ZERO-SHOT QWEN3-VL-8B TYPE MODEL (4a view only, 4b prompt only)
+Written 2026-11-27T21:26Z (2026-11-28 00:26 local, UTC+3), before any stage-4 model call. Stage 2 and stage 3 results
+(stage2_report.txt, stage3_report.txt) were seen before this plan.
+Synthetic only: the 755 fold-1 window-A clips; no real clip, real label or real metadata file is opened, listed or read.
+Same model and loading as stage 3 (AMENDMENT_1; AMENDMENT_2 step 2: embed_tokens and lm_head stored on the CPU).
+HF_HUB_OFFLINE=1. Mains power checked before the first clip and every 50 clips (paused while on battery). PLAN.txt,
+PROMPT.txt, AMENDMENT_1.txt, AMENDMENT_2.txt, STAGE2_NOTE.txt, STAGE3_PLAN.txt and every earlier result are not
+changed. Nothing is committed.
+PROMPT_COT.txt sha256 85f87cfea6c1aee22b3eabf6373255ae114e8b27173eb7632e288de333b3af5d (the text given for stage 4,
+unchanged). PROMPT.txt sha256 a85361c1b94c6773d9f797de809ca7d90321f755150c723ef66bdee35c5aa552. The sha256 of this
+file is recorded in STAGE4_SHA256.txt, written right after it; the run scripts stop if either file changes.
+
+== Rules for both runs ==
+- Each run changes ONE thing relative to an earlier stage: 4a changes the view (full frame instead of the crop;
+  compared with stage 3); 4b changes the prompt (PROMPT_COT.txt instead of PROMPT.txt; compared with stage 2).
+- The prompts and views are fixed now, before any stage-4 result, and are not edited after results are seen. Any
+  revision is a new stage.
+- Success rule as PLAN.txt: macro accuracy above 0.20 with the 95% scenario bootstrap interval excluding 0.20.
+  Scenario and clip bootstrap intervals: 2,000 draws, numpy default_rng(0), exactly as type_vlm8b_stage2_score.py
+  (macro accuracy = mean recall over the true types present; an invalid answer counts as wrong).
+- Crop split as stage 3: the true (metadata) box fully inside / partly inside / outside the stage-2 crop (same
+  crop_cover function). For 4a, which does not use the crop, the split still uses the stage-2 crop, so it shows
+  whether the full view helps where the crop missed the box.
+- Caveats as stage 3: fold 1 has 5 scenarios, each one type, so the scenario interval is wide and the clip interval
+  (clips treated as independent) too narrow; q is estimated on the same clips that are scored (no labels used, not
+  held out) and kept fixed in the bootstrap; the fold-1 type mix (rear-end 277, t-bone 184, head-on 174,
+  sideswipe 107, single 13) is not the real one; synthetic images differ from real ones; clip names contain the true
+  type but the model never sees them.
+
+== Run 4a (view only) ==
+- Prompt: PROMPT.txt unchanged, scene layout "not given". (Its text says the frames are "cropped around the area of
+  the collision"; with the full frame this sentence is not true. It is kept unchanged because 4a changes only the
+  view; recorded as a caveat.)
+- View: the FULL 1920 x 1080 frame (all 755 clips are 1920 x 1080 in metadata-synthetic.csv; checked), same 16
+  window-A frames, same decoder (vlm_zero_shot.decode). Resized with PIL BICUBIC, keeping the aspect ratio, to the
+  largest size with both sides multiples of 32 and no more pixels than 448 x 448 (200,704). Read strictly (aspect
+  ratio kept exactly): the sizes with both sides multiples of 32 and exactly 16:9 are 512m x 288m; the largest
+  within 200,704 pixels is 512 x 288 (147,456 pixels; m = 1). This size is used for every clip and recorded per
+  clip; the run stops if a frame is not 1920 x 1080. (Not used: 576 x 336, 193,536 pixels, which changes the aspect
+  ratio by 3.6%.) Expected video grid [8, 18, 32] (1,152 visual tokens, vs 1,568 for the 448 x 448 crop); the run
+  stops if the grid differs.
+- Scoring exactly as stage 3 (same code, type_vlm8b_stage3_run.score_clip): one prefill of prompt + {"type": ",
+  the 5 answer strings scored with its cache; p = softmax of the 5 scores; uncalibrated = argmax p; q = mean p over
+  the 755 clips of THIS run; calibrated = argmax(log p - log q); exact ties go to the first type in the order
+  head-on, rear-end, t-bone, sideswipe, single.
+- Compared with stage 3 (crop; recomputed from stage3_scores.jsonl with stage-3 q), uncalibrated with uncalibrated
+  and calibrated with calibrated, on the same 755 clips: accuracy, macro accuracy, per-type recall, confusion
+  matrix, answer distribution, mean p by true type, scenario and clip intervals, crop split. The majority baseline
+  (macro 0.20) is listed for reference.
+
+== Run 4b (prompt only) ==
+- View: the crop exactly as stage 2 (type_vlm8b_stage1b.prepare, 448 x 448).
+- Prompt: PROMPT_COT.txt with {scene_layout} = "not given" (same chat template and build_inputs as stage 2).
+- Greedy generate as stage 2 (do_sample False, temperature/top_p/top_k None, use_cache True), max_new_tokens 384.
+  The full text answer (special tokens skipped, as stage 2) is saved per clip, with the number of new tokens and
+  whether generation stopped at the 384-token limit.
+- Parser: the LAST JSON object in the answer = the last substring matching \{[^{}]*\} (no nested braces);
+  json.loads; key "type"; value stripped and lower-cased must be one of the 5 types. No such object, JSON that does
+  not parse, or a value not allowed -> invalid (counts as wrong; count and examples reported with the reason). The
+  t-bone -> rear-end rule of PLAN.txt is applied after parsing as in stage 2 (it cannot fire: scene "not given").
+- Compared with stage 2 (same crop, old prompt) on the same 755 clips: accuracy, macro accuracy, per-type recall,
+  confusion matrix (with an invalid column), answer distribution, invalid answers, scenario and clip intervals,
+  crop split. The majority baseline is listed for reference.
+- Perception check (descriptive; not part of the success rule):
+  * Step-2 text: from the first match of "step\s*2" (case-insensitive) to the next match of "step\s*3" after it, or
+    to the start of the last JSON object, or to the end. If there is no "step 2" marker, the whole answer before the
+    last JSON object is used and this is counted.
+  * Stated relation by keyword (case-insensitive regular expressions, on the step-2 text):
+      same:     \bsame direction
+      opposite: \bopposite\b | \boncoming\b
+      crossing: \bcross(ing|es|ed)?\b | \bperpendicular | \b90\s*(°|degrees?|-degree) | \bright angle
+    Exactly one category matched -> that category; none or more than one -> unclear. Negations ("not in the same
+    direction") are not handled (limitation).
+  * Tabulated against the true type (counts and row shares). Expected: head-on -> opposite; rear-end -> same;
+    t-bone -> crossing; sideswipe -> same or opposite; single -> no expectation. The share of clips whose stated
+    relation matches the expectation is reported per type.
+  * 20 random answers: numpy default_rng(0).choice(755, 20, replace=False) over the clips sorted by rgb_path
+    (indices sorted), listed in full with their true types.
+
+== Procedure ==
+- Smoke test first, in the foreground, on the 5 stage-1 clips (numpy default_rng(1) from the 755 sorted by rgb_path)
+  for each run: peak GPU memory (torch.cuda.max_memory_allocated; reserved also recorded), seconds per clip, the 4a
+  frame size and video grid, the 5 full 4b answers. True types are not shown (the smoke logs print clip numbers,
+  not names). Outputs stage4a_smoke.jsonl, stage4b_smoke.jsonl, run_log_stage4a_smoke.txt, run_log_stage4b_smoke.txt.
+- Gate: if the peak GPU memory allocated is above 7.5 GB in either smoke test, or fewer than 4 of the 5 4b smoke
+  answers parse, stop and report. Otherwise run_stage4.ps1 runs 4a, then 4b (4b runs even if 4a fails), then the
+  scoring of each part that is complete, and writes STAGE4_DONE.txt with the end time and exit codes.
+- Full runs: type_vlm8b_stage4a_run.py -> stage4a_scores.jsonl, type_vlm8b_stage4b_run.py -> stage4b_answers.jsonl;
+  resumable (one JSON line per clip appended and flushed; clips already there skipped); no true types in the run
+  files; any error stops the run; one line per session in stage4{a,b}_sessions.jsonl.
+- Scoring: type_vlm8b_stage4_score.py --part a / --part b (.venv-ml, CPU). Outputs (never overwritten):
+  stage4a_q.json, stage4a_predictions.csv, stage4a_metrics.json, stage4a_confusion_*.csv, stage4a_confusion.png
+  (stage 3 crop and 4a full frame, uncalibrated and calibrated, 2 x 2), stage4a_report.txt;
+  stage4b_predictions.csv, stage4b_metrics.json, stage4b_confusion_*.csv, stage4b_confusion.png (stage 2 and 4b side
+  by side), stage4b_report.txt. Run logs run_log_stage4_*.txt.

@@ -1,0 +1,9 @@
+STAGE 4b DONE ON ALL 755 FOLD-1 CLIPS (AMENDMENT_5; run_type_cot_755.ps1)
+start: 2026-11-29T14:30:55Z
+end: 2026-11-29T16:28:35Z
+the 150 sample answers reused unchanged (stage4b_answers_150.jsonl); the other 605 clips run with the same settings
+exit code full: 0
+exit code score: 0
+answers in stage4b_answers_755.jsonl: 755 / 755
+result: exit 0
+report: results\type_vlm8b\stage4b_755_report.txt (exists: True)

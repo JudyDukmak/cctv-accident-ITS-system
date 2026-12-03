@@ -1,0 +1,170 @@
+REAL CASCADE: PLAN OF THE ONE-TIME REAL RUN (time -> place -> type), PRE-REGISTERED
+Written 2026-11-30T11:24Z (14:24 local, UTC+3), before any code change for this run and before any real cascade answer
+exists. sha256 of this file: PLAN_SHA256.txt. Every script of this run refuses to start if this file changed.
+While this plan was written, no real video, real label or real metadata file was opened. Only the fps, height, width
+and in_test400 columns of results/real_test/partA_cache/real_clips.csv were read (resolution and fps counts below;
+in_test400 is test-set membership, not a label), plus the header lines of that file and the code that writes the real
+Classifier prediction files. results/real_cascade/APPROVED.txt does not exist and is never created by any script;
+real mode stays locked until the user creates it. Nothing is committed.
+
+== 1. Clips ==
+- The frozen 400-clip real test subset, real_test_set.csv (sha256 521a5cf62cbee5e897b4ebf99f1c4297a5af06f4a8c985eeb4e91f60b28c2c7c,
+  equal to output_sha256 in real_test_set_manifest.json; checked by the scripts before anything is read). During the
+  run only its path column is read. Its labels (accident_time, center_x, center_y, type, day_time) are read only by
+  the scoring step, after all predictions are written.
+- The run is made ONCE. There is no re-run, no tuning and no change of any setting after any real result is seen. If
+  the run stops part-way (power, crash), it is resumed with the same command; resuming only skips clips already
+  written, and no written answer is changed.
+- The Classifier alone on all 2,027 real clips has ALREADY been scored as planned (results/real_test, RUN_ONCE.txt;
+  stages C1 and C2 evaluated 2026-11-15; report results/real_test/stage_C2/report.txt). It is not re-run. The cascade
+  report quotes those numbers unchanged (C_cctv seeds 0-2, all 2,027 and the frozen 400).
+
+== 2. Pipeline (all components frozen before this plan) ==
+TIME. t-hat = the Classifier's prediction, C_cctv, the ensemble of the 3 fold models (0, 1, 2), each the mean of the
+  original and horizontally flipped sigmoid scores, mean over the fold models, smoothing 3, parabola peak; clips
+  without a window: t-hat = duration / 2, confidence 0 (decision 2026-11-15). Routing tau = 0.00
+  (results/routing_T1/report.txt, TAU_T1 0.00, fallback midpoint): every clip is routed to the Classifier.
+  Predictions file results/real_test/predictions/C_cctv_seed0/clip_predictions.csv (sha256
+  20516dbc3b16c717f71c6cd3d483da15098f5bddcdc14a94fffe06b1eb863dd3, equal to the RUN_ONCE.txt record; columns
+  rgb_path, t_hat, confidence, delta, n_windows, fallback; 2,027 rows; 3 fallback rows in all 2,027).
+  MY CHOICE: Classifier seed 0 (C_cctv_seed0). It is the seed that defined synthetic window A (manifest centre_s),
+  the QLoRA training and validation windows, the cascade dry run and motion v1 Part B, so the cascade runs on the
+  same t-hat source it was built and checked with. Running seeds 1 and 2 too would triple the GPU time for the same
+  type models. T of seeds 1 and 2 on the same 400 clips is reported next to it for information (CPU, no new model run).
+PLACE. QLoRA epoch 1 (results/qlora_train/checkpoint_choice.txt; adapter sha256
+  da2a5a1f97260768c448b7dfa5063b34fdc5493ffd3f9cd6cb9afb95959fc4cb) on window A: 16 frames evenly over t-hat +/- 2 s
+  (vz.window_times + vz.to_indices; shifted inside the clip; the whole clip if it is shorter than 4 s), the prompt,
+  processor, greedy decoding (max_new_tokens 64) and parser (narrow_prompt_v2.parse_v2) of the epoch-1 validation,
+  exactly as run_cascade.py --run (dry run: 100/100 answers identical to the saved epoch-1 validation).
+  (x, y) = the centre of the answer's bbox_2d (0-1000 of the frame the model receives) as a fraction of the frame.
+  Invalid answer -> (0.5, 0.5), the frame centre (counted).
+TYPE, PRIMARY = motion v1, as results/type_motion/PLAN.txt (sha256
+  5e780e0982b2815d078e60e9b81d8ccaebaab021dc9309cb5545e4145dcfb99a), Part B:
+  YOLO11x (models/yolo11x.pt, sha256 7bc158aa95c0ebfdd87f70f01653c1131b93e92522dbe15c228bcd742e773a24), conf 0.15,
+  NMS IoU 0.7, classes car / motorcycle / bus / truck, + ByteTrack (results/type_motion/bytetrack_paper.yaml, sha256
+  35754eaba135191cb03bbaa61c33a10117bd23765cc13cdb148e796bb99331b5; match_thresh 0.7, track_buffer 30 frames as the
+  ACCIDENT paper, arXiv 2604.09819 Section 6), on every frame of window A (frames frame_first .. frame_last of the
+  place step), full resolution, decoded sequentially with OpenCV, tracker reset per clip, batches of 8.
+  Contact frame f-hat = round(t-hat x fps). Involved tracks = the track whose box centre at f-hat is nearest the
+  centre of the QLoRA epoch-1 box of THIS clip (from the place step; invalid box -> the image centre, counted), and
+  the next nearest if within 1.5 of the first box's diagonals; then the v1 rules exactly as results/type_motion/PLAN.txt
+  (heading over the last 1.0 s, stationary < 0.10 diagonal, theta 135 / 45, |cos| 0.7, failures -> rear-end).
+  Choice of motion v1 as primary: results/type_motion_v2/SELECTION_RULE.txt (sha256
+  99a503157f5922564e4eb36f44063e8dfb278fef28019a86afaee4d90388484a) and the supervisor's choice.
+TYPE, SECONDARY ROWS (reported only; never used to choose anything):
+  (a) vlm8b_calibrated: Qwen3-VL-8B (unsloth bnb 4-bit, revision 10d842936325905934ea24e64325d774693f166e), stage 3:
+      the 5 answer-string scores with PROMPT.txt (sha256 a85361c1b94c6773d9f797de809ca7d90321f755150c723ef66bdee35c5aa552),
+      scene "not given"; p = softmax; calibrated type = argmax(log p - log q) with q FIXED from the synthetic
+      results/type_vlm8b/stage3_q.json (sha256 5fe3a2889da869b03431ef28d807c69d713180d5e74bc7dc8b8cf053f5f62b6e; mean
+      softmax over the 755 synthetic fold-1 clips; no real information in q); exact ties -> the first type in the order.
+  (b) vlm8b_cot: Qwen3-VL-8B, PROMPT_COT.txt (sha256 85f87cfea6c1aee22b3eabf6373255ae114e8b27173eb7632e288de333b3af5d),
+      scene "not given", greedy, max_new_tokens 384, type from the LAST JSON object (stage 4b parser); invalid answer
+      -> fallback rear-end (counted).
+  Both: the crop rule of stage 2 around the QLoRA box of this clip (square around the box centre, side = max(2.5 x
+  the longer box side, 256 px), capped at the image's smaller side, moved inside the image; invalid box -> 256 px at
+  the image centre), resized to 448 x 448, the 16 window-A frames of the place step. Loading: AMENDMENT_1, AMENDMENT_2
+  step 2, AMENDMENT_3 (lm_head on the CPU) and AMENDMENT_4 (embed_tokens looked up on the CPU), for BOTH rows (MY
+  CHOICE: one loading; AMENDMENT_4 sha256 37002037105d20885cba970cef242b2fd6b1101d07e1a8fbbf256e54eb24523d was checked
+  to give the same answers and answer-string scores as the AMENDMENT_2 loading that stage 3 used,
+  stage4b_amend4_equiv.json; it needs less GPU memory). MY CHOICE: scene "not given" for both, as in all synthetic
+  runs, although metadata-real.csv has a scene_layout column: no real metadata column beyond path, no_frames,
+  duration, height, width is read during the run, and the PLAN.txt t-bone -> rear-end scene rule therefore cannot
+  fire (as on synthetic).
+  NOT a row: the QLoRA model's own type answer (it is recorded in the place predictions file only, as before).
+
+== 3. Real-data adaptations (fixed now; each is checked to give identical results on synthetic) ==
+fps. Every time <-> frame conversion uses the clip's authoritative fps = no_frames / duration (metadata-real.csv; the
+  official code's t = frame / (no_frames / duration)), as on synthetic. Window A, f-hat and the motion heading span
+  are already defined in seconds: heading span = the frames f-hat - round(1.0 x fps) .. f-hat (21 frames at 20 fps).
+Minimum frames in the 1.0 s heading span = min(5, max(3, floor(0.5 x fps))): 5 at 20 fps (= v1's 5, so all
+  synthetic results are unchanged). Real test 400: 369 clips -> 5, 10 -> 4, 21 -> 3 (fps 3.9 to 30.0; median 15.0).
+YOLO input size: 640 px if the longer image side is <= 750 px, else 1280 px (paper Section 6; already the v1 rule;
+  all synthetic clips are 1920 x 1080 -> 1280). Real test 400: 39 clips -> 640, 361 -> 1280.
+ByteTrack buffer: 30 frames (paper; the same number of frames at any fps, i.e. 1.0 s at 30 fps, 2.0 s at 15 fps).
+Other differences from synthetic, listed (each rule below is MY CHOICE, fixed now; none changes a synthetic result):
+- Aspect ratio of the place step. The QLoRA model was trained and validated only on 16:9 frames: vz.decode keeps the
+  aspect at the 448 x 256 pixel budget (452 x 254 for 16:9), then build_qlora_data.model_frames resizes to
+  448 x 256 and REFUSES any other decoded size. Real test 400: 158 clips decode to 452 x 254 (unchanged path); 242
+  do not (aspect 4:3 108, 3:2 59, 1.467 38, 2.22 21, 1.25 2, others; 31 distinct resolutions from 320 x 240 to
+  2400 x 1080). Rule: when the training path refuses a clip, its frames are decoded at native size and resized
+  directly to 448 x 256 (PIL bicubic; aspect NOT kept), then JPEG quality 95 into the same .npz format; the model
+  input therefore has the training size and token grid. The answer's bbox_2d (0-1000 of the received frame) is read
+  as fractions of the native frame, which is exact under a stretch, so (x, y) needs no correction. Chosen over
+  letterboxing (black bars the model never saw, and a padding correction) and over native-aspect input (a token grid
+  the adapter never saw). The cost: objects in non-16:9 clips are seen stretched (4:3 widened by 1.33). The report
+  gives every metric split by 16:9 (training path) vs stretched, as a DESCRIPTIVE split only.
+- Files that end before metadata no_frames (decision 2026-11-15: fps stays no_frames / duration). Place and VLM rows:
+  a requested frame index past the last decodable frame is replaced by the last decodable frame (counted per clip).
+  Motion: the window ends at the last decodable frame; f-hat is clipped into the decoded window; a vehicle with too
+  few frames fails as in v1. A frame missing INSIDE the file (not at its end) is an error for that clip -> fallbacks.
+- A decoded frame size that differs from metadata height x width: the decoded size is used (counted).
+- Small frames: the crop side is capped at the image's smaller side (real test 400: 18 clips with a side < 256 px);
+  frames smaller than the model input are upsampled.
+- Low fps: window A has 16 evenly spaced times over 4 s; below 4 fps (2 clips of the 400) some of the 16 frame
+  indices repeat (vz.to_indices rounding, as on synthetic for short clips).
+- Paths: clips are matched by file name between real_test_set.csv, the Classifier predictions and metadata-real.csv
+  (CLAUDE.md rule); a missing or duplicated name stops the run before any model is loaded.
+- Frames that cannot be built at all for a clip (after the rules above): place -> (0.5, 0.5); every type row ->
+  rear-end; counted as fallbacks ("frames error"). No answer is invented beyond these fallbacks.
+- Real clips differ in camera, quality and content from the CARLA clips; the type models never saw real frames.
+
+== 4. Metrics (the benchmark's own, as the ACCIDENT paper; accs_scorer.py sha256
+f4bab55d3c959f5a01a99f569808bb169755c7b20bc346a76c6f385edb9da397, scorer_config.json sha256
+51adbe41930a7fca694be3ebb2caeba8eb1aac6bccf83dc4e463f2a4fd26d088) ==
+- T = mean exp(-(t-hat - t*)^2 / (2 sigma_t^2)) at sigma_t 0.5, 1 and 2 s.
+- S = mean exp(-[(x - x*)^2 / (2 sigma_x^2) + (y - y*)^2 / (2 sigma_y^2)]), sigma_x 0.127199, sigma_y 0.118818
+  (scorer_config.json: mean real ground-truth box width and height over all 2,027 clips, fixed before; k = 1).
+- C = top-1 type accuracy (PRIMARY type metric).
+- ACCS = 3 / (1/T + 1/S + 1/C) with T at sigma_t 1 s. One ACCS per type row; T and S are the same for all rows.
+- Secondary: macro accuracy (mean recall over the true types present), per-type recall, confusion matrix (counts and
+  row-normalised), answer distribution.
+- Fallbacks are counted and reported, never removed: time (no Classifier window -> midpoint), place (invalid QLoRA
+  answer or frames error -> frame centre), type (motion failures by reason -> rear-end; CoT invalid -> rear-end;
+  frames error -> rear-end). The type fallback stays rear-end as in all synthetic runs; the real majority class
+  ("single") is NOT used.
+- Reference rows (no new model): naive midpoint T; Classifier seeds 1 and 2 T on the same 400; majority class of the
+  400 is NOT used as a prediction (it would use the real labels) and is not reported as a row.
+
+== 5. What will be reported (results/real_cascade/run/report.txt and score.json) ==
+- One row per type source: motion_v1 (PRIMARY), vlm8b_calibrated, vlm8b_cot: T@0.5 / T@1 / T@2, S, C, ACCS, macro.
+  Each with a bootstrap 95% interval over clips: 2,000 draws, numpy default_rng(0), the SAME 2,000 resampled clip
+  sets for every row and metric (2.5 / 97.5 percentiles).
+- By true type (n, T@1, S, C = recall, ACCS within the type) and by day / night (the day_time column of
+  real_test_set.csv, each value as found; if the column is missing, "not available"), for every row.
+- Descriptive split 16:9 (training path) vs stretched (section 3).
+- Fallback counts per component and row; per-component run times; the Classifier-alone numbers quoted from stage C2.
+- No re-run and no tuning after the real results are seen. Any later analysis is labelled post hoc.
+
+== 6. Checks BEFORE the real run (synthetic only; results/real_cascade/checks/) ==
+1. Motion v1 equivalence: run_cascade.py in synthetic mode with type source motion_v1 on the 755 fold-1 window-A
+   clips must reproduce results/type_motion/track_predictions.csv (sha256
+   971b32d4b9de85815e870f0d4fe99f7dc4adc135fc1d6819b0b21badb210b90d) exactly: all 755 types equal. The place input
+   for this check is the saved epoch-1 validation answer of each clip (results/qlora_train/val_epoch1.csv), which is
+   the input Part B used; the QLoRA step itself was checked in the cascade dry run (100/100 identical answers).
+   The tracks are also compared with results/type_motion/tracks.jsonl (reported).
+2. The fps-adapted minimum-frame rule gives 5 at 20 fps and identical types on all 755 clips (compared with the
+   unadapted v1 rule on the same tracks).
+3. VLM rows on the 5 stage-1 clips (numpy default_rng(1)): vlm8b_calibrated -> the same calibrated type as stage 3
+   (stage3_predictions.csv) and answer-string scores within 0.05 of stage3_scores.jsonl; vlm8b_cot -> the identical
+   answer text as stage 4b (stage4b_answers_755.jsonl).
+4. Real mode refuses to start without APPROVED.txt (run, type and score modes), reading nothing.
+5. Code tests of the section-3 adaptations on synthetic clips (stretch path, end-of-file path, scorer on synthetic):
+   they must run and give the expected shapes; they are not equivalence checks.
+If 1, 2 or 3 fails: STOP, write why in results/real_cascade/READY.txt, no further fix in that task.
+
+== 7. Execution (after the user creates APPROVED.txt; one PowerShell command, given in READY.txt) ==
+run_real_cascade.ps1 (detached window; powercfg standby 0 at the start, 30 at the end; each step waits while on
+battery; each python step also checks mains power at its start and every 25-50 clips; logs
+results/real_cascade/run/run_log_<step>.txt; refuses if the run's DONE file exists):
+  1 place   .venv-vlm  run_cascade.py --run --data real (QLoRA epoch 1, window A, seed-0 t-hat) -> predictions.csv
+  2 motion  .venv-ml   run_cascade.py --type --type-source motion_v1 -> type_motion_v1.csv, tracks_motion_v1.jsonl
+  3 vlm-cal .venv-vlm  run_cascade.py --type --type-source vlm8b_calibrated -> type_vlm8b_calibrated.csv (+ .jsonl)
+  4 vlm-cot .venv-vlm  run_cascade.py --type --type-source vlm8b_cot -> type_vlm8b_cot.csv (+ .jsonl)
+  5 score   .venv-ml   run_cascade.py --score-rows --data real -> score.json, report.txt (labels read only here)
+A step starts only if the previous one exited 0. Every output is resumable or refuses to overwrite.
+
+== 8. My choices (the user asked for none to be asked) ==
+Classifier seed 0 only (section 2); one AMENDMENT_4 loading for both VLM rows; scene "not given"; stretch rule for
+non-16:9 frames; last-frame repeat for files that end early; decoded size over metadata size; file-name matching;
+the place input of check 1 from the saved epoch-1 answers; the QLoRA type is not a row; the same bootstrap draws for
+all rows; the 16:9 vs stretched split as descriptive; the Classifier-alone result quoted, not recomputed.

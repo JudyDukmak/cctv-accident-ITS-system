@@ -1,0 +1,87 @@
+{
+ "check": "code tests of the real-data adaptations on synthetic clips (not equivalence)",
+ "clip_numbers": [
+  480,
+  641
+ ],
+ "min_frames_for": {
+  "3.9": 3,
+  "6.0": 3,
+  "7.99": 3,
+  "8.0": 4,
+  "9.99": 4,
+  "10.0": 5,
+  "14.99": 5,
+  "20.0": 5,
+  "30.0": 5
+ },
+ "tests": [
+  {
+   "clip_number": 480,
+   "stretch": {
+    "rule": "stretched to 448x256",
+    "decoded_size": [
+     1920,
+     1080
+    ],
+    "shape": [
+     16,
+     256,
+     448,
+     3
+    ],
+    "indices_equal": true,
+    "mean_abs_diff_vs_training_cache": 1.9414031619117373
+   },
+   "tail": {
+    "n_repeated": 1,
+    "repeat_equals_last": true
+   },
+   "vlm_crop_adapted": {
+    "rule": "decoded size used",
+    "identical_to_stage2": true
+   },
+   "motion_tail": {
+    "normal_rule": "as v1",
+    "normal_frames": 5,
+    "tail_rule": "adapted (C:\\Users\\ASUS\\Documents\\Uni\\Senior 2\\cctv-accident-ITS-system\\ACCIDENT\\dataset\\synthetic_videos\\videos\\sideswipe\\Town05_sideswipe_clear_46.mp4: frame 271 unreadable (window 266..291)): 5 frames decoded, size 1920x1080",
+    "tail_frames": 5,
+    "same_frames": true
+   }
+  },
+  {
+   "clip_number": 641,
+   "stretch": {
+    "rule": "stretched to 448x256",
+    "decoded_size": [
+     1920,
+     1080
+    ],
+    "shape": [
+     16,
+     256,
+     448,
+     3
+    ],
+    "indices_equal": true,
+    "mean_abs_diff_vs_training_cache": 1.1464222499302454
+   },
+   "tail": {
+    "n_repeated": 1,
+    "repeat_equals_last": true
+   },
+   "vlm_crop_adapted": {
+    "rule": "decoded size used",
+    "identical_to_stage2": true
+   },
+   "motion_tail": {
+    "normal_rule": "as v1",
+    "normal_frames": 5,
+    "tail_rule": "adapted (C:\\Users\\ASUS\\Documents\\Uni\\Senior 2\\cctv-accident-ITS-system\\ACCIDENT\\dataset\\synthetic_videos\\videos\\t-bone\\Town03_t-bone_night_40.mp4: frame 490 unreadable (window 485..510)): 5 frames decoded, size 1920x1080",
+    "tail_frames": 5,
+    "same_frames": true
+   }
+  }
+ ],
+ "PASS": true
+}

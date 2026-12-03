@@ -1,0 +1,67 @@
+﻿command: .venv-ml\Scripts\python.exe "C:\Users\ASUS\AppData\Local\Temp\claude\e7e746952dbba4b4\d7ce11e9-9628-4c73-bb11-0efe9522eeba\scratchpad\cmp_place5.py" (script text below)
+import pandas as pd, json
+a = pd.read_csv(r"results\real_cascade\checks\place5\predictions.csv")
+b = pd.read_csv(r"results\cascade_dry_run\predictions.csv")
+b = b[b["seed"] == 0].set_index("clip")
+lst = pd.read_csv(r"results\cascade_dry_run\dry_list.csv")
+cols = ["t_hat", "x", "y", "raw_answer", "valid", "bbox", "qlora_type", "frame_first", "frame_last", "win_start_s", "win_end_s"]
+res = {"check": "place step (modified --run) vs the cascade dry run, 5 synthetic dry-list clips", "clips": []}
+for _, r in a.iterrows():
+    o = b.loc[r["clip"]]
+    num = int(lst.index[lst.iloc[:, 0] == r["clip"]][0]) if (lst.iloc[:, 0] == r["clip"]).any() else None
+    diff = [c for c in cols if c in b.columns and str(r[c]) != str(o[c])]
+    res["clips"].append({"dry_list_row": num, "differing_columns": diff, "t_source": r["t_source"],
+                         "frames_rule": r["frames_rule"], "frames_repeated": int(r["frames_repeated"]), "decoded_size": r["decoded_size"]})
+res["identical"] = sum(not c["differing_columns"] for c in res["clips"])
+res["PASS"] = res["identical"] == len(a) == 5
+print(json.dumps(res, indent=1))
+start: 2026-11-30T12:51:10Z
+{
+ "check": "place step (modified --run) vs the cascade dry run, 5 synthetic dry-list clips",
+ "clips": [
+  {
+   "dry_list_row": 0,
+   "differing_columns": [],
+   "t_source": "classifier",
+   "frames_rule": "training path",
+   "frames_repeated": 0,
+   "decoded_size": "452x254"
+  },
+  {
+   "dry_list_row": 1,
+   "differing_columns": [],
+   "t_source": "classifier",
+   "frames_rule": "training path",
+   "frames_repeated": 0,
+   "decoded_size": "452x254"
+  },
+  {
+   "dry_list_row": 2,
+   "differing_columns": [],
+   "t_source": "classifier",
+   "frames_rule": "training path",
+   "frames_repeated": 0,
+   "decoded_size": "452x254"
+  },
+  {
+   "dry_list_row": 3,
+   "differing_columns": [],
+   "t_source": "classifier",
+   "frames_rule": "training path",
+   "frames_repeated": 0,
+   "decoded_size": "452x254"
+  },
+  {
+   "dry_list_row": 4,
+   "differing_columns": [],
+   "t_source": "classifier",
+   "frames_rule": "training path",
+   "frames_repeated": 0,
+   "decoded_size": "452x254"
+  }
+ ],
+ "identical": 5,
+ "PASS": true
+}
+exit 0
+end: 2026-11-30T12:51:10Z

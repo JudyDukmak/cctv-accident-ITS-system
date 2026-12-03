@@ -1,0 +1,6 @@
+SELECTION RULE (type source for the real run)
+Written 2026-11-29T14:24:15Z (UTC)
+
+Written after the fold-1 reference was known (v1 macro 0.333, success rule met; v2 macro 0.311, not met, single recall 0.077) and before the folds 0 and 2 report was read by the user. Rule: the type source for the real run is motion v1, because on the same fold-1 clips v2 is lower, although fold 1 can only favour v2 (v2 was designed after seeing its errors). The folds 0 and 2 result of v2 is reported as information only and does not change this choice. Stage 4b (chain of thought) is a diagnostic only and not a candidate type source; it was run on a stratified 150-clip sample under AMENDMENT_4, and it was then extended to all 755 clips under AMENDMENT_5 (finished, exit 0).
+Result: on folds 0 and 2, motion v2 did not meet the success rule (macro 0.305, scenario 95% [0.181, 0.451]), so the choice of motion v1 agrees with the clean test.
+Edited 2026-11-30T10:48:22Z: corrected the 4b sentence and added the folds 0 and 2 result.

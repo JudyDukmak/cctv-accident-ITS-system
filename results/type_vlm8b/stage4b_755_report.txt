@@ -1,0 +1,275 @@
+TYPE MODEL, OPTION 1 (ZERO-SHOT QWEN3-VL-8B): STAGE 4b REPORT, PROMPT ONLY (CHAIN-OF-THOUGHT), ALL 755 FOLD-1 CLIPS (AMENDMENT_5)
+Synthetic only; no real file. As STAGE4_PLAN.txt (sha256 d27e75056819bae4576b223d4c6cf6efeeecda539d18c964da5ee5fc0d3f3807), PROMPT_COT.txt sha256 85f87cfea6c1aee22b3eabf6373255ae114e8b27173eb7632e288de333b3af5d, PLAN.txt sha256 d00eb03c32c0e2d200c3e81637c274840d8517a3620a9f360ecde0ae112deff6, PROMPT.txt sha256 a85361c1b94c6773d9f797de809ca7d90321f755150c723ef66bdee35c5aa552; loading AMENDMENT_1, AMENDMENT_2 step 2, AMENDMENT_3 (sha256 a14e8dd6d72706eadbe7ad1ee020c19da2f2d15dfba6aa37d0092411ec6b2aea), AMENDMENT_4 (sha256 37002037105d20885cba970cef242b2fd6b1101d07e1a8fbbf256e54eb24523d); extension AMENDMENT_5 (sha256 1c4e8b134cabeeba6f303b50b6714de6343b5f25c032beef2061a9bbc1a17920). 4b is a DIAGNOSTIC ONLY, not a candidate type source. Earlier files and results unchanged; nothing committed.
+
+Run 4b changes only the prompt: PROMPT_COT.txt instead of PROMPT.txt; the crop exactly as stage 2 (448 x 448), scene 'not given', greedy generate with max_new_tokens 384; type parsed from the LAST JSON object of the answer.
+The 150 answers of the stratified sample (AMENDMENT_4, stage4b_answers_150.jsonl) are reused unchanged; the other 605 clips were run with the same settings. stage4b_answers_755.jsonl starts with the exact bytes of the 150 file (checked).
+
+1. RUN
+  150-clip run session 2026-11-29T08:12:02Z -> 2026-11-29T08:40:53Z: 150 clips in 28.8 min (done before 0; total after 150); load 6.1 s; GPU after load 4.41 GB; power start 'BatteryStatus 2 (2 = on AC mains), charge 80%', end 'BatteryStatus 2 (2 = on AC mains), charge 80%'
+  605-clip extension session 2026-11-29T14:31:22Z -> 2026-11-29T16:28:30Z: 605 clips in 117.0 min (done before 150; total after 755); load 8.7 s; GPU after load 4.41 GB; power start 'BatteryStatus 2 (2 = on AC mains), charge 69%', end 'BatteryStatus 2 (2 = on AC mains), charge 80%'
+  generation (755): new tokens mean 96.7, median 88, max 384; stopped at EOS 752; hit the 384-token limit 3; generate mean 10.9 s (max 36.8); 0.114 s per new token; per clip 11.6 s; total 2.42 h; max peak GPU allocated 6.03 GB (reserved 6.21 GB)
+
+2. SCORE, 4b ON ALL 755 CLIPS (an invalid answer counts as wrong)
+  stage4b_cot: accuracy 0.388; macro accuracy 0.350
+    per-type recall: head-on 0.029 (n=174); rear-end 0.430 (n=277); t-bone 0.870 (n=184); sideswipe 0.037 (n=107); single 0.385 (n=13)
+    answer distribution: head-on 33, rear-end 212, t-bone 458, sideswipe 18, single 31, invalid 3
+    confusion matrix (rows true, columns predicted; counts / row-normalised):
+                             head-on      rear-end        t-bone     sideswipe        single       invalid
+      true head-on          5 / 0.03     14 / 0.08    145 / 0.83      1 / 0.01      8 / 0.05      1 / 0.01
+      true rear-end        21 / 0.08    119 / 0.43    116 / 0.42     10 / 0.04     11 / 0.04      0 / 0.00
+      true t-bone           2 / 0.01     14 / 0.08    160 / 0.87      2 / 0.01      5 / 0.03      1 / 0.01
+      true sideswipe        4 / 0.04     63 / 0.59     33 / 0.31      4 / 0.04      2 / 0.02      1 / 0.01
+      true single           1 / 0.08      2 / 0.15      4 / 0.31      1 / 0.08      5 / 0.38      0 / 0.00
+  4b invalid answers: 3 (by reason {'no JSON object': 3}; of these, hit the token limit 3); first 3 examples (last 300 characters):
+    Town05_head-on_wet_01: no JSON object; new tokens 384; hit limit True; ...'ving from bottom right to left? Wait — red car is moving from bottom right to left? No — red car is moving from bottom right to left? Wait — red car is moving from bottom right to left? No — red car is moving from bottom right to left? Wait — red car is moving from bottom right to left? No — red car'
+    Town05_sideswipe_sunset_43: no JSON object; new tokens 384; hit limit True; ...' white car, which is moving away. So they are crossing at about 90 degrees? The red car is moving toward the camera and appears to be crossing paths with the black and white car, which is moving away. So they are crossing at about 90 degrees? The red car is moving toward the camera and appears to be'
+    Town03_t-bone_wet_06: no JSON object; new tokens 384; hit limit True; ...'are not in contact. The silver car is moving left to right, and the black pickup is moving left to right, but they are not in contact. The silver car is moving left to right, and the blue car is moving left to right, but they are not in contact. The black pickup is moving left to right, and the blue'
+  same answer as 4b on: stage2_greedy 470 / 755; stage3_calibrated 445 / 755; stage4a_uncalibrated 468 / 755; stage4a_calibrated 406 / 755; motion_v1_partB 226 / 755; qlora_epoch1 181 / 755; majority_scenario_folds 212 / 755
+  files: stage4b_755_confusion_counts.csv, stage4b_755_confusion_rownorm.csv (4b), stage4b_755_confusion.png (4b, stage 2, stage 3 calibrated, stage 4a calibrated, motion v1 Part B, QLoRA epoch 1)
+
+3. COMPARISON ON THE SAME 755 CLIPS (scenario and clip 95% bootstrap intervals of macro accuracy; 2,000 draws, seed 0)
+    model                        accuracy   macro   scenario CI      clip CI          per-type recall head-on/rear-end/t-bone/sideswipe/single
+    stage4b_cot                     0.388   0.350   [0.150, 0.627]   [0.293, 0.406]   0.029 / 0.430 / 0.870 / 0.037 / 0.385
+    stage2_greedy                   0.307   0.344   [0.155, 0.617]   [0.286, 0.404]   0.000 / 0.101 / 0.870 / 0.364 / 0.385
+    stage3_calibrated               0.330   0.349   [0.193, 0.531]   [0.291, 0.410]   0.126 / 0.173 / 0.783 / 0.280 / 0.385
+    stage4a_uncalibrated            0.285   0.224   [0.003, 0.500]   [0.216, 0.232]   0.000 / 0.108 / 1.000 / 0.009 / 0.000
+    stage4a_calibrated              0.253   0.246   [0.103, 0.415]   [0.190, 0.306]   0.063 / 0.217 / 0.614 / 0.028 / 0.308
+    motion_v1_partB                 0.355   0.333   [0.219, 0.445]   [0.269, 0.396]   0.328 / 0.545 / 0.245 / 0.084 / 0.462
+    qlora_epoch1                    0.306   0.258   [0.006, 0.428]   [0.238, 0.278]   0.626 / 0.007 / 0.647 / 0.009 / 0.000
+    majority_scenario_folds         0.367   0.200   [0.000, 0.500]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+    sources: stage2_greedy = stage-2 answer after the scene rule; stage3_calibrated recomputed from stage3_scores.jsonl (q from its 755 clips); stage4a_* from stage4a_predictions.csv (q from the 4a run); motion_v1_partB = motion_track of results/type_motion/track_predictions.csv; qlora_epoch1 = pred_type of results/qlora_train/val_epoch1.csv (equal to the column in track_predictions.csv, checked); majority_scenario_folds = majority type of folds 0 and 2 (macro 0.20 by construction).
+  answer distribution: stage2_greedy: head-on 0, rear-end 37, t-bone 502, sideswipe 183, single 33, invalid 0; stage3_calibrated: head-on 56, rear-end 77, t-bone 415, sideswipe 154, single 53, invalid 0; stage4a_uncalibrated: head-on 0, rear-end 46, t-bone 702, sideswipe 6, single 1, invalid 0; stage4a_calibrated: head-on 107, rear-end 80, t-bone 511, sideswipe 34, single 23, invalid 0; motion_v1_partB: head-on 89, rear-end 358, t-bone 111, sideswipe 48, single 149, invalid 0; qlora_epoch1: head-on 531, rear-end 27, t-bone 174, sideswipe 9, single 14, invalid 0
+
+4. 4b ON THE 150-CLIP STRATIFIED SAMPLE (AMENDMENT_4) AND ON THE OTHER 605 CLIPS
+  4b, stage 2 and stage 3 calibrated on the 150 sample clips equal stage4b_metrics.json (the 150-clip result, stage4b_report.txt). On the stratified sample accuracy is not comparable with accuracy on all 755; macro accuracy is.
+    model                        accuracy   macro   scenario CI      clip CI          per-type recall head-on/rear-end/t-bone/sideswipe/single
+    stage4b_cot                     0.333   0.341   [0.138, 0.604]   [0.272, 0.409]   0.029 / 0.471 / 0.824 / 0.000 / 0.385
+    stage2_greedy                   0.333   0.342   [0.147, 0.632]   [0.275, 0.412]   0.000 / 0.059 / 0.882 / 0.382 / 0.385
+    stage3_calibrated               0.373   0.376   [0.233, 0.559]   [0.297, 0.454]   0.229 / 0.147 / 0.794 / 0.324 / 0.385
+    stage4a_uncalibrated            0.260   0.229   [0.010, 0.500]   [0.206, 0.257]   0.000 / 0.118 / 1.000 / 0.029 / 0.000
+    stage4a_calibrated              0.233   0.244   [0.127, 0.397]   [0.173, 0.316]   0.057 / 0.265 / 0.529 / 0.059 / 0.308
+    motion_v1_partB                 0.387   0.396   [0.271, 0.522]   [0.316, 0.479]   0.400 / 0.706 / 0.324 / 0.088 / 0.462
+    qlora_epoch1                    0.340   0.296   [0.010, 0.493]   [0.251, 0.341]   0.714 / 0.029 / 0.735 / 0.000 / 0.000
+    majority_scenario_folds         0.227   0.200   [0.000, 0.500]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+  on the 605 clips outside the sample (descriptive; not a separate test):
+    stage4b_cot: n 605; accuracy 0.402; macro 0.347; recall head-on 0.029 / rear-end 0.424 / t-bone 0.880 / sideswipe 0.055 / single n/a
+    stage2_greedy: n 605; accuracy 0.301; macro 0.332; recall head-on 0.000 / rear-end 0.107 / t-bone 0.867 / sideswipe 0.356 / single n/a
+    stage3_calibrated: n 605; accuracy 0.319; macro 0.329; recall head-on 0.101 / rear-end 0.177 / t-bone 0.780 / sideswipe 0.260 / single n/a
+
+5. SPLIT: true box vs the crop (macro accuracy / accuracy; n)
+  fully inside (n 407): stage4b_cot 0.319 / 0.410; stage2_greedy 0.293 / 0.329; stage3_calibrated 0.311 / 0.359; stage4a_uncalibrated 0.220 / 0.317; stage4a_calibrated 0.328 / 0.287; motion_v1_partB 0.425 / 0.445; qlora_epoch1 0.244 / 0.349; majority_scenario_folds 0.200 / 0.290
+    stage4b_cot recall: head-on 0.017 (n=116), rear-end 0.449 (n=118), t-bone 0.940 (n=117), sideswipe 0.020 (n=50), single 0.167 (n=6)
+  outside (n 186): stage4b_cot 0.317 / 0.398; stage2_greedy 0.340 / 0.344; stage3_calibrated 0.339 / 0.333; stage4a_uncalibrated 0.224 / 0.371; stage4a_calibrated 0.167 / 0.242; motion_v1_partB 0.211 / 0.242; qlora_epoch1 0.286 / 0.360; majority_scenario_folds 0.200 / 0.366
+    stage4b_cot recall: head-on 0.033 (n=30), rear-end 0.368 (n=68), t-bone 0.738 (n=61), sideswipe 0.045 (n=22), single 0.400 (n=5)
+  partly inside (n 162): stage4b_cot 0.482 / 0.321; stage2_greedy 0.479 / 0.210; stage3_calibrated 0.514 / 0.253; stage4a_uncalibrated 0.228 / 0.105; stage4a_calibrated 0.171 / 0.179; motion_v1_partB 0.200 / 0.259; qlora_epoch1 0.262 / 0.136; majority_scenario_folds 0.200 / 0.562
+    stage4b_cot recall: head-on 0.071 (n=28), rear-end 0.451 (n=91), t-bone 0.833 (n=6), sideswipe 0.057 (n=35), single 1.000 (n=2)
+  (types are unevenly represented within a split group; compare models within a group.)
+
+6. PERCEPTION CHECK (descriptive; keyword rules fixed in STAGE4_PLAN.txt; negations not handled)
+  step-2 marker missing in 1 answers (whole answer before the last JSON used)
+  stated relation (columns) by true type (rows): counts / row share; expected: head-on opposite, rear-end same, t-bone crossing, sideswipe same or opposite
+                          same      opposite      crossing       unclear   share as expected
+    head-on          13 / 0.07     20 / 0.11    107 / 0.61     34 / 0.20   0.115
+    rear-end        116 / 0.42     47 / 0.17     71 / 0.26     43 / 0.16   0.419
+    t-bone           14 / 0.08     16 / 0.09    132 / 0.72     22 / 0.12   0.717
+    sideswipe        57 / 0.53     15 / 0.14     18 / 0.17     17 / 0.16   0.673
+    single            3 / 0.23      3 / 0.23      3 / 0.23      4 / 0.31   n/a
+  stated relation (rows) by the 4b answer (columns): counts
+                    head-on   rear-end     t-bone  sideswipe     single
+    same                  0        189          2         12          0
+    opposite             33         10         56          0          1
+    crossing              0          4        319          4          4
+    unclear               0          9         81          2         26
+
+7. SUCCESS RULE (PLAN.txt): macro accuracy above 0.20 with the 95% scenario bootstrap interval excluding 0.20 (2,000 draws, seed 0); clip interval reported next to it. 4b is a diagnostic only (AMENDMENT_4, AMENDMENT_5).
+  stage4b_cot: macro 0.350; scenario 95% [0.150, 0.627] (mean 0.355); clip 95% [0.293, 0.406]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage2_greedy: macro 0.344; scenario 95% [0.155, 0.617] (mean 0.348); clip 95% [0.286, 0.404]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage3_calibrated: macro 0.349; scenario 95% [0.193, 0.531] (mean 0.353); clip 95% [0.291, 0.410]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage4a_uncalibrated: macro 0.224; scenario 95% [0.003, 0.500] (mean 0.228); clip 95% [0.216, 0.232]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage4a_calibrated: macro 0.246; scenario 95% [0.103, 0.415] (mean 0.250); clip 95% [0.190, 0.306]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  motion_v1_partB: macro 0.333; scenario 95% [0.219, 0.445] (mean 0.333); clip 95% [0.269, 0.396]; RESULT: SUCCESS (macro above 0.20; scenario interval excludes 0.20)
+  qlora_epoch1: macro 0.258; scenario 95% [0.006, 0.428] (mean 0.258); clip 95% [0.238, 0.278]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  majority_scenario_folds: macro 0.200; scenario 95% [0.000, 0.500] (mean 0.200); clip 95% [0.200, 0.200]; RESULT: NOT MET (macro not above 0.20; scenario interval does not exclude 0.20)
+  Caveats (STAGE4_PLAN.txt, as stage 3): fold 1 has 5 scenarios, each one type, so the scenario interval is wide and the clip interval (clips treated as independent) too narrow; the fold-1 type mix (rear-end 277, t-bone 184, head-on 174, sideswipe 107, single 13) is not the real one; synthetic images differ from real ones; clip names contain the true type but the model never sees them.
+
+8. 20 RANDOM ANSWERS (numpy default_rng(0).choice(755, 20, replace=False) over the 755 clips sorted by rgb_path)
+  [12] Town05_head-on_clear_18: true head-on; parsed t-bone; stated relation unclear; in the 150 sample False
+    Step 1:
+    - The gray sedan was moving from right to left, crossing the intersection.
+    - The black sedan was moving from left to right, approaching the intersection.
+    
+    Step 2:
+    - The two vehicles were moving in opposite directions (roughly right to left vs. left to right), crossing at about 90 degrees.
+    - The front of the gray sedan made contact with the side of the black sedan.
+    
+    {"type": "t-bone"}
+  [30] Town05_head-on_clear_42: true head-on; parsed t-bone; stated relation unclear; in the 150 sample True
+    Step 1: The white van was moving right to left, crossing the intersection. The dark sedan was moving left to right, in the same lane as the van, and appears to have been struck by the van’s rear. The SUV in the foreground is stationary or moving very slowly, not involved in the collision.
+    
+    Step 2: The two vehicles were moving in opposite directions (van left to right, sedan right to left) — but since the van crossed into the sedan’s path, it’s more accurate to say they were crossing at about 90 degrees. The rear of the van made contact with the side of the sedan.
+    
+    {"type": "t-bone"}
+  [55] Town05_head-on_night_27: true head-on; parsed t-bone; stated relation unclear; in the 150 sample False
+    Step 1:
+    - The dark SUV (top lane) is moving forward, away from the camera, in the top lane.
+    - The dark sedan (middle lane) is moving forward, away from the camera, in the middle lane.
+    - The silver sedan (bottom right) is moving forward, away from the camera, entering from the bottom right.
+    - The bus (bottom left) is moving forward, away from the camera, entering from the bottom left.
+    
+    Step 2:
+    - The two vehicles moving in the same direction (dark SUV and dark sedan) are not involved in the collision.
+    - The silver sedan and the bus are moving in opposite directions relative to each other.
+    - The silver sedan is moving toward the right side of the frame, while the bus is moving toward the left side of the frame.
+    - The front of the silver sedan makes contact with the rear of the bus.
+    - The collision is a rear-end collision, but the vehicles are not in the same lane; the silver sedan is crossing into the bus’s lane.
+    
+    {"type": "t-bone"}
+  [130] Town05_head-on_sunset_34: true head-on; parsed t-bone; stated relation opposite; in the 150 sample False
+    Step 1: The white van was moving left to right, approaching the intersection. The dark-colored car was moving right to left, crossing the intersection.
+    
+    Step 2: The two vehicles were moving in opposite directions. The front of the van made contact with the side of the car.
+    
+    {"type": "t-bone"}
+  [199] Town05_rear-end_clear_219: true rear-end; parsed rear-end; stated relation same; in the 150 sample False
+    Step 1:
+    - Black car: moving right to left, approaching the intersection.
+    - White car: moving right to left, approaching the intersection.
+    
+    Step 2:
+    - Same direction (both right to left).
+    - Contact: front of white car hits rear of black car.
+    
+    {"type": "rear-end"}
+  [227] Town05_rear-end_night_118: true rear-end; parsed t-bone; stated relation unclear; in the 150 sample False
+    Step 1:
+    - The black SUV was moving left to right, crossing the intersection.
+    - The white SUV was moving right to left, entering the intersection from the right side.
+    
+    Step 2:
+    - The vehicles were moving in opposite directions (left to right vs. right to left), crossing at about 90 degrees.
+    - The front of the black SUV made contact with the side of the white SUV.
+    
+    {"type": "t-bone"}
+  [376] Town05_rear-end_sunset_234: true rear-end; parsed rear-end; stated relation same; in the 150 sample False
+    Step 1: The maroon sedan was moving left to right in its lane, approaching the camera’s viewpoint. The white van was also moving left to right, in the adjacent lane, and appears to be overtaking or approaching the sedan from behind. The sedan’s front bumper is visible, and the van’s front bumper is visible — both vehicles are in the same direction of travel.
+    
+    Step 2: The two vehicles were moving in the same direction. The front of the van made contact with the rear of the sedan.
+    
+    {"type": "rear-end"}
+  [377] Town05_rear-end_sunset_236: true rear-end; parsed single; stated relation unclear; in the 150 sample False
+    Step 1: There are no vehicles in motion in the frames. All vehicles are stationary. No collision is occurring or has occurred.
+    
+    Step 2: No collision detected — no vehicles moving, no contact.
+    
+    {"type": "single"}
+  [409] Town05_rear-end_wet_145: true rear-end; parsed t-bone; stated relation crossing; in the 150 sample True
+    Step 1:
+    - Fire truck: moving left to right, approaching the intersection.
+    - Car: moving right to left, entering the intersection from the top-left.
+    
+    Step 2:
+    - Directions: crossing at about 90 degrees.
+    - Contact: front of the car hits the side of the fire truck.
+    
+    {"type": "t-bone"}
+  [422] Town05_rear-end_wet_209: true rear-end; parsed rear-end; stated relation same; in the 150 sample False
+    Step 1: The red sedan is moving forward (away from the camera) in its lane. The black SUV enters from the right and moves forward (away from the camera) into the same lane, approaching the sedan.
+    
+    Step 2: The two vehicles were moving in the same direction. The front of the black SUV made contact with the rear of the red sedan.
+    
+    {"type": "rear-end"}
+  [454] Town05_sideswipe_clear_03: true sideswipe; parsed t-bone; stated relation opposite; in the 150 sample True
+    Step 1: The red sedan is moving right to left across the intersection, approaching the intersection from the right side of the frame. The white van is stationary at the intersection, facing the camera. The blue sedan is moving left to right in the same lane as the red sedan, but it is behind the red sedan and appears to be approaching the intersection from the left side of the frame.
+    
+    Step 2: The red sedan and the white van are moving in opposite directions relative to each other — the red sedan is moving toward the intersection from the right, while the white van is stationary at the intersection. The front of the red sedan makes contact with the side of the white van. The blue sedan is not involved in the collision.
+    
+    {"type": "t-bone"}
+  [469] Town05_sideswipe_clear_26: true sideswipe; parsed rear-end; stated relation same; in the 150 sample False
+    Step 1:
+    - The blue car: moving left to right, approaching the white van.
+    - The white van: moving left to right, approaching the blue car.
+    - The white bus: moving left to right, behind the van and car, not directly involved in contact.
+    
+    Step 2:
+    - Same direction: both the blue car and white van are moving left to right.
+    - Contact: front of the blue car hits the rear of the white van.
+    
+    {"type": "rear-end"}
+  [475] Town05_sideswipe_clear_33: true sideswipe; parsed rear-end; stated relation same; in the 150 sample False
+    Step 1:
+    - Red car: moving left to right, stopped at intersection.
+    - Black truck: moving left to right, approaching from behind, slowing down.
+    
+    Step 2:
+    - Same direction (both left to right).
+    - Contact: front of black truck hits rear of red car.
+    
+    {"type": "rear-end"}
+  [484] Town05_sideswipe_night_05: true sideswipe; parsed rear-end; stated relation same; in the 150 sample False
+    Step 1: 
+    - White van: moving left to right, approaching the intersection or stop line.
+    - Red car: moving left to right, in the same lane or adjacent lane, following or alongside the van.
+    
+    Step 2:
+    - Same direction (both left to right).
+    - Contact: front of red car hits rear of white van.
+    
+    {"type": "rear-end"}
+  [547] Town05_sideswipe_sunset_44: true sideswipe; parsed rear-end; stated relation same; in the 150 sample True
+    Step 1:
+    - The silver car: moving toward the camera, then stops abruptly.
+    - The red fire truck: moving toward the camera, then stops abruptly.
+    
+    Step 2:
+    - Same direction.
+    - Contact: front of the silver car hits the rear of the fire truck.
+    
+    {"type": "rear-end"}
+  [605] Town03_t-bone_clear_42: true t-bone; parsed t-bone; stated relation opposite; in the 150 sample False
+    Step 1: The black car was moving right to left along the curved road, while the red car was moving left to right along the adjacent curved road, approaching the intersection. Both were on curved paths converging toward the center.
+    
+    Step 2: The two vehicles were moving in opposite directions along intersecting curved paths. The front of the black car made contact with the side of the red car.
+    
+    {"type": "t-bone"}
+  [626] Town03_t-bone_night_18: true t-bone; parsed t-bone; stated relation crossing; in the 150 sample True
+    Step 1:
+    - Gray SUV: turning left from the curved road, moving toward the camera’s left.
+    - Red car: approaching from the right, moving toward the camera’s left, in the same lane as the SUV’s path.
+    
+    Step 2:
+    - Directions: crossing at about 90 degrees.
+    - Contact: front of the red car hit the side of the gray SUV.
+    
+    {"type": "t-bone"}
+  [681] Town03_t-bone_rain_45: true t-bone; parsed head-on; stated relation opposite; in the 150 sample False
+    Step 1: 
+    - The blue car was moving left to right, approaching the roundabout. 
+    - The ambulance was moving right to left, approaching the roundabout from the opposite direction.
+    
+    Step 2:
+    - The vehicles were moving in opposite directions.
+    - The front of the blue car made contact with the rear of the ambulance.
+    
+    {"type": "head-on"}
+  [705] Town03_t-bone_sunset_31: true t-bone; parsed t-bone; stated relation crossing; in the 150 sample False
+    Step 1: 
+    - Black car: moving left to right, then turns slightly toward the red car.
+    - Red car: moving right to left, approaching the black car from the side.
+    
+    Step 2:
+    - Directions: crossing at about 90 degrees.
+    - Contact: front of red car hits side of black car.
+    
+    {"type": "t-bone"}
+  [728] Town03_t-bone_wet_14: true t-bone; parsed t-bone; stated relation crossing; in the 150 sample True
+    Step 1:
+    - The silver van: turning right, moving from top-right toward bottom-left.
+    - The yellow car: moving from bottom-left toward top-right, entering the intersection.
+    
+    Step 2:
+    - Directions: crossing at about 90 degrees.
+    - Contact: front of yellow car hit side of silver van.
+    
+    {"type": "t-bone"}
+
+9. FILES: AMENDMENT_5.txt, stage4b_answers_755.jsonl (full answers; no true types), stage4b_sessions_755.jsonl, stage4b_755_predictions.csv, stage4b_755_metrics.json, stage4b_755_confusion_*.csv/png, run_log_type_cot_755_*.txt; scripts type_vlm8b_stage4b_amend5.py, run_type_cot_755.ps1. The 150-clip files (stage4b_answers_150.jsonl, stage4b_report.txt, ...) are unchanged.

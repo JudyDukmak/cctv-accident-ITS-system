@@ -1,0 +1,29 @@
+command: .venv-vlm\Scripts\python.exe run_cascade.py --type --type-source vlm8b_cot --data real --out results\real_cascade\run   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system; HF_HUB_OFFLINE=1; attempt 1)
+start: 2026-11-30T15:41:46Z
+2026-11-30T15:41:46+00:00 START/RESUME vlm8b_cot (real): 0 clips done, 400 to do; run_cascade.py sha256 f9f3c7fdf48ce0e401a15da9a57dc6fa3f2607dd9a4bf49416b77271ff43f12d; PLAN.txt sha256 2278530f2a2eb3066d37b7c043701048b6ca895179432f52fbc28e867300b76d
+W1130 18:41:50.454000 26348 .venv-vlm\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   3%|▎         | 21/750 [00:00<00:03, 196.52it/s]Loading weights:   5%|▌         | 41/750 [00:00<00:03, 182.99it/s]Loading weights:   8%|▊         | 60/750 [00:00<00:04, 158.68it/s]Loading weights:  10%|█         | 78/750 [00:00<00:04, 152.98it/s]Loading weights:  13%|█▎        | 97/750 [00:00<00:04, 161.48it/s]Loading weights:  15%|█▌        | 114/750 [00:00<00:03, 161.21it/s]Loading weights:  18%|█▊        | 133/750 [00:00<00:03, 168.50it/s]Loading weights:  20%|██        | 150/750 [00:00<00:03, 167.68it/s]Loading weights:  22%|██▏       | 167/750 [00:01<00:03, 153.47it/s]Loading weights:  25%|██▍       | 186/750 [00:01<00:03, 155.21it/s]Loading weights:  28%|██▊       | 207/750 [00:01<00:03, 167.65it/s]Loading weights:  30%|██▉       | 224/750 [00:01<00:03, 157.93it/s]Loading weights:  32%|███▏      | 243/750 [00:01<00:03, 159.17it/s]Loading weights:  35%|███▍      | 260/750 [00:01<00:03, 158.44it/s]Loading weights:  37%|███▋      | 277/750 [00:01<00:03, 154.91it/s]Loading weights:  39%|███▉      | 293/750 [00:01<00:03, 148.35it/s]Loading weights:  41%|████▏     | 310/750 [00:01<00:02, 152.18it/s]Loading weights:  43%|████▎     | 326/750 [00:02<00:02, 153.30it/s]Loading weights:  46%|████▌     | 343/750 [00:02<00:02, 157.31it/s]Loading weights:  48%|████▊     | 361/750 [00:02<00:02, 163.22it/s]Loading weights:  50%|█████     | 378/750 [00:02<00:02, 159.81it/s]Loading weights:  53%|█████▎    | 395/750 [00:02<00:02, 160.79it/s]Loading weights:  63%|██████▎   | 472/750 [00:02<00:00, 332.42it/s]Loading weights:  72%|███████▏  | 543/750 [00:02<00:00, 434.28it/s]Loading weights:  81%|████████  | 604/750 [00:02<00:00, 481.77it/s]Loading weights:  89%|████████▉ | 666/750 [00:02<00:00, 521.71it/s]Loading weights:  96%|█████████▌| 720/750 [00:02<00:00, 518.57it/s]Loading weights: 100%|██████████| 750/750 [00:03<00:00, 236.28it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+step 2: loaded in 6.1 s; GPU allocated 4.41 GB (reserved 4.41 GB); 4-bit modules {'visual': 0, 'language_model': 252, 'other': 0}; on CPU {}
+2026-11-30T15:41:57Z AMENDMENT_3 + 4: lm_head and embed_tokens on the CPU ({'module': 'model.language_model.embed_tokens', 'stored_key': 'model.language_model.embed_tokens.weight', 'shape': [151936, 4096], 'dtype': 'torch.bfloat16', 'device': 'cpu', 'padding_idx': None, 'hook_removed': 'AlignDevicesHook'}); offloaded modules left []; GPU allocated 4.41 GB
+2026-11-30T15:41:57+00:00 vlm8b_cot: model loaded (6.1 s; GPU after the CPU modules 4.41 GB); power BatteryStatus 2 (2 = on AC mains), charge 80%
+2026-11-30T15:45:50+00:00 vlm8b_cot 20/400 this session in 3.9 min (11.68 s/clip); last peak 6.02 GB
+2026-11-30T15:46:48+00:00 vlm8b_cot 25/400 this session in 4.8 min (11.64 s/clip); last peak 6.02 GB
+2026-11-30T15:51:23+00:00 vlm8b_cot 50/400 this session in 9.4 min (11.33 s/clip); last peak 6.02 GB
+2026-11-30T15:56:29+00:00 vlm8b_cot 75/400 this session in 14.5 min (11.63 s/clip); last peak 6.02 GB
+2026-11-30T16:01:20+00:00 vlm8b_cot 100/400 this session in 19.4 min (11.63 s/clip); last peak 6.02 GB
+2026-11-30T16:06:31+00:00 vlm8b_cot 125/400 this session in 24.6 min (11.79 s/clip); last peak 6.02 GB
+2026-11-30T16:11:25+00:00 vlm8b_cot 150/400 this session in 29.5 min (11.79 s/clip); last peak 6.02 GB
+2026-11-30T16:16:22+00:00 vlm8b_cot 175/400 this session in 34.4 min (11.80 s/clip); last peak 6.02 GB
+2026-11-30T16:21:07+00:00 vlm8b_cot 200/400 this session in 39.2 min (11.75 s/clip); last peak 6.02 GB
+2026-11-30T16:25:49+00:00 vlm8b_cot 225/400 this session in 43.9 min (11.70 s/clip); last peak 6.02 GB
+2026-11-30T16:30:59+00:00 vlm8b_cot 250/400 this session in 49.0 min (11.77 s/clip); last peak 6.02 GB
+2026-11-30T16:36:16+00:00 vlm8b_cot 275/400 this session in 54.3 min (11.85 s/clip); last peak 6.02 GB
+2026-11-30T16:41:08+00:00 vlm8b_cot 300/400 this session in 59.2 min (11.84 s/clip); last peak 6.02 GB
+2026-11-30T16:45:40+00:00 vlm8b_cot 325/400 this session in 63.7 min (11.76 s/clip); last peak 6.02 GB
+2026-11-30T16:50:24+00:00 vlm8b_cot 350/400 this session in 68.5 min (11.74 s/clip); last peak 6.02 GB
+2026-11-30T16:55:26+00:00 vlm8b_cot 375/400 this session in 73.5 min (11.76 s/clip); last peak 6.02 GB
+2026-11-30T17:00:15+00:00 vlm8b_cot 400/400 this session in 78.3 min (11.75 s/clip); last peak 6.02 GB
+2026-11-30T17:00:16+00:00 FINISHED vlm8b_cot: 400 clips this session; power BatteryStatus 2 (2 = on AC mains), charge 80%
+exit 0
+end: 2026-11-30T17:00:17Z

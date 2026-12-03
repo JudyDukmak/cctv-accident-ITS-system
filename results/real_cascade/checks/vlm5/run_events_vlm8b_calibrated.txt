@@ -1,0 +1,4 @@
+2026-11-30T12:46:36+00:00 START/RESUME vlm8b_calibrated (synthetic): 0 clips done, 5 to do; run_cascade.py sha256 f9f3c7fdf48ce0e401a15da9a57dc6fa3f2607dd9a4bf49416b77271ff43f12d; PLAN.txt sha256 2278530f2a2eb3066d37b7c043701048b6ca895179432f52fbc28e867300b76d
+2026-11-30T12:47:16+00:00 vlm8b_calibrated: model loaded (11.7 s; GPU after the CPU modules 4.41 GB); power BatteryStatus 2 (2 = on AC mains), charge 80%
+2026-11-30T12:47:36+00:00 vlm8b_calibrated 5/5 this session in 0.3 min (3.94 s/clip); last peak 5.89 GB
+2026-11-30T12:47:36+00:00 FINISHED vlm8b_calibrated: 5 clips this session; power BatteryStatus 2 (2 = on AC mains), charge 80%

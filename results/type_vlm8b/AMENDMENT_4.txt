@@ -1,0 +1,77 @@
+AMENDMENT 4 TO THE TYPE MODEL OPTION 1 PLAN (zero-shot Qwen3-VL-8B): INPUT EMBEDDING LOOKED UP ON THE CPU, AND STAGE 4b
+ON A 150-CLIP SAMPLE
+Written 2026-11-29T08:10Z (11:10 local, UTC+3), before any stage-4b answer exists (stage4b_smoke.jsonl,
+stage4b_smoke_retry1.jsonl and stage4b_smoke_amend3.jsonl are 0 bytes; no stage4b_answers*.jsonl exists). PLAN.txt,
+PROMPT.txt, AMENDMENT_1.txt, AMENDMENT_2.txt, AMENDMENT_3.txt, STAGE4_PLAN.txt, PROMPT_COT.txt, STAGE4_SHA256.txt,
+STAGE4_NOTE_oom.txt and STAGE4B_DONE.txt (the AMENDMENT_3 attempt) are not changed. PROMPT_COT.txt still matches
+STAGE4_SHA256.txt (85f87cfea6c1aee22b3eabf6373255ae114e8b27173eb7632e288de333b3af5d; checked by the scripts).
+
+== Cause of the AMENDMENT_3 failure (debug run 2026-11-29T08:04-08:07Z: type_vlm8b_amend4_debug.py ->
+   amend4_debug.json, run_log_amend4_debug.txt; old PROMPT.txt on stage-1 clip #26 only, no 4b answer produced) ==
+AMENDMENT_2 step 2 offloads TWO modules to the CPU, model.language_model.embed_tokens and lm_head, and both have the
+same weight size ([151936, 4096] bf16 = 1.16 GiB). accelerate's offload hook copies the whole weight of each to the GPU
+at every forward pass, i.e. at the prefill and again at every decoding step. Stage-4b attempt 1 and retry 1 failed in
+the prefill at the lm_head copy (STAGE4_NOTE_oom.txt), so AMENDMENT_3 moved only lm_head to the CPU. With that, the
+prefill passed, and the AMENDMENT_3 smoke test failed at a later decoding step in the embed_tokens copy (traceback:
+generate -> _sample -> model_forward -> get_input_embeddings() -> accelerate pre_forward -> "Tried to allocate
+1.16 GiB"; 4.77 GiB allocated, 1.30 GiB reserved but free in pieces, 799 MiB free on the card). Measured in the debug run
+with the AMENDMENT_3 loading: the only module still offloaded was embed_tokens; each of its calls allocated 1.174 GB on
+the GPU for the copy (9 calls for the 9-token stage-2 answer, 384 calls in a forced 384-token decode), and the free
+memory on the card fell to 0.000 GB. The CPU lm_head WAS active on the generate path: 384 of 384 lm_head calls, one
+position per call in the prefill and in every decoding step (generate passes logits_to_keep = 1), no GPU memory used
+by lm_head. So generate does not compute logits for all prompt positions; that was not the cause. The AMENDMENT_3
+equivalence check passed because it tested the numbers (identical answers, score difference 0.0000), not the memory
+headroom with the longer chain-of-thought input: with the old prompt the 1.16 GiB copy happened to fit (also in the
+forced 384-token decode), with PROMPT_COT.txt it did not.
+
+== Fix (does not change what is computed) ==
+After the model is loaded exactly as AMENDMENT_1 + AMENDMENT_2 step 2 and AMENDMENT_3 is applied (lm_head computed on
+the CPU), the offload hook is also removed from embed_tokens, and embed_tokens is replaced by a module that holds the
+same stored bf16 weight (the tensor accelerate kept in CPU RAM, from the hook's weights map; no copy to the GPU) and
+does: token ids -> CPU -> torch.nn.functional.embedding with that weight (padding_idx as before; max_norm none, as
+before) -> rows back to the GPU, bf16 as before. An embedding lookup is an exact row copy, so the output is identical
+(checked: torch.equal of the hooked GPU-copy output and the CPU output on clip #26's 1,821 input ids = True). After both
+fixes no module is offloaded (checked; the script stops otherwise), so no 1.16 GiB block is ever needed. Debug with
+the AMENDMENT_4 loading: stage-2 answer reproduced exactly; largest transient allocation of the embedding 0.014 GB;
+free on the card at least 0.80 GB; peak allocated 5.88 GB; forced 384-token decode 39.3 s (AMENDMENT_3 loading:
+106.8 s, because of the 1.16 GiB copy per token). Everything else as AMENDMENT_1, AMENDMENT_2 step 2, AMENDMENT_3 and
+STAGE4_PLAN.txt (same weights, 4-bit layers, frames, crop, PROMPT_COT.txt, greedy decoding with max_new_tokens 384,
+parser).
+
+== Sample change ==
+4b runs on a stratified random sample of 150 of the 755 fold-1 clips instead of all 755, because at the estimated
+30-60 s per clip the full run would take 6-13 h. Sample (stage4b_sample150.json, sha256
+c1423a78021f7f6ab4572b4a48a14ea336dc6bd0c6201170e4b13fbb7a35d098, drawn 2026-11-29T08:07:24Z by
+type_vlm8b_stage4b_amend4.py --sample): all 13 single clips; the other 137 split as evenly as possible over the other
+4 types: head-on 35, rear-end 34, t-bone 34, sideswipe 34 (my choice: the one remainder clip goes to the first of these
+in the fixed type order head-on, rear-end, t-bone, sideswipe). Within a type: numpy default_rng(0).choice(indices of that
+type among the 755 clips sorted by rgb_path, size, replace=False), one generator, types drawn in that order (single
+takes all its clips, no draw). The sample uses the true types only to stratify; nothing was looked at.
+4b REMAINS A DIAGNOSTIC ONLY, not a candidate type source. Stage-2 (greedy, PROMPT.txt) and stage-3 (answer-string
+scores, uncalibrated and calibrated; q = mean p over all 755 stage-3 clips, as stage 3, no labels) results on the same
+150 clips are reported next to it, and for reference on all 755. Because the sample is stratified, accuracy on it is
+not comparable with accuracy on all 755; macro accuracy is the comparable figure. The scenario bootstrap still has the
+5 fold-1 scenarios.
+
+== Checks, in this order ==
+1. Equivalence check, with the AMENDMENT_4 loading, before any 4b clip: as AMENDMENT_3 check 1 (the 5 stage-1 clips,
+   numpy default_rng(1); OLD PROMPT.txt, scene "not given"; stage-2 crop 448 x 448; greedy answer with max_new_tokens 64
+   must be the identical string to stage2_answers.jsonl on all 5; each of the 5 answer-string scores within 0.05 of
+   stage3_scores.jsonl on all 5) -> stage4b_amend4_equiv.jsonl / .json.
+2. 4b smoke gate (unchanged): the same 5 clips, PROMPT_COT.txt; peak GPU memory allocated at most 7.5 GB on every clip
+   and at least 4 of the 5 answers parse -> stage4b_smoke_amend4.jsonl, stage4b_amend4_smoke_gate.json.
+   If 1 or 2 fails: STOP, write why (STAGE4B_150_DONE.txt), no further fix is tried.
+3. Run (run_type_cot_150.ps1, detached): the 150 sample clips, resumable, full text answer per clip ->
+   stage4b_answers_150.jsonl, stage4b_sessions_150.jsonl; seconds per clip and expected end logged after 20 clips (and
+   every 25); power checked every 50 clips (paused on battery).
+4. Scoring (type_vlm8b_stage4b_amend4.py --score, .venv-ml, CPU): stage4b_report.txt, stage4b_metrics.json,
+   stage4b_predictions.csv, stage4b_confusion_counts.csv / _rownorm.csv, stage4b_confusion.png: accuracy, macro accuracy,
+   per-type recall, confusion, scenario and clip bootstraps as PLAN.txt (2,000 draws, default_rng(0)), success rule as
+   PLAN.txt (reported, but 4b is diagnostic only), the perception check of the step-2 relation (same / opposite /
+   crossing / unclear, keyword rules of STAGE4_PLAN.txt) against true types, 20 random answers (numpy
+   default_rng(0).choice(150, 20, replace=False) over the sample sorted by rgb_path) with true types, and the comparison
+   with stage 2 and stage 3 on the same 150 clips.
+   Then STAGE4B_150_DONE.txt (my choice of name: STAGE4B_DONE.txt already exists from the AMENDMENT_3 attempt and is
+   kept unchanged) and results/type_cot_150_status.txt.
+Scripts: type_vlm8b_stage4b_amend4.py (new; imports the stage-3 / stage-4 / AMENDMENT_3 code unchanged),
+type_vlm8b_amend4_debug.py (debug only), run_type_cot_150.ps1 (launcher).

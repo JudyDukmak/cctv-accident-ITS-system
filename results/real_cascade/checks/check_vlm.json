@@ -1,0 +1,55 @@
+{
+ "check": "VLM rows on the 5 stage-1 clips (PLAN.txt section 6, check 3)",
+ "n": 5,
+ "calibrated_equal_and_scores_within_tol": 5,
+ "cot_identical": 5,
+ "tolerance": 0.05,
+ "PASS": true,
+ "clips": [
+  {
+   "clip_index": null,
+   "calibrated_equal_stage3": true,
+   "max_abs_score_diff": 0.0,
+   "cot_answer_identical_to_stage4b": true,
+   "cot_type_equal": true,
+   "cal_frames_rule": "as stage 2",
+   "cot_frames_rule": "as stage 2"
+  },
+  {
+   "clip_index": null,
+   "calibrated_equal_stage3": true,
+   "max_abs_score_diff": 0.0,
+   "cot_answer_identical_to_stage4b": true,
+   "cot_type_equal": true,
+   "cal_frames_rule": "as stage 2",
+   "cot_frames_rule": "as stage 2"
+  },
+  {
+   "clip_index": null,
+   "calibrated_equal_stage3": true,
+   "max_abs_score_diff": 0.0,
+   "cot_answer_identical_to_stage4b": true,
+   "cot_type_equal": true,
+   "cal_frames_rule": "as stage 2",
+   "cot_frames_rule": "as stage 2"
+  },
+  {
+   "clip_index": null,
+   "calibrated_equal_stage3": true,
+   "max_abs_score_diff": 0.0,
+   "cot_answer_identical_to_stage4b": true,
+   "cot_type_equal": true,
+   "cal_frames_rule": "as stage 2",
+   "cot_frames_rule": "as stage 2"
+  },
+  {
+   "clip_index": null,
+   "calibrated_equal_stage3": true,
+   "max_abs_score_diff": 0.0,
+   "cot_answer_identical_to_stage4b": true,
+   "cot_type_equal": true,
+   "cal_frames_rule": "as stage 2",
+   "cot_frames_rule": "as stage 2"
+  }
+ ]
+}

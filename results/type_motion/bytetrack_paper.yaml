@@ -1,0 +1,9 @@
+# ByteTrack for type option 4 (results/type_motion/PLAN.txt). match_thresh 0.7 and track_buffer 30 from
+# arXiv 2604.09819 Section 6 (Object tracklets); every other value is the ultralytics 8.4.220 default.
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.7
+fuse_score: True

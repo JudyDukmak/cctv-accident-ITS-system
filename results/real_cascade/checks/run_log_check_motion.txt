@@ -1,0 +1,21 @@
+﻿command: .venv-ml\Scripts\python.exe real_cascade_checks.py --motion results\real_cascade\checks\motion755
+start: 2026-11-30T12:45:20Z
+{
+ "check": "motion v1 equivalence (PLAN.txt section 6, checks 1 and 2)",
+ "n": 755,
+ "types_equal": 755,
+ "type_case_failure_differences": 0,
+ "tracks_identical_ids_ignored": 755,
+ "window_and_f_hat_equal": 755,
+ "min_frames_rule_values_at_these_fps": [
+  5
+ ],
+ "min_frames_for_20fps": 5,
+ "adapted_vs_unadapted_rule_equal": 755,
+ "PASS_check1": true,
+ "PASS_check2": true,
+ "reference_sha256": "971b32d4b9de85815e870f0d4fe99f7dc4adc135fc1d6819b0b21badb210b90d",
+ "new_file_sha256": "c7c93e53ffae2870f5ce97d2fba6f833565824b710006cecb4cc39b9856b970c"
+}
+exit 0
+end: 2026-11-30T12:45:23Z

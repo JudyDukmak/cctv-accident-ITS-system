@@ -1,0 +1,3 @@
+STAGE 4 sha256 (written 2026-11-27T21:27:33Z, right after STAGE4_PLAN.txt and PROMPT_COT.txt, before any stage-4 model call)
+STAGE4_PLAN.txt d27e75056819bae4576b223d4c6cf6efeeecda539d18c964da5ee5fc0d3f3807
+PROMPT_COT.txt 85f87cfea6c1aee22b3eabf6373255ae114e8b27173eb7632e288de333b3af5d

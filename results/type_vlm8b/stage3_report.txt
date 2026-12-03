@@ -1,0 +1,93 @@
+TYPE MODEL, OPTION 1 (ZERO-SHOT QWEN3-VL-8B ON A CROP): STAGE 3 REPORT, CALIBRATION
+Synthetic only (755 fold-1 window-A clips); no real file. As STAGE3_PLAN.txt: same model, loading (AMENDMENT_1, AMENDMENT_2 step 2), clips, crops and PROMPT.txt as stage 2. Calibration after Zhao et al., "Calibrate Before Use", ICML 2021 (arXiv 2102.09690), variant: bias q = mean answer probabilities over the unlabeled clips instead of a content-free input. PLAN.txt, PROMPT.txt, the amendments, STAGE2_NOTE.txt and earlier results unchanged; nothing committed.
+PLAN.txt sha256 d00eb03c32c0e2d200c3e81637c274840d8517a3620a9f360ecde0ae112deff6; PROMPT.txt sha256 a85361c1b94c6773d9f797de809ca7d90321f755150c723ef66bdee35c5aa552.
+
+1. RUN
+  smoke Town05_head-on_clear_38: argmax t-bone; greedy '{"type": "t-bone"}'; stage 2 t-bone; greedy tokens = argmax candidate True; max |log-prob difference| 3.98e-05; mass 0.9990
+  smoke Town05_rear-end_sunset_212: argmax sideswipe; greedy '{"type": "sideswipe"}'; stage 2 sideswipe; greedy tokens = argmax candidate True; max |log-prob difference| 5.15e-02; mass 0.9979
+  smoke Town05_rear-end_wet_103: argmax t-bone; greedy '{"type": "t-bone"}'; stage 2 t-bone; greedy tokens = argmax candidate True; max |log-prob difference| 1.07e-06; mass 0.9994
+  smoke Town07_single_sunset_29: argmax t-bone; greedy '{"type": "t-bone"}'; stage 2 t-bone; greedy tokens = argmax candidate True; max |log-prob difference| 6.42e-06; mass 0.9998
+  smoke Town03_t-bone_sunset_49: argmax t-bone; greedy '{"type": "t-bone"}'; stage 2 t-bone; greedy tokens = argmax candidate True; max |log-prob difference| 9.51e-05; mass 0.9994
+  session 2026-11-27T15:04:31Z -> 2026-11-27T16:14:42Z: 755 clips in 70.1 min (done before 0; total after 755); load 5.8 s, GPU after load 4.41 GB, 4-bit modules {'visual': 0, 'language_model': 252, 'other': 0}; power start 'BatteryStatus 2 (2 = on AC mains), charge 80%', end 'BatteryStatus 2 (2 = on AC mains), charge 80%'
+  per clip: scoring mean 4.67 s (max 8.53), frames mean 0.86 s; max peak GPU allocated 5.90 GB (reserved 7.17 GB)
+  mass (model probability that the answer is exactly one of the 5 strings): min 0.9917, median 0.9994, mean 0.9991
+  max p per clip: mean 0.901, median 0.988, share above 0.9 0.705
+  CHECK uncalibrated vs stage-2 greedy answer: agree on 748 of 755 clips (0.9907); 7 differences:
+    Town05_rear-end_clear_226: stage 2 '{"type": "sideswipe"}' -> sideswipe; uncalibrated t-bone; p {'head-on': 0.0035, 'rear-end': 0.1904, 't-bone': 0.4031, 'sideswipe': 0.4031, 'single': 0.0}; score difference 1.19e-07; first-token log-probabilities equal True
+    Town05_rear-end_sunset_140: stage 2 '{"type": "sideswipe"}' -> sideswipe; uncalibrated rear-end; p {'head-on': 0.0, 'rear-end': 0.4223, 't-bone': 0.1554, 'sideswipe': 0.4223, 'single': 0.0001}; score difference 7.15e-07; first-token log-probabilities equal True
+    Town05_sideswipe_clear_19: stage 2 '{"type": "sideswipe"}' -> sideswipe; uncalibrated t-bone; p {'head-on': 0.0, 'rear-end': 0.1004, 't-bone': 0.4498, 'sideswipe': 0.4498, 'single': 0.0}; score difference 2.38e-07; first-token log-probabilities equal True
+    Town05_sideswipe_night_06: stage 2 '{"type": "sideswipe"}' -> sideswipe; uncalibrated rear-end; p {'head-on': 0.0, 'rear-end': 0.4182, 't-bone': 0.1538, 'sideswipe': 0.4182, 'single': 0.0098}; score difference 5.96e-07; first-token log-probabilities equal True
+    Town05_sideswipe_night_16: stage 2 '{"type": "sideswipe"}' -> sideswipe; uncalibrated t-bone; p {'head-on': 0.0001, 'rear-end': 0.0501, 't-bone': 0.4749, 'sideswipe': 0.4749, 'single': 0.0}; score difference 1.19e-07; first-token log-probabilities equal True
+    Town05_sideswipe_night_32: stage 2 '{"type": "sideswipe"}' -> sideswipe; uncalibrated rear-end; p {'head-on': 0.0, 'rear-end': 0.4942, 't-bone': 0.0116, 'sideswipe': 0.4942, 'single': 0.0}; score difference 3.58e-07; first-token log-probabilities equal True
+    Town03_t-bone_wet_48: stage 2 '{"type": "sideswipe"}' -> sideswipe; uncalibrated single; p {'head-on': 0.0, 'rear-end': 0.0, 't-bone': 0.0243, 'sideswipe': 0.4878, 'single': 0.4878}; score difference 8.34e-07; first-token log-probabilities equal True
+    clips whose top two scores differ by less than 1e-3: 12. Where the first answer tokens of two types have equal log-probabilities (equal bf16 logits), greedy decoding takes the lower token id (torch argmax returns the first maximum; 's' of sideswipe is id 82, the lowest first token), while the summed score is decided by later-token log-probabilities that differ from 0 by less than 1e-6 (float rounding). Such differences are ties at the model's precision, not scoring errors.
+
+2. BIAS q (mean p over the 755 clips; no labels used; recorded in stage3_q.json; NOT decided for the real run)
+  head-on 0.0000; rear-end 0.0664; t-bone 0.6548; sideswipe 0.2305; single 0.0483
+  calibration changed 133 of 755 predictions; uncalibrated (rows) -> calibrated (columns):
+                    head-on   rear-end     t-bone  sideswipe     single
+    head-on               0          0          0          0          0
+    rear-end              4         36          0          0          0
+    t-bone               36         21        415         17         16
+    sideswipe            16         20          0        137          3
+    single                0          0          0          0         34
+  mean p by true type (rows true; columns answer):
+                    head-on   rear-end     t-bone  sideswipe     single
+    head-on           0.000      0.014      0.852      0.081      0.053
+    rear-end          0.000      0.125      0.457      0.360      0.059
+    t-bone            0.000      0.006      0.854      0.123      0.018
+    sideswipe         0.000      0.110      0.528      0.333      0.029
+    single            0.000      0.031      0.463      0.149      0.357
+
+3. SCORE (755 clips)
+  UNCALIBRATED (argmax p): accuracy 0.303; macro accuracy 0.337
+    per-type recall: head-on 0.000 (n=174); rear-end 0.105 (n=277); t-bone 0.870 (n=184); sideswipe 0.327 (n=107); single 0.385 (n=13)
+    answer distribution: head-on 0, rear-end 40, t-bone 505, sideswipe 176, single 34
+    confusion matrix (rows true, columns predicted; counts / row-normalised):
+                             head-on      rear-end        t-bone     sideswipe        single
+      true head-on          0 / 0.00      2 / 0.01    151 / 0.87     14 / 0.08      7 / 0.04
+      true rear-end         0 / 0.00     29 / 0.10    126 / 0.45    105 / 0.38     17 / 0.06
+      true t-bone           0 / 0.00      1 / 0.01    160 / 0.87     20 / 0.11      3 / 0.02
+      true sideswipe        0 / 0.00      8 / 0.07     62 / 0.58     35 / 0.33      2 / 0.02
+      true single           0 / 0.00      0 / 0.00      6 / 0.46      2 / 0.15      5 / 0.38
+  CALIBRATED (argmax log p - log q): accuracy 0.330; macro accuracy 0.349
+    per-type recall: head-on 0.126 (n=174); rear-end 0.173 (n=277); t-bone 0.783 (n=184); sideswipe 0.280 (n=107); single 0.385 (n=13)
+    answer distribution: head-on 56, rear-end 77, t-bone 415, sideswipe 154, single 53
+    confusion matrix (rows true, columns predicted; counts / row-normalised):
+                             head-on      rear-end        t-bone     sideswipe        single
+      true head-on         22 / 0.13      2 / 0.01    127 / 0.73      9 / 0.05     14 / 0.08
+      true rear-end        22 / 0.08     48 / 0.17     95 / 0.34     91 / 0.33     21 / 0.08
+      true t-bone          10 / 0.05      2 / 0.01    144 / 0.78     22 / 0.12      6 / 0.03
+      true sideswipe        2 / 0.02     25 / 0.23     43 / 0.40     30 / 0.28      7 / 0.07
+      true single           0 / 0.00      0 / 0.00      6 / 0.46      2 / 0.15      5 / 0.38
+  files: stage3_confusion_{uncalibrated,calibrated}_{counts,rownorm}.csv, stage3_confusion.png (side by side)
+
+  COMPARISON on the same 755 clips (scenario and clip 95% bootstrap intervals of macro accuracy; 2,000 draws, seed 0; for the calibrated model q is kept fixed):
+    model                        accuracy   macro   scenario CI      clip CI          per-type recall head-on/rear-end/t-bone/sideswipe/single
+    stage3_uncalibrated             0.303   0.337   [0.144, 0.598]   [0.279, 0.396]   0.000 / 0.105 / 0.870 / 0.327 / 0.385
+    stage3_calibrated               0.330   0.349   [0.193, 0.531]   [0.291, 0.410]   0.126 / 0.173 / 0.783 / 0.280 / 0.385
+    stage2_greedy                   0.307   0.344   [0.155, 0.617]   [0.286, 0.404]   0.000 / 0.101 / 0.870 / 0.364 / 0.385
+    qlora_epoch1                    0.306   0.258   [0.006, 0.428]   [0.238, 0.278]   0.626 / 0.007 / 0.647 / 0.009 / 0.000
+    majority_scenario_folds         0.367   0.200   [0.000, 0.500]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+    majority_leave_one_map_out      0.367   0.200   [0.000, 0.500]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+    (stage2_greedy = the stage-2 answers; majority_scenario_folds = the majority type of folds 0 and 2; majority_leave_one_map_out = the majority type of the other maps; a constant answer has macro accuracy 0.20.)
+
+4. SPLIT: true box vs crop (macro accuracy / accuracy; n)
+  fully inside (n 407): stage3_uncalibrated 0.281 / 0.322; stage3_calibrated 0.311 / 0.359; stage2_greedy 0.293 / 0.329; qlora_epoch1 0.244 / 0.349; majority_scenario_folds 0.200 / 0.290; majority_leave_one_map_out 0.200 / 0.290
+    stage3_uncalibrated recall: head-on 0.000 (n=116), rear-end 0.102 (n=118), t-bone 0.915 (n=117), sideswipe 0.220 (n=50), single 0.167 (n=6)
+    stage3_calibrated recall: head-on 0.078 (n=116), rear-end 0.178 (n=118), t-bone 0.872 (n=117), sideswipe 0.260 (n=50), single 0.167 (n=6)
+  outside (n 186): stage3_uncalibrated 0.343 / 0.349; stage3_calibrated 0.339 / 0.333; stage2_greedy 0.340 / 0.344; qlora_epoch1 0.286 / 0.360; majority_scenario_folds 0.200 / 0.366; majority_leave_one_map_out 0.200 / 0.366
+    stage3_uncalibrated recall: head-on 0.000 (n=30), rear-end 0.074 (n=68), t-bone 0.787 (n=61), sideswipe 0.455 (n=22), single 0.400 (n=5)
+    stage3_calibrated recall: head-on 0.133 (n=30), rear-end 0.147 (n=68), t-bone 0.607 (n=61), sideswipe 0.409 (n=22), single 0.400 (n=5)
+  partly inside (n 162): stage3_uncalibrated 0.473 / 0.204; stage3_calibrated 0.514 / 0.253; stage2_greedy 0.479 / 0.210; qlora_epoch1 0.262 / 0.136; majority_scenario_folds 0.200 / 0.562; majority_leave_one_map_out 0.200 / 0.562
+    stage3_uncalibrated recall: head-on 0.000 (n=28), rear-end 0.132 (n=91), t-bone 0.833 (n=6), sideswipe 0.400 (n=35), single 1.000 (n=2)
+    stage3_calibrated recall: head-on 0.321 (n=28), rear-end 0.187 (n=91), t-bone 0.833 (n=6), sideswipe 0.229 (n=35), single 1.000 (n=2)
+  (types are unevenly represented within a split group; compare models within a group.)
+
+5. SUCCESS RULE (PLAN.txt): macro accuracy above 0.20 with the 95% scenario bootstrap interval excluding 0.20 (2,000 draws, seed 0); clip interval reported next to it (STAGE2_NOTE.txt)
+  stage3_uncalibrated: macro 0.337; scenario 95% [0.144, 0.598] (mean 0.342); clip 95% [0.279, 0.396]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage3_calibrated: macro 0.349; scenario 95% [0.193, 0.531] (mean 0.353); clip 95% [0.291, 0.410]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  Accuracy vs macro accuracy: the benchmark scores type by accuracy, while calibration aims at balance across types (macro accuracy). Both are reported above; which one decides the real run is left to the supervisor.
+  Caveats: q is estimated on the same 755 clips that are scored (no labels used, but not held out); q is kept fixed in the bootstrap, so the intervals leave out the variation of q; fold 1 has 5 scenarios, each one type, so the scenario interval is wide and the clip interval (clips treated as independent) too narrow; the fold-1 type mix (rear-end 277, t-bone 184, head-on 174, sideswipe 107, single 13) is not the real one, so a q from these clips carries this mix; synthetic images differ from real ones. Clip names contain the true type; the model never saw them.
+
+6. FILES: STAGE3_PLAN.txt; stage3_smoke.jsonl; stage3_scores.jsonl (per clip: 5 scores, p, per-token log-probabilities, prefix log-probability, mass, timing, peak GPU memory; no true types); stage3_sessions.jsonl; stage3_q.json; stage3_predictions.csv; stage3_metrics.json; stage3_confusion_*.csv/png; run_log_stage3_*.txt; scripts type_vlm8b_stage3_run.py, type_vlm8b_stage3_score.py.
