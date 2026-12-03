@@ -1,0 +1,27 @@
+{
+ "script": "run_cascade.py",
+ "args": [
+  "--run",
+  "--data",
+  "real",
+  "--clips",
+  "results\\event_service\\replay_evt_000001\\clip.csv",
+  "--pred",
+  "0=results\\event_service\\replay_evt_000001\\stage1_classifier\\clip_predictions.csv",
+  "--path-col",
+  "rgb_path",
+  "--t-col",
+  "t_hat",
+  "--type-source",
+  "qlora",
+  "--out",
+  "results\\event_service\\replay_evt_000001\\cascade",
+  "--frames-dir",
+  "results\\event_service\\replay_evt_000001\\stage2_frames448"
+ ],
+ "exit_code": 0,
+ "message": null,
+ "wall_s": 36.35760620003566,
+ "torch_peak_allocated_gb": 3.68147611618042,
+ "torch_peak_reserved_gb": 3.896484375
+}

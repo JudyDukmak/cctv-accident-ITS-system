@@ -1,0 +1,43 @@
+API REPORT (Week 11 step 4) - 2026-12-02T13:27:55Z
+FastAPI service over the 400 stored events (src/event_service/api.py), the status-history fix and the status transition rules. No model was run; results/real_cascade/ and events_real_run.jsonl were not modified; no status of the 400 real events was changed.
+
+1. FIX: ck_status_changes_differs (scripts/add_status_change_check.py; log run_log_add_status_change_check.txt, copied unchanged)
+  command: .venv-event-service\Scripts\python.exe scripts\add_status_change_check.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+  start: 2026-12-02T13:25:46Z
+  event_status_changes rows: 0 (rows with old_status = new_status: 0)
+  added: ALTER TABLE event_status_changes ADD CONSTRAINT ck_status_changes_differs CHECK (old_status <> new_status)
+  constraints of event_status_changes (read back):
+    event_status_changes_pkey   | PRIMARY KEY (id)
+    fk_status_changes_event     | FOREIGN KEY (event_id) REFERENCES events(event_id)
+    ck_status_changes_differs   | CHECK ((old_status <> new_status))
+    ck_status_changes_new       | CHECK ((new_status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+    ck_status_changes_old       | CHECK ((old_status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+  exit 0
+  end: 2026-12-02T13:25:47Z
+
+2. STATUS TRANSITIONS (database.change_status, checked before any write)
+  unverified -> confirmed | dismissed; confirmed <-> dismissed; nothing back to unverified; same -> same rejected.
+  Errors: InvalidStatusError (API 422), EventNotFoundError (API 404), ForbiddenTransitionError (API 409).
+
+3. TESTS (pytest, .venv-event-service; log run_log_pytest_week11_step4.txt)
+  command: .venv-event-service\Scripts\python.exe -m pytest tests -v -p no:cacheprovider
+  ======================== 78 passed, 1 warning in 1.43s ========================
+  files: tests/test_event_api.py (24 API tests), tests/test_event_database.py (18 earlier + 13 new: old = new CHECK, allowed / forbidden transitions, invalid status, missing event), tests/test_event_schema.py (23).
+  the 1 warning: StarletteDeprecationWarning from fastapi.testclient (Starlette suggests httpx2 instead of httpx for the test client); not a test failure; nothing installed.
+  API tests use a session inside one outer transaction rolled back after each test (PATCH commits only release savepoints); the module checks 400 events / all unverified / 0 changes before and after in a fresh connection.
+
+4. SMOKE RUN OF THE SERVER (log run_log_api_smoke.txt; uvicorn logs run_log_api_server*.txt; responses api_smoke_responses.json)
+  server: .venv-event-service\Scripts\python.exe -m uvicorn src.event_service.api:app --host 127.0.0.1 --port 8000; stopped after the calls (port 8000 checked free). GET only; no PATCH was sent.
+  GET /health -> 200: api ok, database ok, events 400
+  GET /events?zone=zone_B&limit=3 -> 200: total 88, limit 3, offset 0, returned 3: evt_000005 (zone_B, camera_07, rear-end, unverified); evt_000011 (zone_B, camera_07, rear-end, unverified); evt_000015 (zone_B, camera_08, rear-end, unverified)
+  GET /events/evt_000001 -> 200: evt_000001: rear-end, camera_12 / zone_C, t 11.682 s, xy (0.319, 0.519), confidence 0.0786, status unverified
+  GET /zones/zone_B/summary -> 200: zone zone_B: n_events 88; by type head-on 3, rear-end 44, t-bone 6, sideswipe 7, single 28; by status unverified 88, confirmed 0, dismissed 0
+
+5. FINAL DATABASE COUNTS (fresh psql query, 2026-12-02T13:27:55Z)
+  events | unverified | confirmed | dismissed | test rows (pytest*) : 400 | 400 | 0 | 0 | 0
+  event_status_changes rows: 0
+  constraints of event_status_changes: ck_status_changes_differs, ck_status_changes_new, ck_status_changes_old, event_status_changes_pkey, fk_status_changes_event
+
+6. START THE API YOURSELF (repo root; Docker Desktop running and the database started: docker start accident-events-postgres)
+  .venv-event-service\Scripts\python.exe -m uvicorn src.event_service.api:app --port 8000
+  then open http://localhost:8000/docs (interactive docs; note that PATCH there changes the real stored events). Stop with Ctrl+C.

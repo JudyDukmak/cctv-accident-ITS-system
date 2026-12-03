@@ -1,0 +1,122 @@
+DATABASE LOAD REPORT (Week 11 step 3) - 2026-12-02T12:30:51Z
+400 validated events stored in PostgreSQL (container accident-events-postgres, pgvector/pgvector:pg16, localhost:5432, database accident_events; DATABASE_URL in .env). No model was run; results/real_cascade/ and events_real_run.jsonl were only read (jsonl sha256 dbdc8cca07f5404a64975b0d5136d313260a8e786e21c8e244e1ee87dbb72e01).
+Code: src/event_service/database.py (tables, event_to_row / row_to_event, change_status), scripts/create_event_tables.py, scripts/load_events_into_database.py, scripts/check_events_in_database.py; Python 3.12.2 in .venv-event-service.
+Each section below is the run log, copied unchanged.
+
+====================================================================================================
+STEP 2: create the tables (scripts/create_event_tables.py)
+====================================================================================================
+command: .venv-event-service\Scripts\python.exe scripts\create_event_tables.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T12:29:48Z
+database: postgresql+psycopg://accident_app:***@localhost:5432/accident_events
+vector extension version 0.8.7
+events: created
+event_status_changes: created
+
+TABLE events
+  columns (name | type | nullable | default):
+    event_id              | text                      | NOT NULL | 
+    type                  | text                      | NOT NULL | 
+    collision_type        | text                      | NOT NULL | 
+    camera_id             | text                      | NOT NULL | 
+    zone                  | text                      | NOT NULL | 
+    accident_time_s       | double precision          | NOT NULL | 
+    time_window_start_s   | double precision          | NULL     | 
+    time_window_end_s     | double precision          | NULL     | 
+    location_x            | double precision          | NOT NULL | 
+    location_y            | double precision          | NOT NULL | 
+    confidence            | double precision          | NOT NULL | 
+    source                | text                      | NOT NULL | 
+    evidence              | jsonb                     | NOT NULL | 
+    rollover              | boolean                   | NULL     | 
+    status                | text                      | NOT NULL | 'unverified'::text
+    created_at            | timestamp with time zone  | NOT NULL | now()
+    updated_at            | timestamp with time zone  | NULL     | 
+  constraints (name | definition):
+    events_pkey                 | PRIMARY KEY (event_id)
+    ck_events_accident_time     | CHECK (((accident_time_s >= (0)::double precision) AND (accident_time_s <> 'NaN'::double precision)))
+    ck_events_collision_type    | CHECK ((collision_type = ANY (ARRAY['head-on'::text, 'rear-end'::text, 't-bone'::text, 'sideswipe'::text, 'single'::text])))
+    ck_events_confidence        | CHECK (((confidence >= (0)::double precision) AND (confidence <= (1)::double precision)))
+    ck_events_location_x        | CHECK (((location_x >= (0)::double precision) AND (location_x <= (1)::double precision)))
+    ck_events_location_y        | CHECK (((location_y >= (0)::double precision) AND (location_y <= (1)::double precision)))
+    ck_events_status            | CHECK ((status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+    ck_events_time_in_window    | CHECK (((time_window_start_s IS NULL) OR ((accident_time_s >= time_window_start_s) AND (accident_time_s <= time_window_end_s))))
+    ck_events_window_order      | CHECK (((time_window_start_s IS NULL) OR (time_window_start_s < time_window_end_s)))
+    ck_events_window_pair       | CHECK (((time_window_start_s IS NULL) = (time_window_end_s IS NULL)))
+  indexes:
+    events_pkey                 | CREATE UNIQUE INDEX events_pkey ON public.events USING btree (event_id)
+    ix_events_camera_id         | CREATE INDEX ix_events_camera_id ON public.events USING btree (camera_id)
+    ix_events_collision_type    | CREATE INDEX ix_events_collision_type ON public.events USING btree (collision_type)
+    ix_events_status            | CREATE INDEX ix_events_status ON public.events USING btree (status)
+    ix_events_zone              | CREATE INDEX ix_events_zone ON public.events USING btree (zone)
+
+TABLE event_status_changes
+  columns (name | type | nullable | default):
+    id                    | integer                   | NOT NULL | nextval('event_status_changes_id_seq'::regclass)
+    event_id              | text                      | NOT NULL | 
+    old_status            | text                      | NOT NULL | 
+    new_status            | text                      | NOT NULL | 
+    changed_by            | text                      | NOT NULL | 
+    changed_at            | timestamp with time zone  | NOT NULL | now()
+    note                  | text                      | NULL     | 
+  constraints (name | definition):
+    event_status_changes_pkey   | PRIMARY KEY (id)
+    fk_status_changes_event     | FOREIGN KEY (event_id) REFERENCES events(event_id)
+    ck_status_changes_new       | CHECK ((new_status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+    ck_status_changes_old       | CHECK ((old_status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+  indexes:
+    event_status_changes_pkey   | CREATE UNIQUE INDEX event_status_changes_pkey ON public.event_status_changes USING btree (id)
+    ix_status_changes_event_id  | CREATE INDEX ix_status_changes_event_id ON public.event_status_changes USING btree (event_id)
+exit 0
+end: 2026-12-02T12:29:49Z
+
+====================================================================================================
+STEP 3: load the events (scripts/load_events_into_database.py)
+====================================================================================================
+command: .venv-event-service\Scripts\python.exe scripts\load_events_into_database.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T12:29:55Z
+input results\event_service\events_real_run.jsonl sha256 dbdc8cca07f5404a64975b0d5136d313260a8e786e21c8e244e1ee87dbb72e01
+lines validated with Event: 400; valid 400; invalid 0
+inserted 400 events in one transaction (committed); events rows before 0, after 400
+event_status_changes: not written (no status has changed)
+exit 0
+end: 2026-12-02T12:29:56Z
+
+====================================================================================================
+STEP 3 (no-overwrite test): the same load run a second time on purpose
+====================================================================================================
+note: second run on purpose, to test the no-overwrite rule (expected exit 2, nothing inserted)
+command: .venv-event-service\Scripts\python.exe scripts\load_events_into_database.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T12:30:04Z
+input results\event_service\events_real_run.jsonl sha256 dbdc8cca07f5404a64975b0d5136d313260a8e786e21c8e244e1ee87dbb72e01
+lines validated with Event: 400; valid 400; invalid 0
+STOPPED: 400 of these event_ids already exist in the events table (e.g. ['evt_000001', 'evt_000002', 'evt_000003']); nothing inserted, nothing overwritten
+exit 2
+end: 2026-12-02T12:30:04Z
+
+====================================================================================================
+STEP 4: check the stored events (scripts/check_events_in_database.py)
+====================================================================================================
+command: .venv-event-service\Scripts\python.exe scripts\check_events_in_database.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T12:30:10Z
+[PASS] 1. row count: 400 rows in events (expected 400)
+     by zone: zone_A 80, zone_B 88, zone_C 79, zone_D 73, zone_E 80
+     by camera_id: camera_01 26, camera_02 21, camera_03 13, camera_04 20, camera_05 21, camera_06 22, camera_07 26, camera_08 19, camera_09 15, camera_10 22, camera_11 23, camera_12 19, camera_13 17, camera_14 14, camera_15 20, camera_16 22, camera_17 22, camera_18 20, camera_19 24, camera_20 14
+     by collision_type: head-on 6, rear-end 219, sideswipe 19, single 127, t-bone 29
+     by status: unverified 400
+     event_status_changes rows: 0 (expected 0: no status has changed)
+[PASS] 1b. no status changes recorded: 0 rows
+[PASS] 2. round trip vs events_real_run.jsonl: 400 jsonl events x 13 fields compared; mismatches 0; missing in the database 0; extra in the database 0; row_to_event failures 0
+[PASS] 3. type agreement vs metadata-real.csv: 100/400 = 0.2500 (expected 0.2500)
+[PASS] 4. constraint rejects location_x = 1.2: rejected by CheckViolation on constraint ck_events_location_x
+[PASS] 4. constraint rejects status 'approved': rejected by CheckViolation on constraint ck_events_status
+[PASS] 4b. rows unchanged after the rolled-back tests: 400 rows
+SUMMARY: 7/7 checks passed -> ALL PASS
+exit 0
+end: 2026-12-02T12:30:11Z
+
+====================================================================================================
+TESTS (pytest, .venv-event-service): see run_log_pytest_week11_step3_2.txt; result line:
+  ============================= 41 passed in 0.66s ==============================
+  (attempt 1, run_log_pytest_week11_step3.txt: 23 passed, 18 errors; a test-fixture bug, InvalidRequestError before any insert; fixed, kept.)
+  database after the tests: 400 events, 0 pytest rows, 0 status changes

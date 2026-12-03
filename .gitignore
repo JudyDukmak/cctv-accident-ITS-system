@@ -1,23 +1,31 @@
-
+# Python environments (one per part of the project)
 .venv-ml/
-.requirements-ml.txt
-cache/
-runs/
 .venv-vlm/
-.requirements-vlm.txt
+.venv-event-service/
 
 # Python
 __pycache__/
 *.pyc
 
-# Dataset, caches, run outputs (large or licensed; never commit)
+# Local secrets (database URL and password)
+.env
+
+# Dataset, caches, run outputs 
 archive/
 cache/
 runs/
 logs/
 audit_output/
+incoming/
 *.mp4
 *.avi
+
+# Model files
+models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
 
 # Generated data tables (rebuild with the scripts)
 synthetic_windows.csv
@@ -29,30 +37,22 @@ synthetic_check/*.png
 synthetic_check/*.csv
 real_check/*.png
 real_check/*.csv
+gpu_check/*.log
 
-# Future model files
-*.pt
-*.pth
-*.ckpt
-*.safetensors
-
-incoming/
-results/diagnostics/*/frames/
-results/real_test/scores/
-
-# big image folders and logs
+# Large image folders and score dumps
+results/frame_audit
 results/box_audit/clips/
 results/box_audit/grids/
 results/visibility_audit/check/
-gpu_check/*.log
+results/diagnostics/*/frames/
+results/real_test/scores/
 
-results/frame_audit
-# std and B diagnostics: never commit
+# Diagnostics: never commit
 results/diagnostics/B_v2_seed0_fold0/
 results/diagnostics/std_seed0_fold0/*.png
 results/diagnostics/std_seed0_fold0/*_epoch3.csv
 
-# type-model experiments: keep only the plan and the report
+# Type-model experiments: keep only the plan and the report
 results/type_probe_A/*
 !results/type_probe_A/PLAN.txt
 !results/type_probe_A/report.txt
@@ -65,7 +65,12 @@ results/type_dinov2/*
 results/type_dinov2_variants/*
 !results/type_dinov2_variants/PLAN.txt
 !results/type_dinov2_variants/report.txt
-
-# small saved heads of experiments
-models/
 !results/type_dinov2_variants/extra_v1_crop_coverage.txt
+results/type_motion_v2/tracks_f02.jsonl
+results/type_motion/tracks.jsonl
+results/real_cascade/checks/motion755/tracks_motion_v1.jsonl
+results/real_cascade/run/tracks_motion_v1.jsonl
+
+#event service: frame caches of the replay
+results/event_service/replay_evt_000001/**/*.npz
+results/**/tracks*.jsonl

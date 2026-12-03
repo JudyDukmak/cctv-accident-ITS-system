@@ -1,0 +1,57 @@
+{
+ "clip": "real_videos/-i9bRJWMtTo_00.mp4",
+ "replay_of": "evt_000001",
+ "api": "http://localhost:8000",
+ "health_before": {
+  "api": "ok",
+  "database": "ok",
+  "events": 400
+ },
+ "power": "2",
+ "started_utc": "2026-12-02T13:42:59Z",
+ "stages": {
+  "1_time_classifier": {
+   "exit_code": 0,
+   "wall_s": 55.82709450006951,
+   "gpu_used_mib_before": 0,
+   "gpu_used_mib_peak": 1581,
+   "gpu_used_mib_after": 0,
+   "log": "results\\event_service\\replay_evt_000001\\log_stage1_time_classifier.txt",
+   "torch_peak_allocated_gb": 1.226025104522705,
+   "torch_peak_reserved_gb": 1.421875
+  },
+  "2_location_qlora": {
+   "exit_code": 0,
+   "wall_s": 37.167118399986066,
+   "gpu_used_mib_before": 0,
+   "gpu_used_mib_peak": 4117,
+   "gpu_used_mib_after": 0,
+   "log": "results\\event_service\\replay_evt_000001\\log_stage2_location_qlora.txt",
+   "torch_peak_allocated_gb": 3.68147611618042,
+   "torch_peak_reserved_gb": 3.896484375
+  },
+  "3_type_motion_v1": {
+   "exit_code": 0,
+   "wall_s": 7.21562889998313,
+   "gpu_used_mib_before": 0,
+   "gpu_used_mib_peak": 4211,
+   "gpu_used_mib_after": 0,
+   "log": "results\\event_service\\replay_evt_000001\\log_stage3_type_motion_v1.txt",
+   "torch_peak_allocated_gb": 2.691199779510498,
+   "torch_peak_reserved_gb": 3.98828125
+  }
+ },
+ "post": {
+  "status_code": 201,
+  "wall_s": 2.238050700048916
+ },
+ "event_id": "evt_000401",
+ "total_s_clip_arrival_to_event_stored": 103.23977169999853,
+ "comparison_unequal_fields": [
+  "event_id",
+  "evidence.replay_of",
+  "evidence.run"
+ ],
+ "result": "exit 0",
+ "finished_utc": "2026-12-02T13:44:44Z"
+}

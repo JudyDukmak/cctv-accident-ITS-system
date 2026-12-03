@@ -1,0 +1,17 @@
+{
+ "script": "run_cascade.py",
+ "args": [
+  "--type",
+  "--type-source",
+  "motion_v1",
+  "--data",
+  "real",
+  "--out",
+  "results\\event_service\\replay_evt_000001\\cascade"
+ ],
+ "exit_code": 0,
+ "message": null,
+ "wall_s": 6.568544200039469,
+ "torch_peak_allocated_gb": 2.691199779510498,
+ "torch_peak_reserved_gb": 3.98828125
+}

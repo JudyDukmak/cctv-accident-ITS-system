@@ -1,0 +1,40 @@
+{
+ "type": "incident.collision",
+ "collision_type": "rear-end",
+ "camera_id": "camera_12",
+ "zone": "zone_C",
+ "accident_time_s": 11.68170805568165,
+ "time_window": [
+  9.790966386554622,
+  13.55672268907563
+ ],
+ "location_xy": [
+  0.319,
+  0.519
+ ],
+ "confidence": 0.07860481739044195,
+ "source": "cascade.vlm",
+ "evidence": {
+  "clip_id": "real_videos/-i9bRJWMtTo_00.mp4",
+  "frames": [
+   39,
+   54
+  ],
+  "time_source": "classifier",
+  "qlora_bbox_0_1000": [
+   221,
+   369,
+   417,
+   669
+  ],
+  "stages": {
+   "time": "classifier_seed0",
+   "location": "qlora_epoch1",
+   "type": "motion_v1"
+  },
+  "replay_of": "evt_000001",
+  "run": "replay"
+ },
+ "rollover": null,
+ "status": "unverified"
+}

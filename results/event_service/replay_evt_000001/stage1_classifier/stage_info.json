@@ -1,0 +1,70 @@
+{
+ "clip": "real_videos/-i9bRJWMtTo_00.mp4",
+ "run": "C_cctv_seed0",
+ "folds": [
+  0,
+  1,
+  2
+ ],
+ "no_frames": 119,
+ "duration": 29.875,
+ "fps": 3.98326359832636,
+ "frozen": {
+  "tta": "flip (mean of orig and hflip sigmoid scores per fold model)",
+  "fold_models": [
+   0,
+   1,
+   2
+  ],
+  "ensemble": "mean of the fold models' TTA window scores",
+  "smooth": 3,
+  "interp": "parabola",
+  "fallback": "clips without a window: t_hat = duration / 2, confidence 0 (decision 2026-11-15)"
+ },
+ "checks_vs_real_run": {
+  "windows_equal_real_windows_csv": true,
+  "cache_frames_identical": true,
+  "window_scores_max_abs_diff": {
+   "fold_0_orig": 1.1850738501628655e-08,
+   "fold_0_hflip": 1.482543943165382e-08,
+   "fold_1_orig": 2.698593137839822e-08,
+   "fold_1_hflip": 2.559280398717334e-08,
+   "fold_2_orig": 1.4012908944316393e-08,
+   "fold_2_hflip": 1.3070678706039729e-08
+  }
+ },
+ "n_windows": 56,
+ "cache": {
+  "grid_frames": 236,
+  "status": "written",
+  "bytes": 6393740
+ },
+ "frame_cache_s": 0.5118011001031846,
+ "checkpoints": {
+  "fold_0": {
+   "check": 2,
+   "update": 1860
+  },
+  "fold_1": {
+   "check": 3,
+   "update": 2480
+  },
+  "fold_2": {
+   "check": 6,
+   "update": 4340
+  }
+ },
+ "scoring_s": 25.153598199947737,
+ "torch_peak_allocated_gb": 1.226025104522705,
+ "torch_peak_reserved_gb": 1.421875,
+ "confidence_exclude": 2,
+ "prediction": {
+  "rgb_path": "real_videos/-i9bRJWMtTo_00.mp4",
+  "t_hat": 11.68170805568165,
+  "confidence": 0.07860481739044195,
+  "delta": 0.4884161113633015,
+  "n_windows": 56.0,
+  "fallback": false
+ },
+ "wall_s": 53.58608059992548
+}
