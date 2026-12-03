@@ -1,0 +1,73 @@
+STAGE 3 PLAN: CALIBRATION OF THE ZERO-SHOT QWEN3-VL-8B TYPE ANSWERS (remove the model's answer bias)
+Written 2026-11-27T15:01Z (2026-11-27 18:01 local, UTC+3), before any stage-3 model call or score. Stage 2 results
+(stage2_report.txt) were seen before this plan: the greedy answers were t-bone for 502 of 755 clips and head-on for 0.
+Synthetic only: no real clip, real label or real metadata file is opened, listed or read. PLAN.txt, PROMPT.txt,
+AMENDMENT_1.txt, AMENDMENT_2.txt, STAGE2_NOTE.txt and every earlier result are not changed. Nothing is committed.
+HF_HUB_OFFLINE=1; mains power (checked before the first clip and every 50 clips; paused while on battery).
+
+== Plan as given ==
+- Source: Zhao et al., "Calibrate Before Use: Improving Few-Shot Performance of Language Models", ICML 2021
+  (arXiv 2102.09690). Variant used: the bias is estimated as the model's mean answer probabilities over the
+  unlabeled clips (no labels used), instead of a content-free input.
+- Same model, loading (AMENDMENT_1; AMENDMENT_2 step 2: embed_tokens and lm_head stored on the CPU, 16 frames at
+  448 x 448), clips (the 755 fold-1 window-A clips), crops and PROMPT.txt (scene layout "not given") as stage 2.
+- Scores: for each clip, run the prompt once and reuse its cache to score the 5 answer strings {"type": "<type>"}:
+  score = sum of the log-probabilities of the answer tokens after the shared prefix {"type": ", including the
+  closing "}. p = softmax of the 5 scores.
+- Uncalibrated prediction = argmax p. Bias q = mean of p over the 755 clips. Calibrated prediction =
+  argmax (log p - log q).
+- Metrics for both: accuracy, macro accuracy, per-type recall, confusion matrices, answer distribution, scenario
+  and clip bootstrap intervals (2,000 draws, seed 0), and the split by whether the true box is inside the crop.
+  Same success rule as PLAN.txt: macro accuracy above 0.20 with the 95% scenario bootstrap interval excluding 0.20.
+- The benchmark scores type by accuracy, while calibration aims at balance across types (macro accuracy). Both are
+  reported; the choice for the real run is left to the supervisor.
+- For the real run, q is not decided here; q from these 755 synthetic clips is recorded (stage3_q.json).
+- Run check: the uncalibrated prediction should agree with the stage-2 greedy answer for almost every clip; the
+  agreement is reported and every difference is listed.
+- Comparison on the same 755 clips: stage 2 (greedy answer), QLoRA epoch 1, the majority baseline.
+
+== Checked before writing (tokenizer of the same repo and revision; no clip, no model call) ==
+- Tokens of the 5 answer strings:
+    head-on   ['{"', 'type', '":', ' "', 'head', '-on', '"}']
+    rear-end  ['{"', 'type', '":', ' "', 'rear', '-end', '"}']
+    t-bone    ['{"', 'type', '":', ' "', 't', '-b', 'one', '"}']
+    sideswipe ['{"', 'type', '":', ' "', 's', 'ides', 'wipe', '"}']
+    single    ['{"', 'type', '":', ' "', 'single', '"}']
+  The shared prefix {"type": " is exactly the first 4 tokens of every string, so the scored tokens are the 2 to 4
+  tokens after it (the type tokens and '"}'). The closing <|im_end|> is not scored.
+- Stage 2 new-token counts (7: 33, 8: 37, 9: 685) equal these token counts + <|im_end|> for the answers given
+  (single 33; rear-end 37; t-bone 502 + sideswipe 183), so greedy decoding produced these same tokenisations.
+- transformers 5.22.1, Qwen3-VL: in a forward with a non-empty cache, no attention mask and no video, the 3-D
+  rotary positions are arange(cache length ...) + the rope_deltas stored by the prefill, as in generate.
+  DynamicCache.crop takes a negative number (tokens to remove).
+
+== Implementation details fixed now ==
+- Prefill: one forward of the stage-2 prompt inputs (same build_inputs, same frames) followed by the 4 prefix
+  tokens (attention mask 1 and mm_token_type_ids 0 for them), with a fresh DynamicCache and logits_to_keep = 5.
+  The last 5 logits give the log-probabilities of the 4 prefix tokens (recorded as prefix_logprob, not part of
+  the score) and of the first answer token. Log-probabilities are log_softmax of float32 logits.
+- Each candidate: its answer tokens except the last are fed with the cache (no attention mask); the logits give the
+  log-probabilities of the remaining answer tokens; the cache is then cropped back to prompt + prefix length
+  (checked). score = sum of the answer-token log-probabilities. model.model.rope_deltas is reset before each clip.
+- p = softmax(scores); also recorded per clip: the per-token log-probabilities, prefix_logprob, and
+  mass = exp(prefix_logprob) * sum(exp(scores)), the model's probability that its answer is exactly one of the 5
+  strings (before <|im_end|>).
+- argmax: numpy argmax (the first type in the order head-on, rear-end, t-bone, sideswipe, single on an exact tie).
+  Calibrated: argmax(log p - log q) (equal to argmax(scores - log q)).
+- q is computed once from all 755 clips and kept fixed inside the bootstrap draws (only the clips are resampled);
+  the interval therefore does not include the variation of q.
+- Macro accuracy, bootstraps and the crop split exactly as type_vlm8b_stage2_score.py (macro over the true types
+  present; scenario bootstrap over the 5 fold-1 scenarios; clip bootstrap over the 755 clips; numpy
+  default_rng(0)). The crop split uses the same crop_cover function (fully inside / partly inside / outside).
+- Smoke test first (5 clips, numpy default_rng(1) from the 755 sorted by rgb_path, the stage-1 clips): scores as
+  above, plus greedy generate (as stage 2, output_logits) on the same clips, to check that the greedy tokens equal
+  the argmax candidate's tokens and that the per-token log-probabilities from the two paths agree (max absolute
+  difference reported). No labels are used in the smoke test. Outputs stage3_smoke.jsonl, run_log_stage3_smoke.txt.
+- Full run: type_vlm8b_stage3_run.py (.venv-vlm), resumable; one JSON line per clip appended (flushed) to
+  stage3_scores.jsonl (no true types); one line per session to stage3_sessions.jsonl; an error stops the run.
+- Scoring: type_vlm8b_stage3_score.py (.venv-ml, CPU). Outputs: stage3_q.json, stage3_predictions.csv,
+  stage3_metrics.json, stage3_confusion_{uncalibrated,calibrated}_{counts,rownorm}.csv, stage3_confusion.png (the
+  two matrices side by side), stage3_report.txt; run logs run_log_stage3_*.txt. Nothing is overwritten.
+- Caveats fixed now: q is estimated on the same 755 clips that are scored (no labels are used, but the clips are
+  the same); fold 1 has 5 scenarios, each one type, so the scenario interval is wide; the clip interval treats
+  clips as independent and is too narrow; synthetic images differ from real ones.

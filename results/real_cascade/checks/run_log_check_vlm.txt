@@ -1,0 +1,12 @@
+﻿command: .venv-ml\Scripts\python.exe real_cascade_checks.py --vlm results\real_cascade\checks\vlm5
+start: 2026-11-30T12:49:08Z
+{
+ "check": "VLM rows on the 5 stage-1 clips (PLAN.txt section 6, check 3)",
+ "n": 5,
+ "calibrated_equal_and_scores_within_tol": 5,
+ "cot_identical": 5,
+ "tolerance": 0.05,
+ "PASS": true
+}
+exit 0
+end: 2026-11-30T12:49:08Z

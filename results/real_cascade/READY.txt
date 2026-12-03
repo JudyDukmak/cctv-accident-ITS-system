@@ -1,0 +1,77 @@
+REAL CASCADE: READY FOR THE ONE-TIME REAL RUN (NOT RUN)
+Written 2026-11-30T12:51Z (15:51 local, UTC+3). Real mode is LOCKED: results/real_cascade/APPROVED.txt does not exist and
+no script creates it. No real video, real label or real metadata file was opened in this task (PLAN.txt header lists
+the only real columns read for planning: fps, height, width, in_test400 of partA_cache/real_clips.csv). Nothing committed.
+
+== 1. Plan ==
+results/real_cascade/PLAN.txt sha256 2278530f2a2eb3066d37b7c043701048b6ca895179432f52fbc28e867300b76d
+  (= PLAN_SHA256.txt; re-hashed 2026-11-30T12:51Z, unchanged since it was written at 11:24Z; run_cascade.py refuses
+  to run in real mode if the file changes).
+real_test_set.csv sha256 521a5cf62cbee5e897b4ebf99f1c4297a5af06f4a8c985eeb4e91f60b28c2c7c = output_sha256 of
+  real_test_set_manifest.json.
+Code at the time of the checks (sha256):
+  run_cascade.py           f9f3c7fdf48ce0e401a15da9a57dc6fa3f2607dd9a4bf49416b77271ff43f12d (type_source options
+                           motion_v1 / vlm8b_calibrated / vlm8b_cot added; pre-change copy outside the repo, sha256
+                           of the original fed113d4...)
+  real_cascade_checks.py   f661cd418d4aa32feca118065114b5c0489c82b659bf0b61716df6e5222a48b7 (new)
+  run_real_cascade.ps1     e5f721d2e910fe49cf9304bbc62b81d3b437c68c31a03ea481b5579c0c97fb23 (new launcher)
+
+== 2. Checks (PLAN.txt section 6; synthetic only; nothing else ran on the GPU; all files in results/real_cascade/checks/) ==
+Check 1  motion v1 equivalence, 755 fold-1 window-A clips: PASS.
+         types equal 755/755; type/case/failure differences 0; tracks identical (ids ignored) 755/755; window and
+         f-hat equal 755/755 (check_motion.json; run_log_motion755.txt, run_log_check_motion.txt).
+         Reference track_predictions.csv sha256 971b32d4...; the new type_motion_v1.csv has the cascade's own column
+         layout (clip, seed, type, fallback, ... detail), not the reference's, so the two files differ in bytes; both
+         have 755 rows and every compared value (type, case, failure) is equal. Speed 5.91 s/clip (755 clips in 74.4 min, on mains).
+Check 2  fps-adapted minimum-frame rule: PASS. min_frames_for(20) = 5; adapted vs unadapted rule equal on 755/755.
+Check 3  VLM rows on the 5 stage-1 clips (clip numbers 26, 355, 384, 568, 716; numpy default_rng(1)): PASS.
+         vlm8b_calibrated: calibrated type equal to stage3_predictions.csv 5/5, max |score difference| 0.0 on every
+         clip (tolerance 0.05). vlm8b_cot: answer text identical to stage4b_answers_755.jsonl 5/5
+         (check_vlm.json; run_log_vlm5_vlm8b_calibrated.txt, run_log_vlm5_vlm8b_cot.txt, run_log_check_vlm.txt).
+         Note: the "clip_index" field in check_vlm.json is empty (null), a cosmetic gap of the checker; the clip
+         numbers are the five above, from the stage-1 draw.
+Check 4  real mode refuses without APPROVED.txt: PASS. --run, --type (3 sources) and --score-rows each exited 1 with
+         "not found, nothing was read"; run_real_cascade.ps1 exited 1 and created nothing (run_log_real_refusal.txt).
+Check 5  code tests of the section-3 adaptations on 2 synthetic clips (numbers 480, 641; default_rng(0)): PASS.
+         stretch path gives 16 x 256 x 448 x 3 with the same frame indices (mean |pixel difference| vs the training
+         cache 1.94 and 1.15 grey levels: expected, since a native 1920 x 1080 decode is resized instead of the
+         452 x 254 one); end-of-file tail repeats the last frame (1 repeated, equal to the last); the adapted VLM crop
+         is identical to stage 2; motion decode past the end gives the same 5 frames. min_frames_for: 3.9 -> 3,
+         6 -> 3, 8 -> 4, 10 -> 5, 20 -> 5, 30 -> 5 (check_code_tests.json; run_log_code_tests.txt; that log contains
+         two synthetic file paths inside the motion-tail rule text).
+         Scorer on synthetic (motion755, 755 clips): ran; its per-clip arrays agree with accs_scorer.score_all to 1e-12
+         (the script stops otherwise); C 0.3550, macro 0.3326, recalls and answer distribution equal to
+         results/type_motion/track_report.txt (run_log_score_motion755.txt; motion755/score.json, report.txt). These
+         T and S are a scorer test only, not a result.
+Extra    place step (the modified --run) on 5 synthetic dry-list clips (rows 0-4 of dry_list.csv, --limit 5): all
+         compared columns (t_hat, x, y, raw answer, valid, bbox, QLoRA type, frame range, window) identical to the
+         cascade dry run 5/5; t_source classifier, frames rule "training path", 452x254
+         (run_log_place5.txt, run_log_check_place5.txt; place5/). Not required by PLAN.txt; run because --run changed.
+No check failed.
+
+== 3. Time estimate for the real run (400 clips; from measured synthetic speeds) ==
+  step     speed used (source)                                                      400 clips
+  place    5.45 s/window = 4.69 generate + 0.76 frames (cascade dry run, 100 win.)  36.3 min + 13 s load
+  motion   5.91 s/clip (check 1 above, 755 clips)                                   39.4 min + YOLO load
+  vlmcal   5.54 s/clip (stage 3, 755 clips; 3.94 s/clip in check 3, 5 clips)        36.9 min + ~12 s load
+  vlmcot   11.6 s/clip (stage 4b, 755 clips; 13.84 s/clip in check 3, 5 clips)      77.3 min + ~7 s load
+  score    seconds (bootstrap 2,000 x 3 rows on CPU)                                 ~1 min
+  TOTAL    about 3.2 h of compute (190 min), on mains; allow 3 to 4 h.
+Uncertainty: real clips differ in length, resolution and fps from the 1920 x 1080, 20 fps synthetic clips. vz.decode
+reads from the clip start to the last frame needed, so the place and VLM frame building grow with t-hat and clip
+length; motion processes every frame of the 4 s window, so it shrinks at lower fps (median 15 fps) and for the 39
+clips run at 640 px. The estimate is therefore rough in both directions.
+Classifier on 2,027 clips: ALREADY DONE (stages C1 and C2, 2026-11-14/15; not re-run). Measured then: about 1,530 s
+per fold model per pass (original or flipped) over 2,027 clips (results/real_test/logs_chain.txt), i.e. 6 passes
+= about 2.55 h per seed. New cost in this run: 0. Seeds 1 and 2 T on the 400 are computed from their saved
+prediction files (CPU, seconds).
+
+== 4. The single command (run it in PowerShell AFTER creating results\real_cascade\APPROVED.txt yourself) ==
+Start-Process powershell -ArgumentList '-NoExit','-ExecutionPolicy','Bypass','-File','"C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\run_real_cascade.ps1"' -WorkingDirectory 'C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system'
+
+What it does: a new window runs the 5 steps of PLAN.txt section 7 in order (place, motion, vlmcal, vlmcot, score);
+a step starts only if the previous exited 0; it waits while on battery and resumes a step stopped on battery (exit 4)
+up to 20 times; powercfg standby 0 at the start, 30 at the end; logs results\real_cascade\run\run_log_<step>.txt;
+writes results\real_cascade\run\DONE.txt at the end (or appends STOPPED.txt with the failing step); refuses to start
+if DONE.txt exists. Real labels are read only by the last step (score). Do not run anything else on the GPU while it
+runs.

@@ -1,0 +1,18 @@
+﻿command: .venv-vlm\Scripts\python.exe run_cascade.py --run --data real --clips real_test_set.csv --pred 0=results\real_test\predictions\C_cctv_seed0\clip_predictions.csv --out results\real_cascade\refusal_test --frames-dir cache\refusal_test
+output: ERROR: real mode needs C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\results\real_cascade\APPROVED.txt (created by the user, never by this script); not found, nothing was read
+exit 1
+command: .venv-ml\Scripts\python.exe run_cascade.py --type --type-source motion_v1 --data real --out results\real_cascade\refusal_test
+output: ERROR: real mode needs C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\results\real_cascade\APPROVED.txt (created by the user, never by this script); not found, nothing was read
+exit 1
+command: .venv-vlm\Scripts\python.exe run_cascade.py --type --type-source vlm8b_calibrated --data real --out results\real_cascade\refusal_test
+output: ERROR: real mode needs C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\results\real_cascade\APPROVED.txt (created by the user, never by this script); not found, nothing was read
+exit 1
+command: .venv-vlm\Scripts\python.exe run_cascade.py --type --type-source vlm8b_cot --data real --out results\real_cascade\refusal_test
+output: ERROR: real mode needs C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\results\real_cascade\APPROVED.txt (created by the user, never by this script); not found, nothing was read
+exit 1
+command: .venv-ml\Scripts\python.exe run_cascade.py --score-rows --data real --out results\real_cascade\refusal_test
+output: ERROR: real mode needs C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\results\real_cascade\APPROVED.txt (created by the user, never by this script); not found, nothing was read
+exit 1
+command: powershell -File run_real_cascade.ps1
+output: C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\results\real_cascade\APPROVED.txt not found; real mode is locked. Nothing was run.
+exit 1; results\real_cascade\run created: False

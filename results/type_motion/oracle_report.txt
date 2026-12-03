@@ -1,0 +1,68 @@
+TYPE OPTION 4, PART A: MOTION RULES ON THE SIMULATOR'S OWN BOXES (ORACLE)
+Written 2026-11-28T04:28:08Z by type_motion_score.py. PLAN.txt sha256 5e780e0982b2815d078e60e9b81d8ccaebaab021dc9309cb5545e4145dcfb99a (checked).
+SYNTHETIC ONLY: no real clip, label or metadata file was opened. No earlier file or result was changed.
+
+Inputs: oracle_clips.jsonl (type_motion_oracle.py), metadata-synthetic.csv (true type), synthetic_split.csv (scenario_id, val_fold). Contact = t* (accident_frame); window = the last 1.0 s (21 frames at 20 fps).
+Involved vehicles = colliding actors (collision[0].ids) with a vehicle tag (car, truck, bus, motorcycle, van).
+DISCLOSED in PLAN.txt: in the oracle 'single' is decided by the actor tags (single clips have one vehicle + a 'dynamic' object), so the 4 two-vehicle types are the real test; their macro is given as a secondary number.
+
+== ALL 2,211 CLIPS; 14 scenarios; majority type of these clips: rear-end ==
+  model                         n     acc  macro  scenario 95%     clip 95%         recall head-on / rear-end / t-bone / sideswipe / single
+  motion_oracle              2211   0.759  0.768  [0.633, 0.873]   [0.753, 0.784]   0.604 / 0.992 / 0.732 / 0.514 / 1.000
+  majority                   2211   0.359  0.200  [0.000, 0.250]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+  motion_oracle macro over the 4 two-vehicle types (secondary): 0.710
+  success rule (macro > 0.20 and scenario 95% lower end > 0.20):
+  motion_oracle: macro 0.768; scenario 95% [0.633, 0.873] (14 scenarios); clip 95% [0.753, 0.784]; RESULT: SUCCESS (macro above 0.20; scenario interval excludes 0.20)
+  majority: macro 0.200; scenario 95% [0.000, 0.250] (14 scenarios); clip 95% [0.200, 0.200]; RESULT: NOT MET (macro not above 0.20; scenario interval does not exclude 0.20)
+  answer distribution (motion_oracle): head-on 364, rear-end 1225, t-bone 327, sideswipe 229, single 66
+  true-type counts: head-on 588, rear-end 794, t-bone 358, sideswipe 405, single 66
+  confusion (motion_oracle; rows true, columns predicted):
+    true \ pred       head-on   rear-end     t-bone  sideswipe     single      n
+    head-on               355        217         16          0          0    588
+    rear-end                0        788          6          0          0    794
+    t-bone                  8         67        262         21          0    358
+    sideswipe               1        153         43        208          0    405
+    single                  0          0          0          0         66     66
+  case by true type (single / two moving / one stationary / failure):
+    head-on    n   588:  0 / 372 / 216 / 0
+    rear-end   n   794:  0 / 513 / 273 / 8
+    t-bone     n   358:  0 / 355 / 3 / 0
+    sideswipe  n   405:  0 / 396 / 2 / 7
+    single     n    66:  66 / 0 / 0 / 0
+  failures (fallback rear-end, counted as failures): 15 = too few frames 15
+  stationary vehicles (clips with both motions measured, n 2130): 0 stationary 1636, 1 stationary 494, both 0
+  one-stationary answers: rear-end 487, t-bone 7
+  two-moving answers: rear-end 723, head-on 364, t-bone 320, sideswipe 229
+  theta (two moving) median by true type: head-on 178.3, rear-end 1.2, t-bone 67.4, sideswipe 13.8
+
+== FOLD 1 ALONE (755 clips); 5 scenarios; majority type of these clips: rear-end ==
+  model                         n     acc  macro  scenario 95%     clip 95%         recall head-on / rear-end / t-bone / sideswipe / single
+  motion_oracle               755   0.832  0.833  [0.728, 0.969]   [0.810, 0.858]   0.925 / 0.982 / 0.614 / 0.645 / 1.000
+  majority                    755   0.367  0.200  [0.000, 0.500]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+  motion_oracle macro over the 4 two-vehicle types (secondary): 0.792
+  success rule (macro > 0.20 and scenario 95% lower end > 0.20):
+  motion_oracle: macro 0.833; scenario 95% [0.728, 0.969] (5 scenarios); clip 95% [0.810, 0.858]; RESULT: SUCCESS (macro above 0.20; scenario interval excludes 0.20)
+  majority: macro 0.200; scenario 95% [0.000, 0.500] (5 scenarios); clip 95% [0.200, 0.200]; RESULT: NOT MET (macro not above 0.20; scenario interval does not exclude 0.20)
+  answer distribution (motion_oracle): head-on 162, rear-end 377, t-bone 123, sideswipe 80, single 13
+  true-type counts: head-on 174, rear-end 277, t-bone 184, sideswipe 107, single 13
+  confusion (motion_oracle; rows true, columns predicted):
+    true \ pred       head-on   rear-end     t-bone  sideswipe     single      n
+    head-on               161         10          3          0          0    174
+    rear-end                0        272          5          0          0    277
+    t-bone                  1         59        113         11          0    184
+    sideswipe               0         36          2         69          0    107
+    single                  0          0          0          0         13     13
+  case by true type (single / two moving / one stationary / failure):
+    head-on    n   174:  0 / 165 / 9 / 0
+    rear-end   n   277:  0 / 272 / 1 / 4
+    t-bone     n   184:  0 / 183 / 1 / 0
+    sideswipe  n   107:  0 / 107 / 0 / 0
+    single     n    13:  13 / 0 / 0 / 0
+  failures (fallback rear-end, counted as failures): 4 = too few frames 4
+  stationary vehicles (clips with both motions measured, n 738): 0 stationary 727, 1 stationary 11, both 0
+  one-stationary answers: rear-end 11
+  two-moving answers: rear-end 362, head-on 162, t-bone 123, sideswipe 80
+  theta (two moving) median by true type: head-on 177.7, rear-end 1.9, t-bone 51.3, sideswipe 12.1
+
+Files: oracle_predictions.csv, oracle_metrics.json, oracle_confusion_{all,fold1}_{counts,rownorm}.csv, oracle_confusion.png, oracle_theta_hist.png; log run_log_oracle.txt (extraction), run_log_oracle_score.txt.
+Caveats (PLAN.txt): synthetic only; image-plane angles depend on the camera view (perspective); base 2d_bbox covers only the visible pixels, so occlusion can move the bottom-centre point or remove frames; the one-stationary branch cannot output sideswipe (|cos| >= 0.707 outside 45..135 degrees); fold 1 has 5 scenarios, each one type, so its scenario interval is wide.

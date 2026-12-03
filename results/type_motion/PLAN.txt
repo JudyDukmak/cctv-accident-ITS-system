@@ -1,0 +1,127 @@
+TYPE MODEL, OPTION 4: MOTION RULES FROM VEHICLE TRACKS. PRE-REGISTERED PLAN.
+Written 2026-11-28T04:25Z (07:25 local, UTC+3), before any result of this option exists. No training. SYNTHETIC ONLY:
+no real clip, real label or real metadata file is opened. No earlier file or result is changed. Nothing is committed.
+Every threshold below is fixed here from geometry or copied from the ACCIDENT paper; none is tuned on any fold. The
+sha256 of this file is given in every report of this option; the scripts refuse to run if it changes.
+
+== Question ==
+Part A (oracle): if the motion were known exactly (the simulator's own 2D boxes and actor ids), can these fixed image-
+plane rules tell the collision type? Part B (detector): with YOLO11x + ByteTrack tracks around the predicted time t-hat,
+how well do the same rules do, compared with the earlier type models on the same 755 clips?
+
+== Environment (done before this file; recorded here) ==
+- .venv-ml (uv venv, Python 3.12.2). `uv pip install --dry-run ultralytics lap` (the venv has no pip; uv pip is the
+  equivalent) showed 13 packages added and none changed or removed; torch 2.10.0+cu128, torchvision 0.25.0+cu128,
+  numpy 2.5.2, opencv-python 5.0.0.93 unchanged after the install. Added: ultralytics 8.4.220, lap 0.5.14 (lap is
+  ByteTrack's assignment solver; installed explicitly so ultralytics never auto-installs it at run time), and their
+  dependencies (certifi, charset-normalizer, httpcore, httpx, polars, polars-runtime-32, psutil, requests,
+  ultralytics-platform, ultralytics-thop, urllib3).
+- Weights: models/yolo11x.pt, downloaded once from
+  https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt; 114,636,239 bytes; sha256
+  7bc158aa95c0ebfdd87f70f01653c1131b93e92522dbe15c228bcd742e773a24 (identical to
+  ACCIDENT/baselines/heuristic/yolo11x.pt used by the heuristic baselines). models/ is gitignored.
+- The scripts set YOLO_OFFLINE=1 and YOLO_AUTOINSTALL=False, so nothing is downloaded or installed at run time.
+
+== Detector and tracker (copied from arXiv 2604.09819, Section 6, "Object tracklets"; not tuned) ==
+- YOLO11x, conf 0.15, NMS IoU 0.7, input 640 px if the longer image side is <= 750 px, else 1280 px (all 2,211
+  synthetic clips are 1920 x 1080, so 1280 px); boxes in native pixels (ultralytics maps them back).
+- Classes (COCO ids of the model): car 2, motorcycle 3, bus 5, truck 7 (the model has motorcycle, so it is included).
+- ByteTrack (ultralytics implementation), results/type_motion/bytetrack_paper.yaml: match_thresh 0.7 and
+  track_buffer 30 frames as the paper; every other value is the ultralytics 8.4.220 default (track_high_thresh 0.25,
+  track_low_thresh 0.1, new_track_thresh 0.25, fuse_score True), not given in the paper. Note: in ultralytics,
+  match_thresh is a threshold on the matching cost (1 - IoU, fused with the score); the paper's "IoU match threshold
+  0.7" is entered as match_thresh 0.7, as written. The upstream heuristic code uses the default bytetrack.yaml
+  (match_thresh 0.8); this option follows the paper text, as instructed.
+- Tracker state is reset at the start of every clip. Frames are fed in temporal order in batches of 8 (fp32, default).
+
+== Rules (image plane; fixed) ==
+Point of a vehicle = bottom-centre of its box ((x1 + x2) / 2, y2), pixels. Clip fps = no_frames / duration (20.0 for
+all synthetic clips). Contact frame f* (Part A: accident_frame; Part B: round(t-hat x fps)).
+Window of "the last 1.0 s before contact" = frames f with f* - round(1.0 x fps) <= f <= f* (21 frames at 20 fps),
+clipped at frame 0. A vehicle's frames = the frames of that window where it has a box.
+- Not enough track: a vehicle with fewer than 5 frames in the window -> fallback rear-end, counted as a FAILURE.
+- Heading h = point at its last frame in the window - point at its first frame in the window.
+- Stationary: |h| < 0.10 x the diagonal of its box at its last frame in the window. Otherwise moving.
+- Point at contact = its point at its last frame in the window (= f* when the vehicle has a box at f*).
+- Only one involved vehicle -> single (no track needed).
+- Two moving: theta = angle between h1 and h2 (0 to 180 degrees).
+    theta >= 135 -> head-on; 45 <= theta < 135 -> t-bone;
+    theta < 45 -> d = point2 - point1 at contact, m = h1/|h1| + h2/|h2| (mean heading); |cos(d, m)| >= 0.7 ->
+    rear-end, else sideswipe.
+- One moving, one stationary: phi = angle between the mover's heading and v = (stationary's point - mover's point) at
+  contact. 45 <= phi < 135 -> t-bone; phi >= 135 or phi < 45: |cos(phi)| >= 0.7 -> rear-end, else sideswipe.
+  Counted separately ("one stationary").
+  NOTE (property of the rule as given, not changed): outside 45..135 degrees |cos(phi)| >= cos(45) = 0.707 >= 0.7, so
+  in this branch the result is always rear-end or t-bone; sideswipe cannot be produced by it.
+GAPS FILLED (my additions, fixed here before any result; not tuned):
+- Both stationary -> fallback rear-end, counted as a FAILURE ("both stationary").
+- A zero-length vector where a direction is needed (d, v, or m) -> fallback rear-end, counted as a FAILURE
+  ("degenerate").
+- Angle boundaries exactly as written above (theta = 135 -> head-on; theta = 45 -> t-bone; |cos| = 0.7 -> rear-end).
+
+== Part A: oracle (CPU) ==
+- Inputs: metadata-synthetic.csv, synthetic_split.csv (scenario_id, val_fold), the synthetic annotation JSON files
+  (the same records as box_audit.py / visibility_audit.py): collision[0].ids = colliding actor ids; base[tick].objects
+  = per-tick objects with id, tag and 2d_bbox (pixels). Tick of frame f = f + annotations_start_offset (checked in the
+  box audit: collision[0].iteration - offset == accident_frame; the script stops if this fails for any clip).
+  Contact t* = accident_frame.
+- Involved vehicles = the colliding actors whose CARLA tag is a vehicle: car 14, truck 15, bus 16, motorcycle 18, van
+  29 (the classes the detector tracks; bicycle 19 and rider 13 are not counted). An actor's tag is read from the base
+  tick nearest to the collision tick where it is present (as visibility_audit.py); an actor never in base has an
+  unknown tag and is not counted as a vehicle (counted separately).
+  DISCLOSED: before writing this, I looked at the actor-tag table of results/visibility_audit/clips.csv (an earlier
+  result): every clip has 2 colliding actors; in single clips the second is a "dynamic" object (65) or never in base
+  (1); in all other clips both are cars / trucks / motorcycles. So in the oracle "single" is decided by the tags and
+  is expected to be exact; the real test of the motion rules is the 4 two-vehicle types. Therefore the report also
+  gives, as a secondary number, the macro accuracy over the 4 two-vehicle types (head-on, rear-end, t-bone, sideswipe).
+- Boxes: base 2d_bbox (the simulator box shrunk to the visible segmentation pixels; an object with too few visible
+  pixels is absent from base at that tick, so occlusion can remove frames or move the bottom-centre).
+- Clips: all 2,211 (no training, so all are fair) and fold 1 alone (val_fold 1 = the 755 fold-1 clips).
+- Reference: the majority type of the clips scored (computed on those same clips; a reference floor only).
+
+== Part B: detector (GPU, queued after stage 4) ==
+- Clips: the 755 fold-1 window-A clips of results/qlora_data/manifest.csv (type_vlm8b.load_clips()).
+- Frames: window A, frames ceil(win_start_s x fps) .. floor(win_end_s x fps) (t-hat +/- 2 s, 81 frames), decoded with
+  OpenCV sequentially from frame 0 (no seeking), full resolution 1920 x 1080. t-hat = manifest centre_s.
+- Tracks of all detected objects of the 4 classes saved per clip (one JSON line per clip, resumable):
+  results/type_motion/tracks.jsonl.
+- Contact frame f-hat = round(t-hat x fps). Candidates = tracks with a box at f-hat.
+- Reference point = centre of the QLoRA epoch-1 box (results/qlora_train/val_epoch1.csv, type_vlm8b.epoch1_box); if
+  that clip has no valid epoch-1 box: the image centre (counted).
+- Involved vehicles: A = the candidate whose box centre at f-hat is nearest the reference point; B = the next nearest.
+  B is kept if |centre(B) - centre(A)| <= 1.5 x the diagonal of A's box at f-hat (my reading of "within 1.5 box
+  diagonals": measured from A, in A's box diagonals); otherwise one vehicle -> single. No candidate at f-hat -> fallback
+  rear-end, FAILURE ("no track at contact").
+- Then the rules above with f* = f-hat.
+- Power: checked at the start and every 50 clips (Win32_Battery, as the earlier runs); paused while on battery.
+- Code test before the GPU run: 3 clips on the CPU (numpy default_rng(0), rng.choice(755, 3, replace=False) over the
+  755 clips sorted by rgb_path), to results/type_motion/track_cputest.jsonl; checks the code, not the speed; no true
+  type is printed.
+
+== Metrics (both parts; as results/type_vlm8b/PLAN.txt and type_vlm8b_stage2_score.py) ==
+- Accuracy; macro accuracy = mean recall over the true types present; per-type recall; confusion matrix (counts and
+  row-normalised; CSV and PNG); answer distribution; failure counts by reason; stationary counts; case counts (single /
+  two moving / one stationary / failure); histogram of theta by true type (two-moving clips; PNG), with phi of the
+  one-stationary clips in a second panel.
+- Bootstraps: scenario bootstrap (scenarios resampled with replacement, 2,000 draws, numpy default_rng(0), macro over
+  the types present in the draw); clip bootstrap (clips resampled, 2,000 draws, default_rng(0)). 95% interval = 2.5 /
+  97.5 percentiles.
+- Success rule: macro accuracy > 0.20 and the lower end of the scenario 95% interval > 0.20.
+- Part B comparison on the same 755 clips (from results/type_vlm8b/stage3_predictions.csv): stage 3 calibrated,
+  stage 2 (greedy), QLoRA epoch 1, majority (scenario folds). Also split by t* inside / outside window A (as stage 2),
+  because the contact time in Part B is t-hat, not t*.
+
+== Outputs (results/type_motion/; nothing is ever overwritten; scripts refuse if a target exists) ==
+PLAN.txt, bytetrack_paper.yaml; Part A: oracle_clips.jsonl, oracle_predictions.csv, oracle_metrics.json,
+oracle_confusion_{all,fold1}_{counts,rownorm}.csv, oracle_confusion.png, oracle_theta_hist.png, oracle_report.txt,
+run_log_oracle.txt, run_log_oracle_score.txt. CPU test: track_cputest.jsonl, run_log_track_cputest.txt. Part B:
+tracks.jsonl, track_sessions.jsonl, track_predictions.csv, track_metrics.json, track_confusion_{counts,rownorm}.csv,
+track_confusion.png, track_theta_hist.png, track_report.txt, run_log_track.txt, run_log_track_score.txt, DONE.txt.
+Scripts: type_motion_oracle.py (oracle records + the shared rules), type_motion_track.py (detection + tracking),
+type_motion_score.py (--part a | b), run_motion.ps1.
+
+== Caveats fixed in advance ==
+- Synthetic only; image-plane rules depend on the camera view (perspective foreshortening changes angles).
+- Part B uses t-hat, not t*: in fold 1, |t-hat - t*| has median 0.46 s but 25% of clips are more than 3.9 s off, so
+  the last second before t-hat may not show the approach at all.
+- Fold 1 has 5 scenarios, each one type, so the scenario interval is wide.

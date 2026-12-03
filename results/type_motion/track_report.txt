@@ -1,0 +1,48 @@
+TYPE OPTION 4, PART B: MOTION RULES ON YOLO11x + BYTETRACK TRACKS (fold 1, window A, contact = t-hat)
+Written 2026-11-28T05:44:22Z by type_motion_score.py. PLAN.txt sha256 5e780e0982b2815d078e60e9b81d8ccaebaab021dc9309cb5545e4145dcfb99a (checked).
+SYNTHETIC ONLY: no real clip, label or metadata file was opened. No earlier file or result was changed.
+
+Inputs: tracks.jsonl (755 clips; type_motion_track.py), val_epoch1.csv (reference box), stage3_predictions.csv (true type, scenario, comparisons).
+Reference point: epoch-1 box 755
+Candidates at f-hat per clip: median 11, zero in 13 clips; tracks per clip median 27.
+
+== ALL 755 CLIPS ==
+  model                         n     acc  macro  scenario 95%     clip 95%         recall head-on / rear-end / t-bone / sideswipe / single
+  motion_track                755   0.355  0.333  [0.219, 0.445]   [0.269, 0.396]   0.328 / 0.545 / 0.245 / 0.084 / 0.462
+  stage3_calibrated           755   0.330  0.349  [0.193, 0.531]   [0.291, 0.410]   0.126 / 0.173 / 0.783 / 0.280 / 0.385
+  stage2_greedy               755   0.307  0.344  [0.155, 0.617]   [0.286, 0.404]   0.000 / 0.101 / 0.870 / 0.364 / 0.385
+  qlora_epoch1                755   0.306  0.258  [0.006, 0.428]   [0.238, 0.278]   0.626 / 0.007 / 0.647 / 0.009 / 0.000
+  majority_scenario_folds     755   0.367  0.200  [0.000, 0.500]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+  motion_track macro over the 4 two-vehicle types (secondary): 0.300
+  success rule (macro > 0.20 and scenario 95% lower end > 0.20):
+  motion_track: macro 0.333; scenario 95% [0.219, 0.445] (5 scenarios); clip 95% [0.269, 0.396]; RESULT: SUCCESS (macro above 0.20; scenario interval excludes 0.20)
+  stage3_calibrated: macro 0.349; scenario 95% [0.193, 0.531] (5 scenarios); clip 95% [0.291, 0.410]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage2_greedy: macro 0.344; scenario 95% [0.155, 0.617] (5 scenarios); clip 95% [0.286, 0.404]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  qlora_epoch1: macro 0.258; scenario 95% [0.006, 0.428] (5 scenarios); clip 95% [0.238, 0.278]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  majority_scenario_folds: macro 0.200; scenario 95% [0.000, 0.500] (5 scenarios); clip 95% [0.200, 0.200]; RESULT: NOT MET (macro not above 0.20; scenario interval does not exclude 0.20)
+  answer distribution: motion_track: head-on 89, rear-end 358, t-bone 111, sideswipe 48, single 149; stage3_calibrated: head-on 56, rear-end 77, t-bone 415, sideswipe 154, single 53
+  confusion (motion_track; rows true, columns predicted):
+    true \ pred       head-on   rear-end     t-bone  sideswipe     single      n
+    head-on                57         54         18          8         37    174
+    rear-end               24        151         32         18         52    277
+    t-bone                  4         80         45         13         42    184
+    sideswipe               2         69         15          9         12    107
+    single                  2          4          1          0          6     13
+  case by true type (single / two moving / one stationary / failure):
+    head-on    n   174:  37 / 90 / 22 / 25
+    rear-end   n   277:  52 / 115 / 58 / 52
+    t-bone     n   184:  42 / 103 / 17 / 22
+    sideswipe  n   107:  12 / 27 / 35 / 33
+    single     n    13:  6 / 2 / 3 / 2
+  failures (fallback rear-end, counted as failures): 134 = both stationary 77, too few frames 44, no track at contact 13
+  stationary vehicles (clips with both motions measured, n 549): 0 stationary 337, 1 stationary 135, both 77
+  one-stationary answers: rear-end 77, t-bone 58
+  two-moving answers: rear-end 147, head-on 89, t-bone 53, sideswipe 48
+  theta (two moving) median by true type: head-on 171.6, rear-end 5.1, t-bone 36.7, sideswipe 12.2, single 170.7
+
+== SPLIT BY t* INSIDE WINDOW A (accuracy / macro) ==
+  t_star_inside False (n 260): motion_track 0.219 / 0.212; stage3_calibrated 0.238 / 0.300; stage2_greedy 0.242 / 0.339; qlora_epoch1 0.108 / 0.232; majority_scenario_folds 0.554 / 0.200
+  t_star_inside True (n 495): motion_track 0.426 / 0.404; stage3_calibrated 0.378 / 0.334; stage2_greedy 0.341 / 0.328; qlora_epoch1 0.410 / 0.262; majority_scenario_folds 0.269 / 0.200
+
+Files: track_predictions.csv, track_metrics.json, track_confusion_{counts,rownorm}.csv, track_confusion.png, track_theta_hist.png; logs run_log_track.txt, run_log_track_score.txt.
+Caveats (PLAN.txt): synthetic only; image-plane rules depend on the camera view; Part B uses t-hat, not t* (fold 1: |t-hat - t*| median 0.46 s, 25% of clips > 3.9 s); fold 1 has 5 scenarios, each one type, so the scenario interval is wide.

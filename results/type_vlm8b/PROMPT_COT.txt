@@ -1,0 +1,12 @@
+A traffic collision has occurred in this surveillance clip. The frames are in time order, cropped around the likely area of the collision, covering about 4 seconds. Scene layout: {scene_layout}.
+Step 1. Look at the vehicles involved in the collision (one or two). For each one, describe in a few words its direction of travel just before contact (for example: toward the camera, away from the camera, left to right, right to left).
+Step 2. Answer briefly:
+- Were the two vehicles moving in the same direction, in opposite directions, or crossing at about 90 degrees?
+- Which part of each vehicle made contact: front, rear, or side?
+Step 3. Pick exactly one collision type:
+- head-on: opposite directions; front hits front.
+- rear-end: same direction; the front of the rear vehicle hits the back of the vehicle ahead.
+- t-bone: crossing paths at about 90 degrees; the front of one vehicle hits the side of the other.
+- sideswipe: parallel lanes; side touches side in a glancing contact.
+- single: only one vehicle is involved; it hits an object, a barrier, or the roadside.
+Write steps 1 and 2 first. Then, on the last line, answer only with JSON: {"type": "<one of head-on, rear-end, t-bone, sideswipe, single>"}

@@ -1,0 +1,17 @@
+REAL CASCADE RUN (run_real_cascade.ps1; results\real_cascade\PLAN.txt)
+start: 2026-11-30T14:07:42Z
+end: 2026-11-30T17:00:18Z
+powercfg /change standby-timeout-ac 0 at start: exit 0
+exit code place: 0
+exit code motion: 0
+exit code vlmcal: 0
+exit code vlmcot: 0
+exit code score: 0
+result: exit 0
+  results\real_cascade\run\predictions.csv : written
+  results\real_cascade\run\type_motion_v1.csv : written
+  results\real_cascade\run\type_vlm8b_calibrated.csv : written
+  results\real_cascade\run\type_vlm8b_cot.csv : written
+  results\real_cascade\run\score.json : written
+  results\real_cascade\run\report.txt : written
+powercfg /change standby-timeout-ac 30: exit 0

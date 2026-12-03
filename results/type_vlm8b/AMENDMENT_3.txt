@@ -1,0 +1,47 @@
+AMENDMENT 3 TO THE TYPE MODEL OPTION 1 PLAN (zero-shot Qwen3-VL-8B): lm_head COMPUTED ON THE CPU, FOR STAGE 4b
+Written 2026-11-28T22:06Z (2026-11-29 01:06 local, UTC+3), before any stage-4b answer exists (stage4b_smoke.jsonl and
+stage4b_smoke_retry1.jsonl are 0 bytes; stage4b_answers.jsonl does not exist). PLAN.txt, PROMPT.txt, AMENDMENT_1.txt,
+AMENDMENT_2.txt, STAGE4_PLAN.txt, PROMPT_COT.txt and STAGE4_SHA256.txt are not changed. PROMPT_COT.txt still matches
+STAGE4_SHA256.txt (sha256 85f87cfea6c1aee22b3eabf6373255ae114e8b27173eb7632e288de333b3af5d, checked at writing and by
+the scripts at run time).
+
+== Why ==
+The 4b smoke test ran out of GPU memory twice (STAGE4_NOTE_oom.txt): with AMENDMENT_2 step 2, lm_head is stored on the
+CPU and accelerate's offload hook copies its whole bf16 weight ([151936, 4096], 1.16 GiB) to the GPU at every forward;
+during the longer chain-of-thought prefill that copy did not fit.
+
+== Change ==
+lm_head stays on the CPU and is COMPUTED there. After the model is loaded exactly as AMENDMENT_1 + AMENDMENT_2 step 2
+(type_vlm8b_stage3_run.load_model, unchanged), the offload hook is removed from lm_head only, and lm_head is replaced by
+a module that holds the same stored weight (the bf16 tensor accelerate kept in CPU RAM, read from the hook's weights
+map; no copy to the GPU) and does: hidden states it receives -> CPU -> torch.nn.functional.linear with the CPU bf16
+weight (no bias, as before) -> logits back to the GPU, in bfloat16, the same dtype as before. Only the positions the
+model already passes to lm_head go to the CPU: in generate, the last position (logits_to_keep 1); in the stage-3
+answer-string scoring, the 5 prefill positions and the continuation positions, as before. Everything else is as
+AMENDMENT_1 and AMENDMENT_2 step 2 (embed_tokens stays offloaded with its hook; all other modules on GPU 0; same
+weights, same 4-bit layers, same frames, prompt, decoding and parsing as STAGE4_PLAN.txt). The numbers can differ from
+the GPU computation only by floating-point rounding (CPU vs GPU bf16 matmul).
+Measured before writing (CPU only, random tensors): one [1, 4096] x [4096, 151936] bf16 product takes about 30 ms on
+this CPU (16 threads), so the cost per generated token is small.
+
+== Checks, in this order (on the GPU, after experiment 1 of run_type_motion_v2_and_cot.ps1) ==
+1. Equivalence check, before any 4b clip: the 5 stage-1 clips (numpy default_rng(1), as every earlier smoke test) with
+   the OLD PROMPT.txt (scene "not given") and the stage-2 crop (448 x 448). PASS only if (a) the greedy answer
+   (max_new_tokens 64, as stage 2) is the identical string to stage2_answers.jsonl raw_answer on all 5 clips, and (b)
+   each of the 5 answer-string scores (summed token log-probabilities, scored as stage 3) is within 0.05 of
+   stage3_scores.jsonl for that clip, on all 5 clips. Output: stage4b_amend3_equiv.jsonl (per clip) and
+   stage4b_amend3_equiv.json (summary, pass / fail and why). If it fails, experiment 2 stops and writes why in
+   STAGE4B_DONE.txt.
+2. 4b smoke test: the same 5 clips, PROMPT_COT.txt, as STAGE4_PLAN.txt -> stage4b_smoke_amend3.jsonl (the two earlier
+   empty smoke files are kept as the record of the out-of-memory attempts). Gate (unchanged): peak GPU memory allocated
+   at most 7.5 GB on every clip and at least 4 of the 5 answers parse. Summary: stage4b_amend3_smoke_gate.json. On
+   failure experiment 2 stops and writes why.
+3. Full run: all 755 clips, resumable, full text answer saved per clip -> stage4b_answers.jsonl, stage4b_sessions.jsonl
+   (the STAGE4_PLAN.txt names). Power checked every 50 clips (paused on battery).
+4. Scoring: type_vlm8b_stage4_score.py --part b (unchanged; run through type_vlm8b_stage4b_amend3.py --score, which
+   then appends an "AMENDMENT 3" section to stage4b_report.txt with the equivalence result and the new smoke file,
+   because the unchanged scorer reads the old, empty stage4b_smoke.jsonl). Outputs: stage4b_report.txt,
+   stage4b_confusion.png, stage4b_* (perception check of the step-2 relation by keyword against true types; 20 random
+   answers, numpy default_rng(0), with true types). Then STAGE4B_DONE.txt (or the reason it stopped).
+Scripts: type_vlm8b_stage4b_amend3.py (new; imports the stage-3 / stage-4 code unchanged); launcher
+run_type_motion_v2_and_cot.ps1.

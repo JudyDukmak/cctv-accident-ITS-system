@@ -1,0 +1,53 @@
+AMENDMENT 5 TO THE TYPE MODEL OPTION 1 PLAN (zero-shot Qwen3-VL-8B): STAGE 4b EXTENDED FROM THE 150-CLIP SAMPLE TO ALL
+755 FOLD-1 CLIPS
+Written 2026-11-29T14:27:31Z (UTC), before any of the 605 new clips is run. PLAN.txt, PROMPT.txt, PROMPT_COT.txt, STAGE4_PLAN.txt,
+AMENDMENT_1.txt to AMENDMENT_4.txt, stage4b_sample150.json and all earlier answers and results are not changed.
+
+== Decision ==
+Stage 4b (chain of thought, PROMPT_COT.txt) is extended to all 755 fold-1 window-A clips, so that it can be compared
+with the other type runs on the same clips. This extension is decided regardless of the 150-clip result: it would be
+run whatever that result is. (The 150-clip run finished 2026-11-29T08:40:57Z; its report stage4b_report.txt was not
+read before this amendment was written.)
+4b REMAINS A DIAGNOSTIC ONLY, not a candidate type source. Both results are reported: the 150-clip stratified sample
+(AMENDMENT_4, stage4b_report.txt, unchanged) and all 755 clips (stage4b_755_report.txt).
+
+== What is run ==
+- The 150 answers already done are reused unchanged: same model and revision, same loading (AMENDMENT_1, AMENDMENT_2
+  step 2, AMENDMENT_3 lm_head on the CPU, AMENDMENT_4 embedding on the CPU), same PROMPT_COT.txt, scene 'not given',
+  same 448 x 448 crop as stage 2, greedy decoding with max_new_tokens 384, same parser (type from the last JSON object).
+  Greedy decoding is deterministic up to GPU numerics, so a re-run of those 150 would not add information.
+- stage4b_answers_755.jsonl starts as a byte-for-byte copy of stage4b_answers_150.jsonl (sha256
+  0f2f0aeaad3388dac780b13eaa7b15c138dcd405a07d74a0419642745eb47beb, 150 rows); the copy is checked against that hash.
+  Only the other 605 clips are run and appended, one row per clip with the full text answer, in the order of the 755
+  clips sorted by rgb_path. Resumable: clips already in the file are skipped. stage4b_answers_150.jsonl is not changed.
+  Sessions: stage4b_sessions_755.jsonl.
+- No new equivalence check or smoke gate: the code path is the one that passed them (stage4b_amend4_equiv.json sha256
+  90b30d959395686fc89ca44a20df2bb9464eba09dc3a65cdb2bf5256cb590313; stage4b_amend4_smoke_gate.json sha256
+  c39073da6732f6784ad766d5cedf12daaa369642574daa4c6aa68957d9bcdc99); the run requires both to say pass.
+- Seconds per clip and the expected end are logged after 20 clips, every 25 clips and at the end; power checked every
+  50 clips (paused on battery).
+
+== Scoring (stage4b_755_report.txt; .venv-ml, CPU) ==
+As PLAN.txt / STAGE4_PLAN.txt: accuracy, macro accuracy, per-type recall, confusion (counts CSV, row-normalised CSV,
+PNG), scenario and clip bootstraps of macro accuracy (2,000 draws, numpy default_rng(0)), the success rule (reported;
+4b is diagnostic only), the perception check of the step-2 relation (same / opposite / crossing / unclear; keyword rules
+of STAGE4_PLAN.txt) against true types, and 20 random answers with true types (numpy default_rng(0).choice(755, 20,
+replace=False) over the 755 clips sorted by rgb_path). An invalid answer counts as wrong.
+Comparison on the same 755 clips (my choices of sources, all existing files read only):
+  - stage2_greedy: stage-2 answer after the scene rule (type_vlm8b_stage2_score.load()).
+  - stage3_calibrated: recomputed from stage3_scores.jsonl, q = mean p over the 755 clips (as stage 3).
+  - stage4a: both stage4a_uncalibrated and stage4a_calibrated from stage4a_predictions.csv (sha256
+    157c9417fc1471fd2f2790955cf35f2edaa31eaf10d016d048fcacc841c3536b; q from the 4a run, as stage 4a). Both are shown
+    because the request names stage 4a without a variant; stage4a_calibrated is the one matching stage3_calibrated.
+  - motion v1 Part B: column motion_track of results/type_motion/track_predictions.csv (sha256
+    971b32d4b9de85815e870f0d4fe99f7dc4adc135fc1d6819b0b21badb210b90d).
+  - QLoRA epoch 1: column qlora_epoch1 of the same file, checked equal to pred_type of
+    results/qlora_train/val_epoch1.csv (sha256 d554d4b2f58edbf502ae4445d1ff0206a3dd4630c5b1c96113ac058fcd834625).
+  - majority_scenario_folds: the majority type of folds 0 and 2 (as before).
+  Consistency checks: stage2_greedy and stage3_calibrated in track_predictions.csv must equal the recomputed ones, and
+  4b on the 150 sample clips taken from stage4b_answers_755.jsonl must give the same accuracy and macro accuracy as
+  stage4b_metrics.json (the 150-clip result); the scorer stops otherwise.
+Then results/type_vlm8b/STAGE4B_755_DONE.txt and results/type_cot_755_status.txt.
+
+Scripts: type_vlm8b_stage4b_amend5.py (new; imports type_vlm8b_stage4b_amend4.py and the stage-2/3/4 code unchanged),
+run_type_cot_755.ps1 (launcher; powercfg /change standby-timeout-ac 0 at the start, 30 at the end).

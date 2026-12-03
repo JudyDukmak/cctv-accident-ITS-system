@@ -1,0 +1,6 @@
+clip,seed,type,type_source,fallback,fallback_reason,frames_rule,frames_repeated,decoded_size,prep_s,model_s,finished_utc,detail
+synthetic_videos/videos/head-on/Town05_head-on_clear_38.mp4,0,head-on,vlm8b_calibrated,False,,as stage 2,0,1920x1080,0.81,3.932,2026-11-30T12:47:21+00:00,"{""input_tokens"": 1821, ""peak_alloc_gb"": 5.887065410614014, ""crop_side"": 648}"
+synthetic_videos/videos/rear-end/Town05_rear-end_sunset_212.mp4,0,rear-end,vlm8b_calibrated,False,,as stage 2,0,1920x1080,0.869,2.943,2026-11-30T12:47:25+00:00,"{""input_tokens"": 1826, ""peak_alloc_gb"": 5.893047332763672, ""crop_side"": 429}"
+synthetic_videos/videos/rear-end/Town05_rear-end_wet_103.mp4,0,t-bone,vlm8b_calibrated,False,,as stage 2,0,1920x1080,0.571,2.97,2026-11-30T12:47:29+00:00,"{""input_tokens"": 1821, ""peak_alloc_gb"": 5.886214733123779, ""crop_side"": 384}"
+synthetic_videos/videos/single/Town07_single_sunset_29.mp4,0,t-bone,vlm8b_calibrated,False,,as stage 2,0,1920x1080,0.75,3.038,2026-11-30T12:47:32+00:00,"{""input_tokens"": 1821, ""peak_alloc_gb"": 5.886214733123779, ""crop_side"": 547}"
+synthetic_videos/videos/t-bone/Town03_t-bone_sunset_49.mp4,0,t-bone,vlm8b_calibrated,False,,as stage 2,0,1920x1080,0.588,2.956,2026-11-30T12:47:36+00:00,"{""input_tokens"": 1821, ""peak_alloc_gb"": 5.886214733123779, ""crop_side"": 392}"
