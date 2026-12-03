@@ -1,0 +1,52 @@
+EVENT BUILD REPORT (Week 11 step 1) - 2026-12-02T11:48:13Z
+Events built from the EXISTING one-time real cascade run; no model was run; results/real_cascade/ read only.
+Validation: event_schema.Event on each raw dict exactly as built (no repair step exists).
+
+1. INPUTS (sha256)
+  real_test_set.csv  521a5cf62cbee5e897b4ebf99f1c4297a5af06f4a8c985eeb4e91f60b28c2c7c
+  results\real_cascade\run\predictions.csv  04ce65da109d0d3e317db054834fc351451d8eea19eb90c17e427a0ad8fa56a5
+  results\real_cascade\run\type_motion_v1.csv  1057f885972f1a34c7d7b3b3ac85df5c68c5f91604a102663c8cecfe41cd7906
+  results\real_test\predictions\C_cctv_seed0\clip_predictions.csv  20516dbc3b16c717f71c6cd3d483da15098f5bddcdc14a94fffe06b1eb863dd3
+  configs\camera_registry.json  3b28938fd6f676ca845ffd5ceb1b84c001e5e248bd6ffadc3033262421c09b10
+  ACCIDENT\dataset\metadata-real.csv  a3d06073353a7fedff140b652d025135f017860a240cad693990f5288c6c0ec9
+  results\real_cascade\run\score.json  6270a7ff0e4619e7ff4d950993650479641654747740eefd7702525332c881cf
+  scorer_config.json  51adbe41930a7fca694be3ebb2caeba8eb1aac6bccf83dc4e463f2a4fd26d088
+  real_test_set.csv sha256 = manifest output_sha256: True (checked)
+  t_hat of predictions.csv = t_hat of clip_predictions.csv on all 400 clips (max |diff| 0)
+
+2. MAPPING
+  event_id evt_000001.. in real_test_set.csv order; type incident.collision; collision_type = type_motion_v1.csv type; accident_time_s = t_hat; time_window = (win_start_s, win_end_s); location_xy = (x, y); confidence = clip_predictions.csv confidence (Classifier seed-0 peak margin, the routing value); source cascade.vlm; evidence {clip_id, frames [frame_first, frame_last], time_source t_source, qlora_bbox_0_1000 bbox, stages}; rollover None; status unverified (the predictions.csv status column is a processing flag, ignored).
+  camera / zone: configs\camera_registry.json (fictional replay registry; SHA-256 of the clip path).
+
+3. VALIDATION
+  total 400; passed 400; failed 0; pass share 1.0000
+  failure reasons: none
+
+4. CONTENT OF THE EVENTS (all raw records)
+  collision_type: rear-end 219, single 127, t-bone 29, sideswipe 19, head-on 6
+  of which motion v1 fallbacks to rear-end: 155 ({'no track at contact': 78, 'too few frames': 41, 'both stationary': 36})
+  time_source: classifier 399, fallback midpoint (no window) 1
+  confidence: min 0.0000, median 0.0823, mean 0.1113, max 0.5981; = 0: 11. It measures how clear the Classifier's time peak is, not the type or the place.
+  invalid QLoRA box (bbox None): 0
+  zones: zone_A 80, zone_B 88, zone_C 79, zone_D 73, zone_E 80
+  cameras used: 20 of 20
+
+5. AGREEMENT WITH GROUND TRUTH (ACCIDENT\dataset\metadata-real.csv: type, accident_time, center_x, center_y; equal to the real_test_set.csv copy on these 400: True)
+  all 400 raw records (n 400):
+    collision_type == type: 0.2500
+    |accident_time_s - accident_time| <= 1 s: 0.3550 (MAE 3.936 s, median 1.497 s)
+    location error, Euclidean in normalised image units vs (center_x, center_y): mean 0.2273, median 0.1972, share <= 0.1 0.2800
+  passed events only (n 400):
+    collision_type == type: 0.2500
+    |accident_time_s - accident_time| <= 1 s: 0.3550 (MAE 3.936 s, median 1.497 s)
+    location error, Euclidean in normalised image units vs (center_x, center_y): mean 0.2273, median 0.1972, share <= 0.1 0.2800
+
+6. CROSS-CHECK WITH THE REAL REPORT (results/real_cascade/run/report.txt, score.json motion_v1)
+  C: events 0.2500 vs expected 0.250 (score.json 0.2500); difference +0.0000 -> EQUAL
+  T@1: events 0.3980 vs score.json 0.3980 -> EQUAL
+  S (sigma_x 0.127199, sigma_y 0.118818): events 0.4009 vs score.json 0.4009 -> EQUAL
+
+7. FILES
+  results\event_service\events_real_run.jsonl: 400 events
+  results\event_service\validation_failures.jsonl: 0 failures
+  results\event_service\build_report.txt

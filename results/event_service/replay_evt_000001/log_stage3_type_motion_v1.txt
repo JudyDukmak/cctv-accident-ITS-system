@@ -1,0 +1,8 @@
+command: C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-ml\Scripts\python.exe -u scripts/run_stage_with_gpu_peak.py --peak-json results\event_service\replay_evt_000001\stage3_peak.json -- run_cascade.py --type --type-source motion_v1 --data real --out results\event_service\replay_evt_000001\cascade
+start: 2026-12-02T13:44:32Z
+2026-12-02T13:44:33+00:00 START/RESUME motion_v1 (real): 0 clips done, 1 to do; run_cascade.py sha256 f9f3c7fdf48ce0e401a15da9a57dc6fa3f2607dd9a4bf49416b77271ff43f12d; PLAN.txt sha256 2278530f2a2eb3066d37b7c043701048b6ca895179432f52fbc28e867300b76d
+2026-12-02T13:44:35+00:00 motion v1: torch 2.10.0+cu128, ultralytics 8.4.220, GPU NVIDIA GeForce RTX 5060 Laptop GPU; power BatteryStatus 2 (2 = on AC mains), charge 80%
+2026-12-02T13:44:39+00:00 motion_v1 1/1 this session in 0.1 min (3.76 s/clip)
+2026-12-02T13:44:39+00:00 FINISHED motion_v1: 1 clips this session; power BatteryStatus 2 (2 = on AC mains), charge 80%
+exit 0
+end: 2026-12-02T13:44:40Z

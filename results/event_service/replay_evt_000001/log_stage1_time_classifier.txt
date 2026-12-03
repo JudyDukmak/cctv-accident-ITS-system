@@ -1,0 +1,32 @@
+command: C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-ml\Scripts\python.exe -u scripts/replay_classifier_one_clip.py --clip real_videos/-i9bRJWMtTo_00.mp4 --out results\event_service\replay_evt_000001\stage1_classifier
+start: 2026-12-02T13:42:59Z
+W1202 16:43:27.529000 12036 .venv-ml\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/186 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 29/186 [00:00<00:00, 270.40it/s]Loading weights:  31%|███       | 57/186 [00:00<00:00, 251.53it/s]Loading weights: 100%|██████████| 186/186 [00:00<00:00, 592.81it/s]
+Loading weights:   0%|          | 0/186 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 51/186 [00:00<00:00, 456.34it/s]Loading weights:  52%|█████▏    | 97/186 [00:00<00:00, 415.21it/s]Loading weights: 100%|██████████| 186/186 [00:00<00:00, 754.47it/s]
+Loading weights:   0%|          | 0/186 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 51/186 [00:00<00:00, 484.88it/s]Loading weights:  54%|█████▍    | 100/186 [00:00<00:00, 432.07it/s]Loading weights: 100%|██████████| 186/186 [00:00<00:00, 727.33it/s]
+{
+ "prediction": {
+  "rgb_path": "real_videos/-i9bRJWMtTo_00.mp4",
+  "t_hat": 11.68170805568165,
+  "confidence": 0.07860481739044195,
+  "delta": 0.4884161113633015,
+  "n_windows": 56.0,
+  "fallback": false
+ },
+ "n_windows": 56,
+ "checks_vs_real_run": {
+  "windows_equal_real_windows_csv": true,
+  "cache_frames_identical": true,
+  "window_scores_max_abs_diff": {
+   "fold_0_orig": 1.1850738501628655e-08,
+   "fold_0_hflip": 1.482543943165382e-08,
+   "fold_1_orig": 2.698593137839822e-08,
+   "fold_1_hflip": 2.559280398717334e-08,
+   "fold_2_orig": 1.4012908944316393e-08,
+   "fold_2_hflip": 1.3070678706039729e-08
+  }
+ },
+ "wall_s": 53.58608059992548
+}
+exit 0
+end: 2026-12-02T13:43:55Z

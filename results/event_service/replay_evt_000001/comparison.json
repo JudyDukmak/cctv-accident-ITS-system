@@ -1,0 +1,162 @@
+[
+ {
+  "field": "event_id",
+  "stored": "evt_000001",
+  "replay": "evt_000401",
+  "equal": false
+ },
+ {
+  "field": "type",
+  "stored": "incident.collision",
+  "replay": "incident.collision",
+  "equal": true
+ },
+ {
+  "field": "collision_type",
+  "stored": "rear-end",
+  "replay": "rear-end",
+  "equal": true
+ },
+ {
+  "field": "camera_id",
+  "stored": "camera_12",
+  "replay": "camera_12",
+  "equal": true
+ },
+ {
+  "field": "zone",
+  "stored": "zone_C",
+  "replay": "zone_C",
+  "equal": true
+ },
+ {
+  "field": "accident_time_s",
+  "stored": 11.68170805568165,
+  "replay": 11.68170805568165,
+  "equal": true,
+  "abs_diff": 0.0
+ },
+ {
+  "field": "time_window",
+  "stored": [
+   9.790966386554622,
+   13.55672268907563
+  ],
+  "replay": [
+   9.790966386554622,
+   13.55672268907563
+  ],
+  "equal": true,
+  "abs_diff": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "field": "location_xy",
+  "stored": [
+   0.319,
+   0.519
+  ],
+  "replay": [
+   0.319,
+   0.519
+  ],
+  "equal": true,
+  "abs_diff": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "field": "confidence",
+  "stored": 0.07860481739044195,
+  "replay": 0.07860481739044195,
+  "equal": true,
+  "abs_diff": 0.0
+ },
+ {
+  "field": "source",
+  "stored": "cascade.vlm",
+  "replay": "cascade.vlm",
+  "equal": true
+ },
+ {
+  "field": "evidence.clip_id",
+  "stored": "real_videos/-i9bRJWMtTo_00.mp4",
+  "replay": "real_videos/-i9bRJWMtTo_00.mp4",
+  "equal": true
+ },
+ {
+  "field": "evidence.frames",
+  "stored": [
+   39,
+   54
+  ],
+  "replay": [
+   39,
+   54
+  ],
+  "equal": true
+ },
+ {
+  "field": "evidence.qlora_bbox_0_1000",
+  "stored": [
+   221,
+   369,
+   417,
+   669
+  ],
+  "replay": [
+   221,
+   369,
+   417,
+   669
+  ],
+  "equal": true
+ },
+ {
+  "field": "evidence.replay_of",
+  "stored": null,
+  "replay": "evt_000001",
+  "equal": false
+ },
+ {
+  "field": "evidence.run",
+  "stored": null,
+  "replay": "replay",
+  "equal": false
+ },
+ {
+  "field": "evidence.stages",
+  "stored": {
+   "time": "classifier_seed0",
+   "type": "motion_v1",
+   "location": "qlora_epoch1"
+  },
+  "replay": {
+   "time": "classifier_seed0",
+   "type": "motion_v1",
+   "location": "qlora_epoch1"
+  },
+  "equal": true
+ },
+ {
+  "field": "evidence.time_source",
+  "stored": "classifier",
+  "replay": "classifier",
+  "equal": true
+ },
+ {
+  "field": "rollover",
+  "stored": null,
+  "replay": null,
+  "equal": true
+ },
+ {
+  "field": "status",
+  "stored": "unverified",
+  "replay": "unverified",
+  "equal": true
+ }
+]

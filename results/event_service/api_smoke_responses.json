@@ -1,0 +1,211 @@
+{
+ "base_url": "http://127.0.0.1:8000",
+ "time_utc": "2026-12-02T13:27:24Z",
+ "note": "GET requests only; no PATCH was sent to the running server",
+ "responses": [
+  {
+   "method": "GET",
+   "url": "/health",
+   "status_code": 200,
+   "body": {
+    "api": "ok",
+    "database": "ok",
+    "events": 400
+   }
+  },
+  {
+   "method": "GET",
+   "url": "/events?zone=zone_B&limit=3",
+   "status_code": 200,
+   "body": {
+    "total": 88,
+    "limit": 3,
+    "offset": 0,
+    "events": [
+     {
+      "event_id": "evt_000005",
+      "type": "incident.collision",
+      "collision_type": "rear-end",
+      "camera_id": "camera_07",
+      "zone": "zone_B",
+      "accident_time_s": 4.276627648092815,
+      "time_window": [
+       2.013714285714286,
+       6.041142857142857
+      ],
+      "location_xy": [
+       0.534,
+       0.456
+      ],
+      "confidence": 0.1268594960371653,
+      "source": "cascade.vlm",
+      "evidence": {
+       "frames": [
+        16,
+        48
+       ],
+       "stages": {
+        "time": "classifier_seed0",
+        "type": "motion_v1",
+        "location": "qlora_epoch1"
+       },
+       "clip_id": "real_videos/04O2SOGSG_U_00.mp4",
+       "time_source": "classifier",
+       "qlora_bbox_0_1000": [
+        507,
+        431,
+        561,
+        481
+       ]
+      },
+      "rollover": null,
+      "status": "unverified"
+     },
+     {
+      "event_id": "evt_000011",
+      "type": "incident.collision",
+      "collision_type": "rear-end",
+      "camera_id": "camera_07",
+      "zone": "zone_B",
+      "accident_time_s": 6.433267934232745,
+      "time_window": [
+       4.455344186046512,
+       8.44520465116279
+      ],
+      "location_xy": [
+       0.171,
+       0.401
+      ],
+      "confidence": 0.0007525980472564697,
+      "source": "cascade.vlm",
+      "evidence": {
+       "frames": [
+        67,
+        127
+       ],
+       "stages": {
+        "time": "classifier_seed0",
+        "type": "motion_v1",
+        "location": "qlora_epoch1"
+       },
+       "clip_id": "real_videos/1KGjac-XgPM_00.mp4",
+       "time_source": "classifier",
+       "qlora_bbox_0_1000": [
+        151,
+        371,
+        191,
+        431
+       ]
+      },
+      "rollover": null,
+      "status": "unverified"
+     },
+     {
+      "event_id": "evt_000015",
+      "type": "incident.collision",
+      "collision_type": "rear-end",
+      "camera_id": "camera_08",
+      "zone": "zone_B",
+      "accident_time_s": 3.412888253991217,
+      "time_window": [
+       1.3857224669603525,
+       5.410916299559472
+      ],
+      "location_xy": [
+       0.3085,
+       0.475
+      ],
+      "confidence": 0.438649629553159,
+      "source": "cascade.vlm",
+      "evidence": {
+       "frames": [
+        21,
+        82
+       ],
+       "stages": {
+        "time": "classifier_seed0",
+        "type": "motion_v1",
+        "location": "qlora_epoch1"
+       },
+       "clip_id": "real_videos/1_FuS-_ctGY_00.mp4",
+       "time_source": "classifier",
+       "qlora_bbox_0_1000": [
+        251,
+        369,
+        366,
+        581
+       ]
+      },
+      "rollover": null,
+      "status": "unverified"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "url": "/events/evt_000001",
+   "status_code": 200,
+   "body": {
+    "event_id": "evt_000001",
+    "type": "incident.collision",
+    "collision_type": "rear-end",
+    "camera_id": "camera_12",
+    "zone": "zone_C",
+    "accident_time_s": 11.68170805568165,
+    "time_window": [
+     9.790966386554622,
+     13.55672268907563
+    ],
+    "location_xy": [
+     0.319,
+     0.519
+    ],
+    "confidence": 0.07860481739044195,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      39,
+      54
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/-i9bRJWMtTo_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      221,
+      369,
+      417,
+      669
+     ]
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "method": "GET",
+   "url": "/zones/zone_B/summary",
+   "status_code": 200,
+   "body": {
+    "zone": "zone_B",
+    "n_events": 88,
+    "by_collision_type": {
+     "head-on": 3,
+     "rear-end": 44,
+     "t-bone": 6,
+     "sideswipe": 7,
+     "single": 28
+    },
+    "by_status": {
+     "unverified": 88,
+     "confirmed": 0,
+     "dismissed": 0
+    }
+   }
+  }
+ ]
+}
