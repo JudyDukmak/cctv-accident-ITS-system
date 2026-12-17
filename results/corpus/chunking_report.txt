@@ -1,0 +1,37 @@
+CHUNKING REPORT (Week 12 P7) - 2026-12-07T12:31:56Z
+tokenizer: Qwen/Qwen3-4B tokenizer.json only, revision 1cfa9a7208912126459214e8b04321603b3df60c (tokens counted without special tokens)
+target 300-500 tokens, overlap 0; numbered steps/bullets, table rows and headings are not split unless longer than 500 tokens (then split like paragraphs: sentence ends, then lines/words); chunks < 300 merged with a neighbour when the result is <= 500
+dedup: exact sha256, then 5-word shingle Jaccard >= 0.9; keep higher tier, then newer year
+chunks before dedup 1,648; removed exact 24, near 15; kept 1,609
+tokens per kept chunk: min 8, median 429, max 500; < 300: 270, > 500: 0; total tokens 628,499
+output corpus\chunks\library_v0.1.jsonl sha256 87694c49cad314221be6968febf7d9565bd9519c132ed9843209abc3848af5d1
+
+CAD-TMC-2020       chunks   45 (removed by dedup 0), tokens  17,749, < 300: 6, > 500: 0 (steps/rows over 500 tokens split: 0)
+CEDR-TIM-2011      chunks   86 (removed by dedup 0), tokens  33,585, < 300: 15, > 500: 0 (steps/rows over 500 tokens split: 7)
+EDC6-CAD-2022      chunks    3 (removed by dedup 0), tokens   1,105, < 300: 0, > 500: 0 (steps/rows over 500 tokens split: 1)
+FMOH-CH10          chunks   21 (removed by dedup 0), tokens   8,884, < 300: 2, > 500: 0 (steps/rows over 500 tokens split: 0)
+ICS-GUIDE-2006     chunks   76 (removed by dedup 0), tokens  29,476, < 300: 16, > 500: 0 (steps/rows over 500 tokens split: 14)
+MUTCD-11-6O        chunks    7 (removed by dedup 0), tokens   2,552, < 300: 2, > 500: 0 (steps/rows over 500 tokens split: 0)
+NUG-2007           chunks    4 (removed by dedup 0), tokens   1,184, < 300: 1, > 500: 0 (steps/rows over 500 tokens split: 0)
+QC-LAWS-2009       chunks   91 (removed by dedup 0), tokens  34,294, < 300: 12, > 500: 0 (steps/rows over 500 tokens split: 3)
+SEC-CRASH-2023     chunks   56 (removed by dedup 0), tokens  21,872, < 300: 12, > 500: 0 (steps/rows over 500 tokens split: 4)
+SSP-FOG-2010       chunks   46 (removed by dedup 0), tokens  17,427, < 300: 4, > 500: 0 (steps/rows over 500 tokens split: 0)
+SSP-HB-2008        chunks  152 (removed by dedup 0), tokens  61,085, < 300: 19, > 500: 0 (steps/rows over 500 tokens split: 2)
+TIM-BP-2010        chunks  176 (removed by dedup 0), tokens  70,201, < 300: 38, > 500: 0 (steps/rows over 500 tokens split: 19)
+TIM-FSI-2010       chunks   27 (removed by dedup 0), tokens  10,910, < 300: 4, > 500: 0 (steps/rows over 500 tokens split: 0)
+TIM-INTRO-2022     chunks    4 (removed by dedup 0), tokens   1,295, < 300: 1, > 500: 0 (steps/rows over 500 tokens split: 0)
+TIM-PM-2015        chunks   48 (removed by dedup 0), tokens  18,833, < 300: 6, > 500: 0 (steps/rows over 500 tokens split: 0)
+TIM-PM-WEB         chunks    2 (removed by dedup 0), tokens     658, < 300: 1, > 500: 0 (steps/rows over 500 tokens split: 0)
+TIM-PR-HAZMAT-2008 chunks   58 (removed by dedup 0), tokens  23,382, < 300: 5, > 500: 0 (steps/rows over 500 tokens split: 1)
+TIM-PR-INFO-2008   chunks   80 (removed by dedup 25), tokens  33,173, < 300: 4, > 500: 0 (steps/rows over 500 tokens split: 6)
+TIM-PR-RES-2008    chunks  133 (removed by dedup 12), tokens  48,816, < 300: 22, > 500: 0 (steps/rows over 500 tokens split: 0)
+TIM-PR-TC-2008     chunks   44 (removed by dedup 1), tokens  16,865, < 300: 10, > 500: 0 (steps/rows over 500 tokens split: 2)
+TIM-PR-WZ-2008     chunks   68 (removed by dedup 1), tokens  28,318, < 300: 4, > 500: 0 (steps/rows over 500 tokens split: 0)
+TMC-OPS-HB         chunks  215 (removed by dedup 0), tokens  81,977, < 300: 45, > 500: 0 (steps/rows over 500 tokens split: 19)
+TSM-CH8-2026       chunks  112 (removed by dedup 0), tokens  42,346, < 300: 27, > 500: 0 (steps/rows over 500 tokens split: 1)
+USFA-FA323         chunks   60 (removed by dedup 0), tokens  24,237, < 300: 10, > 500: 0 (steps/rows over 500 tokens split: 2)
+VIDEO-SHARE-2021   chunks    3 (removed by dedup 0), tokens     895, < 300: 2, > 500: 0 (steps/rows over 500 tokens split: 0)
+WHO-GP-2021        chunks   31 (removed by dedup 0), tokens  13,266, < 300: 3, > 500: 0 (steps/rows over 500 tokens split: 2)
+
+A chunk below 300 tokens remains only where merging it with a neighbour would exceed 500 tokens, or in a very short document. A chunk can exceed MAX_TOK by a few tokens because parts are joined with line breaks (counted per part + 1).
+timeline_stage is the document's timeline_stages value from the manifest (document level).

@@ -1,0 +1,91 @@
+PROCEDURE INDEX REPORT (corpus v0.2 full reload) - 2026-12-10T12:28:13Z
+table procedure_chunks: already existed; one transaction (1.8 s): deleted 1786 rows, inserted 1735; corpus_version now [('v0.2', 1735)]
+input corpus\chunks\library_v0.2.jsonl sha256 0f468884d91da39453b2bef634b3cb5129a77e76bed1f7aa0fa8e898e608a1cb (1735 chunks)
+embedding BAAI/bge-small-en-v1.5 rev 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a (CPU, normalised, passages without instruction; query instruction 'Represent this sentence for searching relevant passages: '); 122.3 s
+reranker BAAI/bge-reranker-base rev 2cfc18c9415c912f9d8155881c133215df768a70 (cached)
+chunks with an empty tsvector: 0
+events tables before/after (events, status changes, unverified): (401, 0, 401) / (401, 0, 401) (unchanged)
+
+rows before the reload (corpus_version, doc_id, n):
+  v0.2 CAD-TMC-2020       45
+  v0.2 CEDR-TIM-2011      85
+  v0.2 EDC6-CAD-2022      3
+  v0.2 EU-886-2013        11
+  v0.2 EUEIP-RH-2021      16
+  v0.2 FMOH-CH10          21
+  v0.2 ICS-GUIDE-2006     74
+  v0.2 MUTCD-11-6O        7
+  v0.2 NUG-2007           4
+  v0.2 QC-LAWS-2009       91
+  v0.2 SEC-CRASH-2023     54
+  v0.2 SSP-FOG-2010       47
+  v0.2 SSP-HB-2008        152
+  v0.2 TIM-BP-2010        175
+  v0.2 TIM-FSI-2010       27
+  v0.2 TIM-HB-2010        151
+  v0.2 TIM-INTRO-2022     4
+  v0.2 TIM-PM-2015        48
+  v0.2 TIM-PM-WEB         2
+  v0.2 TIM-PR-HAZMAT-2008 57
+  v0.2 TIM-PR-INFO-2008   60
+  v0.2 TIM-PR-RES-2008    128
+  v0.2 TIM-PR-TC-2008     43
+  v0.2 TIM-PR-WZ-2008     67
+  v0.2 TMC-OPS-HB         215
+  v0.2 TSM-CH8-2026       112
+  v0.2 USFA-FA323         53
+  v0.2 VIDEO-SHARE-2021   3
+  v0.2 WHO-GP-2021        31
+
+rows per document after:
+  CAD-TMC-2020       45
+  CEDR-TIM-2011      85
+  EDC6-CAD-2022      3
+  EU-886-2013        11
+  EUEIP-RH-2021      16
+  FMOH-CH10          21
+  ICS-GUIDE-2006     68
+  MUTCD-11-6O        6
+  NUG-2007           4
+  QC-LAWS-2009       91
+  SEC-CRASH-2023     54
+  SSP-FOG-2010       47
+  SSP-HB-2008        152
+  TIM-BP-2010        175
+  TIM-FSI-2010       27
+  TIM-HB-2010        147
+  TIM-INTRO-2022     4
+  TIM-PM-2015        48
+  TIM-PM-WEB         2
+  TIM-PR-HAZMAT-2008 57
+  TIM-PR-INFO-2008   60
+  TIM-PR-RES-2008    128
+  TIM-PR-TC-2008     43
+  TIM-PR-WZ-2008     67
+  TMC-OPS-HB         191
+  TSM-CH8-2026       99
+  USFA-FA323         50
+  VIDEO-SHARE-2021   3
+  WHO-GP-2021        31
+
+TABLE procedure_chunks
+  columns (name | type | nullable | default):
+    chunk_id              | text                      | NOT NULL | 
+    doc_id                | text                      | NOT NULL | 
+    section_path          | text                      | NULL     | 
+    page_start            | integer                   | NOT NULL | 
+    page_end              | integer                   | NOT NULL | 
+    timeline_stage        | text                      | NULL     | 
+    n_tokens              | integer                   | NOT NULL | 
+    text                  | text                      | NOT NULL | 
+    tsv                   | tsvector                  | NULL     | 
+    embedding             | USER-DEFINED              | NOT NULL | 
+    corpus_version        | text                      | NOT NULL | 
+    sha256                | text                      | NOT NULL | 
+  constraints (name | definition):
+    procedure_chunks_pkey       | PRIMARY KEY (chunk_id)
+  indexes:
+    ix_procedure_chunks_doc_id  | CREATE INDEX ix_procedure_chunks_doc_id ON public.procedure_chunks USING btree (doc_id)
+    ix_procedure_chunks_embedding_hnsw| CREATE INDEX ix_procedure_chunks_embedding_hnsw ON public.procedure_chunks USING hnsw (embedding vector_cosine_ops)
+    ix_procedure_chunks_tsv     | CREATE INDEX ix_procedure_chunks_tsv ON public.procedure_chunks USING gin (tsv)
+    procedure_chunks_pkey       | CREATE UNIQUE INDEX procedure_chunks_pkey ON public.procedure_chunks USING btree (chunk_id)

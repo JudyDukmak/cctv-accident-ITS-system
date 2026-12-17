@@ -1,0 +1,19 @@
+TSM: removal rules used ['page number']; removals 581 lines listed; sign codes removed 0
+NAV pattern matches in chunks: 0 []
+   real headings remaining (allowed): 18
+MUTCD labels (anywhere, line start): {'Standard': (0, 0), 'Guidance': (7, 7), 'Option': (4, 4), 'Support': (8, 8)}
+WHO-GP-2021 offset 0 left: []
+SEC-CRASH-2023 offset -12 left: []
+dedup: csv 31 txt exact 22 near 9 chunks 1796
+
+PASS TSM: no sign code removed, only sequence page numbers
+PASS navigation patterns: 0 matches
+PASS TIM-PR-RES row
+PASS EU Article 1-11
+PASS MUTCD labels at line start
+PASS WHO-GP-2021 page numbers absent
+PASS SEC-CRASH-2023 page numbers absent
+PASS manifest 40 x 33
+PASS dedup totals match
+PASS dedup kept ids are final survivors
+ALL PASS

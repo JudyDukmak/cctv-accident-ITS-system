@@ -1,0 +1,24 @@
+pages changed outside TOC pages: [] | TOC log lines outside TOC pages: []
+
+per doc_id with TOC pages or changed chunks: doc | TOC pages | TOC lines removed | chunks attempt6 -> attempt7
+  TIM-HB-2010        [11, 12, 13, 14] | 82 | 154 -> 151
+  ICS-GUIDE-2006     [5] | 26 | 76 -> 74
+  CEDR-TIM-2011      [6] | 39 | 86 -> 85
+  SEC-CRASH-2023     [7, 9] | 56 | 56 -> 54
+  USFA-FA323         [5, 6] | 52 | 55 -> 53
+chunk ids removed: ['CEDR-TIM-2011#p005#c01', 'ICS-GUIDE-2006#p002#c02', 'ICS-GUIDE-2006#p002#c03', 'SEC-CRASH-2023#p009#c00', 'SEC-CRASH-2023#p009#c01', 'SEC-CRASH-2023#p009#c02', 'TIM-HB-2010#p009#c04', 'TIM-HB-2010#p009#c05', 'TIM-HB-2010#p009#c06', 'USFA-FA323#p005#c00', 'USFA-FA323#p005#c01', 'USFA-FA323#p006#c00']
+chunk ids added: ['SEC-CRASH-2023#p007#c01', 'USFA-FA323#p007#c01']
+chunk ids with new text: ['CEDR-TIM-2011#p005#c00', 'ICS-GUIDE-2006#p002#c01', 'ICS-GUIDE-2006#p007#c00', 'SEC-CRASH-2023#p003#c01', 'SEC-CRASH-2023#p007#c00', 'SEC-CRASH-2023#p013#c00', 'TIM-HB-2010#p009#c00', 'TIM-HB-2010#p009#c01', 'TIM-HB-2010#p009#c02', 'TIM-HB-2010#p009#c03', 'USFA-FA323#p003#c00', 'USFA-FA323#p007#c00']
+
+PASS TSM: no sign code removed, only sequence page numbers
+PASS navigation patterns: 0 matches
+PASS TIM-PR-RES row
+PASS EU Article 1-11
+PASS MUTCD labels at line start
+PASS WHO-GP-2021 page numbers absent
+PASS SEC-CRASH-2023 page numbers absent
+PASS manifest 40 x 33
+PASS dedup totals match
+PASS dedup kept ids are final survivors
+PASS no TOC-like line removed outside the detected TOC pages (non-TOC pages identical to attempt 6)
+ALL PASS

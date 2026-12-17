@@ -1,0 +1,37 @@
+CHUNKING REPORT (Week 12 P7) - 2026-12-07T12:27:07Z
+tokenizer: Qwen/Qwen3-4B tokenizer.json only, revision 1cfa9a7208912126459214e8b04321603b3df60c (tokens counted without special tokens)
+target 300-500 tokens, overlap 0; units never split: numbered steps/bullets, table rows, headings; paragraphs over 500 tokens split at sentence ends
+dedup: exact sha256, then 5-word shingle Jaccard >= 0.9; keep higher tier, then newer year
+chunks before dedup 1,377; removed exact 22, near 12; kept 1,343
+tokens per kept chunk: min 1, median 432, max 24923; < 300: 221, > 500: 96; total tokens 659,154
+output corpus\chunks\library_v0.1.jsonl sha256 34e28d4cbdef735aee297b0b6e6f8847ad424485d711316d0c68f23dbff9b4f9
+
+CAD-TMC-2020       chunks    9 (removed by dedup 0), tokens  19,577, < 300: 1, > 500: 7 (single units over 500: 7)
+CEDR-TIM-2011      chunks   89 (removed by dedup 0), tokens  33,549, < 300: 21, > 500: 5 (single units over 500: 5)
+EDC6-CAD-2022      chunks    3 (removed by dedup 0), tokens   1,105, < 300: 1, > 500: 1 (single units over 500: 1)
+FMOH-CH10          chunks   21 (removed by dedup 0), tokens   8,852, < 300: 2, > 500: 0 (single units over 500: 0)
+ICS-GUIDE-2006     chunks   74 (removed by dedup 0), tokens  29,481, < 300: 18, > 500: 9 (single units over 500: 9)
+MUTCD-11-6O        chunks    7 (removed by dedup 0), tokens   2,552, < 300: 2, > 500: 0 (single units over 500: 0)
+NUG-2007           chunks    4 (removed by dedup 0), tokens   1,184, < 300: 1, > 500: 0 (single units over 500: 0)
+QC-LAWS-2009       chunks   91 (removed by dedup 0), tokens  34,297, < 300: 14, > 500: 3 (single units over 500: 3)
+SEC-CRASH-2023     chunks   49 (removed by dedup 0), tokens  21,871, < 300: 14, > 500: 4 (single units over 500: 4)
+SSP-FOG-2010       chunks   46 (removed by dedup 0), tokens  17,418, < 300: 4, > 500: 0 (single units over 500: 0)
+SSP-HB-2008        chunks  115 (removed by dedup 0), tokens  67,817, < 300: 14, > 500: 9 (single units over 500: 9)
+TIM-BP-2010        chunks   24 (removed by dedup 0), tokens  77,451, < 300: 1, > 500: 7 (single units over 500: 7)
+TIM-FSI-2010       chunks   32 (removed by dedup 0), tokens  15,406, < 300: 2, > 500: 2 (single units over 500: 2)
+TIM-INTRO-2022     chunks    4 (removed by dedup 0), tokens   1,295, < 300: 1, > 500: 0 (single units over 500: 0)
+TIM-PM-2015        chunks   12 (removed by dedup 0), tokens  20,610, < 300: 2, > 500: 9 (single units over 500: 9)
+TIM-PM-WEB         chunks    2 (removed by dedup 0), tokens     639, < 300: 1, > 500: 0 (single units over 500: 0)
+TIM-PR-HAZMAT-2008 chunks   54 (removed by dedup 0), tokens  23,385, < 300: 6, > 500: 6 (single units over 500: 6)
+TIM-PR-INFO-2008   chunks   79 (removed by dedup 18), tokens  33,271, < 300: 1, > 500: 0 (single units over 500: 0)
+TIM-PR-RES-2008    chunks  139 (removed by dedup 11), tokens  53,815, < 300: 10, > 500: 0 (single units over 500: 0)
+TIM-PR-TC-2008     chunks   42 (removed by dedup 1), tokens  16,815, < 300: 8, > 500: 2 (single units over 500: 2)
+TIM-PR-WZ-2008     chunks   69 (removed by dedup 1), tokens  28,607, < 300: 3, > 500: 0 (single units over 500: 0)
+TMC-OPS-HB         chunks  206 (removed by dedup 0), tokens  81,920, < 300: 43, > 500: 20 (single units over 500: 20)
+TSM-CH8-2026       chunks  106 (removed by dedup 3), tokens  42,348, < 300: 30, > 500: 8 (single units over 500: 8)
+USFA-FA323         chunks   64 (removed by dedup 0), tokens  24,239, < 300: 16, > 500: 2 (single units over 500: 2)
+VIDEO-SHARE-2021   chunks    3 (removed by dedup 0), tokens     895, < 300: 2, > 500: 0 (single units over 500: 0)
+WHO-GP-2021        chunks   33 (removed by dedup 0), tokens  13,270, < 300: 6, > 500: 2 (single units over 500: 2)
+
+Chunks below the minimum are document or section ends (a heading closes a chunk only once it has >= 300 tokens, so short chunks come from document ends and from very short documents).
+timeline_stage is the document's timeline_stages value from the manifest (document level).

@@ -1,0 +1,53 @@
+TSM: offset -2; removal rules used: {'page number'}; page-number removals 581; sign-code removals 0
+NAV: 35 matching lines; real headings 18; other 17
+    ('TIM-HB-2010#p009#c01', 'Table of Contents January 2010')
+    ('TIM-HB-2010#p009#c01', 'Table of Contents')
+    ('TIM-HB-2010#p009#c01', 'Table of Contents January 2010')
+    ('TIM-BP-2010#p001#c02', 'Table of Contents')
+    ('TIM-PR-INFO-2008#p008#c01', 'Home >> Contents >> 2.0 INFORMATION EXCHANGE BY PUBLIC AND PRIVATE RESPONDERS >> Information Sharing Case Studies')
+    ('TIM-PR-INFO-2008#p009#c05', 'Home >> Contents >> 3.0 INFORMATION COLLECTION AND DISTRIBUTION PRACTICES THAT MAXIMIZE SAFETY AND FACILITATE QUICK CLEARANCE >> Information Collection')
+    ('TIM-PR-INFO-2008#p010#c07', 'Home >> Contents >> 3.0 INFORMATION COLLECTION AND DISTRIBUTION PRACTICES THAT MAXIMIZE SAFETY AND FACILITATE QUICK CLEARANCE >> Training and Debriefings')
+    ('TIM-PR-INFO-2008#p011#c00', 'Home >> Contents >> 3.0 INFORMATION COLLECTION AND DISTRIBUTION PRACTICES THAT MAXIMIZE SAFETY AND FACILITATE QUICK CLEARANCE >> Information Sharing Best Practices')
+    ('TIM-PR-INFO-2008#p012#c04', 'Home >> Contents >> 2.0 INFORMATION EXCHANGE BY PUBLIC AND PRIVATE RESPONDERS >> The Incident Command System and Unified Command')
+    ('ICS-GUIDE-2006#p002#c01', 'Contents')
+    ('TIM-PM-WEB#p001#c01', 'Contact Us')
+    ('TIM-PM-2015#p001#c00', 'Table of Contents')
+    ('TIM-PM-2015#p003#c00', 'Form DOT F 1700.7 (8-72)')
+    ('TIM-PM-2015#p003#c00', 'Reproduction of completed pages authorized')
+    ('CAD-TMC-2020#p001#c00', 'Table of Contents')
+    ('CAD-TMC-2020#p008#c01', 'Form DOT F 1700.7 (8-72)')
+    ('CAD-TMC-2020#p008#c01', 'Reproduction of completed pages authorized')
+    ('CEDR-TIM-2011#p005#c00', 'proposed that the first forum should coincide with TRA 2012). Table of contents')
+    ('CEDR-TIM-2011#p005#c00', 'Table of contents ................................................................................................................. 6')
+    ('SEC-CRASH-2023#p003#c01', 'TABLE OF CONTENTS')
+    ('SSP-FOG-2010#p001#c00', 'Table of Contents')
+    ('SSP-FOG-2010#p003#c00', 'Form DOT F 1700.7 (8-72)')
+    ('SSP-FOG-2010#p003#c00', 'Reproduction of completed page authorized.')
+    ('SSP-HB-2008#p001#c02', 'Table of Contents')
+    ('QC-LAWS-2009#p001#c03', 'Table of Contents')
+    ('TIM-FSI-2010#p001#c00', 'Table of Contents')
+    ('TMC-OPS-HB#p006#c00', 'Table of Contents')
+    ('TMC-OPS-HB#p008#c02', 'Table of Contents')
+    ('TMC-OPS-HB#p009#c01', 'Table of Contents')
+    ('TMC-OPS-HB#p010#c01', 'Table of Contents')
+    ('TMC-OPS-HB#p011#c03', 'Table of Contents')
+    ('TMC-OPS-HB#p050#c01', '‘revisions page.’ When placed immediately prior to the Table of Contents, revision information is easily locatable when auditing the manual for currency.')
+    ('USFA-FA323#p003#c00', 'TABLE OF CONTENTS')
+    ('USFA-FA323#p005#c00', 'Table of Contents .................................................................................................................................3')
+    ('TSM-CH8-2026#p005#c00', 'CONTENTS')
+MUTCD labels (anywhere, line start): {'Standard': (0, 0), 'Guidance': (7, 7), 'Option': (4, 4), 'Support': (8, 8)}
+WHO-GP-2021 offset 0 left: []
+SEC-CRASH-2023 offset -12 left: []
+dedup: csv 30 | txt exact 18 near 12 | e.g. [('TIM-PR-RES-2008#p011#c04', 'TIM-PR-RES-2008#p011#c00', 'TIM-PR-RES-2008#p011#c02')]
+
+PASS TSM: no sign code removed, only sequence page numbers
+FAIL navigation: only real headings remain
+PASS TIM-PR-RES row
+PASS EU Article 1-11
+PASS MUTCD labels at line start
+PASS WHO-GP-2021 page numbers absent
+PASS SEC-CRASH-2023 page numbers absent
+PASS manifest 40 x 33
+PASS dedup totals match
+PASS dedup kept ids are final survivors
+SOME FAILED

@@ -1,0 +1,156 @@
+CORPUS DOWNLOAD REPORT (Week 12 P5) - 2026-12-07T12:17:16Z
+input corpus\corpus_manifest_draft.csv sha256 df26fa7517516a4f598003eb54b026a3c6bd624ca3f6170c577d1238fef8221a (39 rows; read with the 34-field realignment, see the script docstring)
+output corpus\corpus_manifest_v0.1.csv (33 columns: the 32 draft columns + born_digital_or_scanned); raw files under corpus/raw/<doc_id>/ (gitignored)
+User-Agent: TIM-corpus-builder/0.1 (university senior project on traffic incident management; research use; polite crawler); 1 s between requests; 3 tries per URL; HTML depth 1, max 80 pages
+downloaded 26; failed 7; landing page only 2; skipped 2; not downloaded (to check) 2
+
+TIM-HB-2010        download_failed
+                   issues: format_size says PDF but https://ops.fhwa.dot.gov/tim/publications/timhandbook/tim_handbook.pdf answers HTML (landing page); 1 PDF-like links on the same host tried; no PDF could be downloaded from the landing page; the URL answers an HTML error page (soft 404, title 'FHWA Operations Error Feedback'); counted as download_failed; download_failed after 3 tries: [{"attempt": 1, "status": 200, "final_url": "https://ops.fhwa.dot.gov/tim/publications/timhandbook/tim_handbook.pdf", "content_type": "text/html"}]
+TIM-BP-2010        html: 9 file(s), 571,599 bytes, 9 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop10050/fhwahop10050.pdf
+                   licence: p1: Cover Image Acknowledgment
+
+ Cover images courtesy of © Monkeybusinessimages, 
+Dreamstime.com
+ (left); © Hypedesk, 
+Dreamstime.com
+ (center); and © Rpernell, 
+Dreamstime.com
+ (right). | p1: Notice | p1: Form DOT F 1700.7 (8-72)
+ Reproduction of completed page authorized | p3: Because the glare from floodlights or vehicle headlights can impair the nighttime vision of approaching road users, an
+TIM-PR-INFO-2008   html: 16 file(s), 417,756 bytes, 16 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop08059/tim_info_sharing.pdf
+                   licence: p1: Notice
+TIM-PR-TC-2008     html: 12 file(s), 179,237 bytes, 12 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop08057/fhwahop08057.pdf
+                   licence: p1: Notice | p2: Form DOT F 1700.7 Reproduction of completed page authorized. | p5: Arizona (Section 28-674)
+ 
+13
+ – Allows the driver of a motor vehicle involved in an accident, or any other occupant of the motor vehicle who possess a valid driver license, to remove the motor vehicle from the main travel portion of the roadway to a safe location on the shoulder, emergency lane, or median, if a mo
+TIM-PR-HAZMAT-2008 html: 12 file(s), 229,685 bytes, 12 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop08058/fhwahop08058.pdf; CHECK: 'all rights reserved' found while permits_index = yes
+                   licence: p1: Notice | p2: Form DOT F 1700.7 Reproduction of completed page authorized. | p6: All rights reserved. | p7: Immediate Notice of Certain Hazardous Materials Incidents and Detailed Hazardous Material Incident Reports (49 CFR, Parts 171.15 and 171.16) 
+3 | p7: When a hazardous release occurs during transport, (including loading, unloading, and temporary storage), a telephone notice of a specified 
+ICS-GUIDE-2006     pdf: 1 file(s), 2,225,434 bytes, 64 pages, scanned
+                   issues: 1 page(s) without a text layer: p63(1 img)
+                   licence: p2: NOTICE
+THIS DOCUMENT IS DISSEMINATED UNDER THE
+SPONSORSHIP OF THE DEPARTMENT OF
+TRANSPORTATION IN THE INTEREST OF INFORMATION
+EXCHANGE. | p8: Nevertheless, they are called to work
+• Human-caused catastrophe together with little notice and compelled by circumstances to
+manage stressful and dangerous problems in what is often a
+hazardous working environment.
+TIM-PM-WEB         html: 1 file(s), 12,438 bytes, 1 pages, born-digital
+                   licence: no copyright/notice/licence sentence found automatically
+TIM-PM-2015        html: 13 file(s), 199,143 bytes, 13 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop15028/fhwahop15028.pdf
+                   licence: p1: [ 
+Notice and Quality Assurance Statement
+ ] | [ 
+Technical Report Documentation Page
+ ] | p2: Process for Establishing, Implementing, and Institutionalizing a Traffic Incident Management Performance Measurement Program - Notice and Quality Assurance Statement - Office of Operations | p2: Notice | p3: Reproduction of completed pages authorized
+CAD-TMC-2020       html: 8 file(s), 173,416 bytes, 8 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop20064/fhwahop20064.pdf
+                   licence: p4: Another strategy to mitigate CJIS concerns is for law enforcement to provide TMCs with a data feed that only includes traffic and vehicular incidents and limits the data fields shared to incident type, types of vehicles involved and location, but limits details such as severity, injuries, license plates, and other potentially sensitive data. | p4: This included computers and software on board 
+VIDEO-SHARE-2021   pdf: 1 file(s), 2,681,934 bytes, 2 pages, born-digital
+                   licence: no copyright/notice/licence sentence found automatically
+MUTCD-11-6O        pdf: 1 file(s), 4,418,350 bytes, 204 pages, born-digital
+                   issues: use Chapter 6O only
+                   licence: p3: The needs of all road users should be assessed such that appropriate advance notice is given and
+clearly defined alternative paths are provided.
+NMM-P7-2009        download_failed
+                   issues: historical (2009, Highways Agency terms); download_failed after 3 tries: [{"attempt": 1, "status": 404, "final_url": "https://nationalhighways.co.uk/media/2tohw5rw/nmm_part_7a.pdf", "content_type": "text/html; charset=utf-8"}, {"attempt": 2, "status": 404, "final_url": "https://nationalhighways.co.uk/media/2tohw5rw/nmm_part_7a.pdf", "content_type": "text/html; charset=ut
+JESIP-3.1-2024     landing_only (no PDF could be downloaded; not used as a document)
+                   issues: format_size says PDF but https://www.jesip.org.uk/?p=1145 answers HTML (landing page); 79 PDF-like links on the same host tried; no PDF could be downloaded from the landing page; landing page only (title 'Download the Joint Doctrine - JESIP Website'); the PDF could not be downloaded automatically; not used as a document
+CEDR-TIM-2011      pdf: 1 file(s), 6,901,302 bytes, 84 pages, born-digital
+                   licence: no copyright/notice/licence sentence found automatically
+NCHRP-SYN-318      download_failed
+                   issues: download_failed after 3 tries: [{"attempt": 1, "error": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"}, {"attempt": 2, "error": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"}, {"attempt": 3, "error": "Connec
+SEC-CRASH-2023     pdf: 1 file(s), 8,108,229 bytes, 66 pages, born-digital
+                   issues: 8 page(s) without a text layer: p4(0 img), p6(0 img), p8(0 img), p12(0 img), p16(0 img), p22(0 img), p40(0 img), p64(0 img)
+                   licence: p2: Notice
+This document is disseminated under the sponsorship of the U.S. | p3: Price
+Pages
+Unclassified Unclassified N/A
+66
+Form DOT F 1700.7 (8-72) Reproduction of completed page authorized
+i
+SSP-FOG-2010       html: 9 file(s), 179,131 bytes, 9 pages, born-digital
+                   issues: 3 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop10014/fhwahop10014.pdf
+                   licence: p1: Notice | p2: Field Operations Guide for Safety/Service Patrols: Notice - FHWA Office of Operations | p3: Reproduction of completed page authorized. | p5: Signal your intentions and give plenty of notice before pulling onto or off of a shoulder. | p5: Practice space safety, parking close enough to read the license plate, but no closer than two to four car lengths. | p7: License plate number. | 
+SSP-HB-2008        html: 9 file(s), 450,505 bytes, 9 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop08031/ffsp_handbook.pdf
+                   licence: p1: Notice | p3: Form DOT F 1700.7 
+(8-72)        Reproduction of completed page authorized | p4: A firefighter level 1 certification can include an Emergency Medical Technician (EMT) certificate, Paramedic license, Firefighter 1 State certification, Firefighter Academy certification, and Cardiopulmonary Resuscitation (CPR) for the professional rescuer. | p6: Applicable
+ Commercial Driver License
+QC-LAWS-2009       html: 9 file(s), 308,060 bytes, 9 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop09005/quick_clear_laws.pdf
+                   licence: p1: Cover images courtesy of the Associated Press 2003 (left), © 
+Mylightscapes
+|
+Dreamstime.com
+ (center left), the Florida Department of Transportation (center right), and the San Francisco Bay Area Metropolitan Transportation Commission (right). | p1: NOTICE | p1: Form DOT F 1700.7 (8-72)
+ Reproduction of completed page authorized | p2: authorize any licensed driver on-scene to remove the vehic
+TIM-PR-RES-2008    html: 12 file(s), 1,138,088 bytes, 12 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop08060/fhwahop08060.pdf
+                   licence: p1: Notice | p2: Form DOT F 1700.7 Reproduction of completed page authorized.
+TIM-INTRO-2022     pdf: 1 file(s), 221,244 bytes, 2 pages, born-digital
+                   licence: no copyright/notice/licence sentence found automatically
+EDC6-CAD-2022      pdf: 1 file(s), 4,860,129 bytes, 2 pages, born-digital
+                   licence: no copyright/notice/licence sentence found automatically
+TIM-FSI-2010       html: 8 file(s), 124,936 bytes, 8 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop10010/fhwahop10010.pdf
+                   licence: p1: Notice | p2: Form DOT F 1700.7 (8-72) Reproduction of Completed page authorized.
+TMC-OPS-HB         pdf: 1 file(s), 1,940,028 bytes, 198 pages, born-digital
+                   issues: 2 page(s) without a text layer: p164(0 img), p184(0 img)
+                   licence: p3: NOTICE
+This document is disseminated under the
+sponsorship of the Department of
+Transportation in the interest of information
+exchange. | p5: Price
+Unclassified Unclassified 198
+Form DOT F 1700.7 (8-72) Reproduction of completed page authorized
+FMOH-CH10          html: 1 file(s), 66,498 bytes, 1 pages, born-digital
+                   licence: p1: Conduct planning for "special events" – (a) construction and 
+ maintenance; (b) sporting events / concerts / conventions / etc.; 
+ (c) weather-related events; (d) catastrophic events? | p1: Driver's license number | p1: State or province in which the licenses were issued | p1: Vehicle license number of the party at fault | p1: State or province that issued the vehicle license of the party 
+
+NUG-2007           pdf: 1 file(s), 197,332 bytes, 2 pages, born-digital
+                   licence: no copyright/notice/licence sentence found automatically
+USFA-FA323         pdf: 1 file(s), 2,287,811 bytes, 45 pages, born-digital
+                   licence: p44: Reproduced with permission from NFPA’s 1901, Automotive Fire Apparatus, Copyright© 2009, National Fire
+Protection Association.
+TSM-CH8-2026       pdf: 1 file(s), 23,267,968 bytes, 611 pages, born-digital
+                   issues: use incident sections only; 1 page(s) without a text layer: p2(0 img); CONFLICT: licence evidence shows a copyright/rights claim but permits_redistribute = 'yes, with attribution'; CHECK: 'all rights reserved' found while permits_index = yes
+                   licence: p4: Published for The Department for Transport under licence from the Controller of His Majesty’s Stationery Office
+© Crown copyright 2026
+All rights reserved
+Copyright in the typographical arrangement rests with the Crown. | p4: This publication, excluding logos, may be reproduced free of charge in any format or medium for non-commercial
+research, private study or for internal circulation within 
+NMM-P7B-2009       download_failed
+                   issues: historical (2009, Highways Agency terms); download_failed after 3 tries: [{"attempt": 1, "status": 404, "final_url": "https://nationalhighways.co.uk/media/cf2iucfy/nmm_part_7b.pdf", "content_type": "text/html; charset=utf-8"}, {"attempt": 2, "status": 404, "final_url": "https://nationalhighways.co.uk/media/cf2iucfy/nmm_part_7b.pdf", "content_type": "text/html; charset=ut
+EU-886-2013        download_failed
+                   issues: download_failed after 3 tries: [{"attempt": 1, "status": 202, "final_url": "https://eur-lex.europa.eu/eli/reg_del/2013/886/oj/eng", "content_type": "text/html; charset=UTF-8"}, {"attempt": 2, "status": 202, "final_url": "https://eur-lex.europa.eu/eli/reg_del/2013/886/oj/eng", "content_type": "text/html; charset=UTF-8"}, {"attempt
+AGTM09-2020        skipped (exclude / Austroads)
+                   issues: terms forbid storing in a retrieval system: exclude from index
+AUS-M63            skipped (exclude / Austroads)
+                   issues: terms forbid storing in a retrieval system: exclude from index
+TIM-PR-WZ-2008     html: 10 file(s), 334,808 bytes, 10 pages, born-digital
+                   issues: 1 PDF link(s) in the HTML publication not downloaded (HTML pages used), e.g. https://ops.fhwa.dot.gov/publications/fhwahop08056/fhwahop08056.pdf
+                   licence: p1: Notice | p2: Form DOT F 1700.7 Reproduction of completed page authorized.
+WHO-GP-2021        pdf: 1 file(s), 6,163,507 bytes, 36 pages, scanned
+                   issues: 3 page(s) without a text layer: p1(0 img), p2(6 img), p35(0 img)
+                   licence: no copyright/notice/licence sentence found automatically
+PIARC-RNO          download_failed
+                   issues: download_failed after 3 tries: [{"attempt": 1, "status": 404, "final_url": "https://rno-its.piarc.org/en/node/803", "content_type": "text/html; charset=UTF-8"}, {"attempt": 2, "status": 404, "final_url": "https://rno-its.piarc.org/en/node/803", "content_type": "text/html; charset=UTF-8"}, {"attempt": 3, "status": 404, "final_url"
+EASYWAY-IWM-2012   download_failed
+                   issues: download_failed after 3 tries: [{"attempt": 1, "status": 403, "final_url": "https://www.transport.gov.mt/IncidentWarningAndManagement.pdf-f1736", "content_type": "text/html; charset=UTF-8"}, {"attempt": 2, "status": 403, "final_url": "https://www.transport.gov.mt/IncidentWarningAndManagement.pdf-f1736", "content_type": "text/html
+ERG-2024           not downloaded (to check)
+                   issues: URL not verified
+NIMS-2017          not downloaded (to check)
+                   issues: URL not verified
+NAP-26486          landing_only (no PDF could be downloaded; not used as a document)
+                   issues: format_size says PDF but https://nap.nationalacademies.org/catalog/26486/guidelines-for-quantifying-benefits-of-traffic-incident-management-strategies answers HTML (landing page); 0 PDF-like links on the same host tried; no PDF could be downloaded from the landing page; landing page only (title '&nbsp;'); the PDF could not be downloaded automatically; not used as a document
+
+Licence evidence, author_type and third_party_content_flag were extracted automatically and must be checked by a person; the permits_* columns were copied from the draft unchanged.

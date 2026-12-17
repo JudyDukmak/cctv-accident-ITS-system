@@ -1,0 +1,20 @@
+TEXT EXTRACTION REPORT (Week 12 P6) - 2026-12-09T14:20:26Z
+pdfplumber 0.11.11, pdfminer.six 20260107, beautifulsoup4 4.15.0; input corpus\corpus_manifest_v0.2.csv (2 downloaded documents)
+rules: see scripts/corpus_extract_text.py docstring; repeated line = on > 50% of pages (documents with >= 4 pages); no OCR; QC pages: numpy default_rng(0), 3 per document
+repeated-line rule: v02 (see clean_pages)
+documents flagged scanned: none
+total included pages 9; total characters 34,021
+
+MUTCD-11-6O  [pdf] pages 4/204 included (90-93); 12,881 chars; rule: Chapter 6O only: from the line starting 'CHAPTER 6O' (p90) up to the line starting 'CHAPTER 6P' (p93); text before/after those lines on the boundary pages is cut
+    without text layer: none; scanned flag: False; repeated/page-number lines removed: 112 (e.g. ['<page number line>'])
+    QC p91: ok (automatic) | MUTCD 11th Edition Page 855 Figure 6O-1. Examples of Traffic Incident Management Area Signs W3-4 W4-2 W9-3 E5-2a M4-8a M4-9 M4-10 traffic incident management area in order to protect responders, victims, and other personnel at the site. These operations might need corroborating legislative authority
+    QC p92: ok (automatic) | Page 856 MUTCD 11th Edition Support: 03 A road closure can be caused by a traffic incident such as a road user crash that blocks the traveled way. Road users are usually diverted through lane shifts or detoured around the traffic incident and back to the original roadway. A combination of traffic en
+    QC p93: short (<200 chars) | MUTCD 11th Edition Page 857 
+
+EU-886-2013  [pdf] pages 5/5 included (1-5); 21,140 chars; rule: all pages
+    without text layer: none; scanned flag: False; repeated/page-number lines removed: 0 (e.g. [])
+    QC p1: ok (automatic) | L 247/6 EN Official Journal of the European Union 18.9.2013 COMMISSION DELEGATED R of 15 M supplementing Directive 2010/40/EU of the Euro data and procedures for the provision, where p traffic information f (Text with E THE EUROPEAN COMMISSION, Having regard to the Treaty on the Functioning of the E
+    QC p4: ok (automatic) | 18.9.2013 EN Official Journal of the European Union L 247/9 Article 5 Provision of the information service 1. Member States shall designate sections of the trans- European road network where traffic and safety conditions require the deployment of the road safety-related minimum universal traffic inf
+    QC p5: ok (automatic) | L 247/10 EN Official Journal of the European Union 18.9.2013 Public and private road operators, service providers and broad­ casters dedicated to traffic information shall immediately update their declarations of compliance following any change in the provision of their service. 3. The designated na
+
+The QC excerpts were checked automatically only (notes above); a person must read them.

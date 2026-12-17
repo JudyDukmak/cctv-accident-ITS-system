@@ -1,0 +1,64 @@
+{
+ "MUTCD-11-6O": {
+  "kind": "pdf",
+  "source_file": "MUTCD-11-6O.pdf",
+  "pages_total": 204,
+  "pages_included": "90-93",
+  "n_pages_included": 4,
+  "rule": "Chapter 6O only: from the line starting 'CHAPTER 6O' (p90) up to the line starting 'CHAPTER 6P' (p93); text before/after those lines on the boundary pages is cut",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 12881,
+  "repeated_lines_removed": 112,
+  "top_removed": [
+   "<page number line>"
+  ],
+  "qc": [
+   {
+    "page": 91,
+    "notes": "ok (automatic)",
+    "excerpt": "MUTCD 11th Edition Page 855 Figure 6O-1. Examples of Traffic Incident Management Area Signs W3-4 W4-2 W9-3 E5-2a M4-8a M4-9 M4-10 traffic incident management area in order to protect responders, victims, and other personnel at the site. These operations might need corroborating legislative authority"
+   },
+   {
+    "page": 92,
+    "notes": "ok (automatic)",
+    "excerpt": "Page 856 MUTCD 11th Edition Support: 03 A road closure can be caused by a traffic incident such as a road user crash that blocks the traveled way. Road users are usually diverted through lane shifts or detoured around the traffic incident and back to the original roadway. A combination of traffic en"
+   },
+   {
+    "page": 93,
+    "notes": "short (<200 chars)",
+    "excerpt": "MUTCD 11th Edition Page 857 "
+   }
+  ]
+ },
+ "EU-886-2013": {
+  "kind": "pdf",
+  "source_file": "CELEX_32013R0886_EN_TXT.pdf",
+  "pages_total": 5,
+  "pages_included": "1-5",
+  "n_pages_included": 5,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 21140,
+  "repeated_lines_removed": 0,
+  "top_removed": [],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "L 247/6 EN Official Journal of the European Union 18.9.2013 COMMISSION DELEGATED R of 15 M supplementing Directive 2010/40/EU of the Euro data and procedures for the provision, where p traffic information f (Text with E THE EUROPEAN COMMISSION, Having regard to the Treaty on the Functioning of the E"
+   },
+   {
+    "page": 4,
+    "notes": "ok (automatic)",
+    "excerpt": "18.9.2013 EN Official Journal of the European Union L 247/9 Article 5 Provision of the information service 1. Member States shall designate sections of the trans- European road network where traffic and safety conditions require the deployment of the road safety-related minimum universal traffic inf"
+   },
+   {
+    "page": 5,
+    "notes": "ok (automatic)",
+    "excerpt": "L 247/10 EN Official Journal of the European Union 18.9.2013 Public and private road operators, service providers and broad­ casters dedicated to traffic information shall immediately update their declarations of compliance following any change in the provision of their service. 3. The designated na"
+   }
+  ]
+ }
+}

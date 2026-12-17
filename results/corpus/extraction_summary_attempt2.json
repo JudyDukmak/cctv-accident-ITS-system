@@ -1,0 +1,776 @@
+{
+ "TIM-BP-2010": {
+  "kind": "html",
+  "pages_total": 9,
+  "pages_included": "1-9",
+  "n_pages_included": 9,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 387196,
+  "repeated_lines_removed": 27,
+  "top_removed": [
+   "| skip",
+   "to content",
+   "| us dot home | fhwa home | operations home | privacy policy united states department of transportation - federal highway administration |"
+  ],
+  "qc": [
+   {
+    "page": 5,
+    "notes": "ok (automatic)",
+    "excerpt": "Next Page >> Table of Contents << Previous Page Best Practices in Traffic Incident Management September 2010 CONCLUDING REMARKS The intent of this investigation was to encourage a higher level of selectedness in TIM activities through the identification of current “best practices” in the United Stat"
+   },
+   {
+    "page": 6,
+    "notes": "very long word (joined text?)",
+    "excerpt": "Next Page >> Table of Contents << Previous Page Best Practices in Traffic Incident Management September 2010 (You will need the to view the PDFs on this page.) REFERENCES 1. National Traffic Incident Management Coalition. NTIMC Website. http://timcoalition.org/?siteid=41 . 2010. 2. ITS Deployment Su"
+   },
+   {
+    "page": 8,
+    "notes": "ok (automatic)",
+    "excerpt": "Next Page >> Table of Contents << Previous Page Best Practices in Traffic Incident Management September 2010 APPENDIX B: ADDITIONAL TASK-SPECIFIC CHALLENGES AND STRATEGIES For many of the individual tools and strategies intended to address task-specific challenges, a wide range of effectiveness was "
+   }
+  ]
+ },
+ "TIM-PR-INFO-2008": {
+  "kind": "html",
+  "pages_total": 16,
+  "pages_included": "1-16",
+  "n_pages_included": 16,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 187264,
+  "repeated_lines_removed": 33,
+  "top_removed": [
+   "# information sharing for traffic incident management",
+   "previous | table of contents | next",
+   "<page number line>"
+  ],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "Home PDF Version of Executive Summary [447 KB] PDF Version of This Report PDF Files may be viewed with Adobe Acrobat Reader | Technical Report Documentation Letter from Associate Administrator of Operations Jeffrey A. Lindley 1.0 INTRODUCTION 2.0 INFORMATION EXCHANGE BY PUBLIC AND PRIVATE RESPONDERS"
+   },
+   {
+    "page": 2,
+    "notes": "ok (automatic)",
+    "excerpt": "Publications PDF Version of This Report (3.5 MB) Executive Summary ( HTML , PDF 472KB) Contact Information: Operations Feedback at OperationsFeedback@dot.gov . | Technical Report Documentation Letter from Associate Administrator of Operations Jeffrey A. Lindley 1.0 INTRODUCTION 2.0 INFORMATION EXCHA"
+   },
+   {
+    "page": 16,
+    "notes": "ok (automatic)",
+    "excerpt": "Home >> Contents >> 3.0 INFORMATION COLLECTION AND DISTRIBUTION PRACTICES THAT MAXIMIZE SAFETY AND FACILITATE QUICK CLEARANCE >> Institutional Arrangement and Agreements ##### Institutional Arrangement and Agreements Memoranda of Understanding/Agreement (MOU/MOA) provide the framework for incident o"
+   }
+  ]
+ },
+ "TIM-PR-TC-2008": {
+  "kind": "html",
+  "pages_total": 12,
+  "pages_included": "1-12",
+  "n_pages_included": 12,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 86364,
+  "repeated_lines_removed": 21,
+  "top_removed": [
+   "# traffic control concepts for incident clearance",
+   "previous | table of contents | next"
+  ],
+  "qc": [
+   {
+    "page": 7,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> 4.0 ASSIGNMENT OF TRAFFIC CONTROL FUNCTIONS WITHIN THE INCIDENT COMMAND SYSTEM ## 4.0 ASSIGNMENT OF TRAFFIC CONTROL FUNCTIONS WITHIN THE INCIDENT COMMAND SYSTEM The incident command system (ICS) is a federally adopted approach for the systematic management of all types of incidents. ICS "
+   },
+   {
+    "page": 11,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> 6.0 MAINTENANCE OF TRAFFIC BEST PRACTICES ## 8.0 MAINTENANCE OF TRAFFIC BEST PRACTICES ### National Emphasis The United States Department of Transportation (USDOT) has launched an aggressive campaign to promote congestion reduction; incident management is a key focus to achieving this go"
+   },
+   {
+    "page": 12,
+    "notes": "very long word (joined text?)",
+    "excerpt": "Contents >> References ## 9.0 REFERENCES AND FURTHER READING 1. Car Accident Statistics. Available at http://www.car-accidents.com/pages/stats.html . 2. US DOT, Federal Highway Administration. Manual on Uniform Traffic Control Devices, 2003, 2007 Revisions. Available at http://mutcd.fhwa.dot .gov/ ."
+   }
+  ]
+ },
+ "TIM-PR-HAZMAT-2008": {
+  "kind": "html",
+  "pages_total": 12,
+  "pages_included": "1-12",
+  "n_pages_included": 12,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 114177,
+  "repeated_lines_removed": 21,
+  "top_removed": [
+   "# traffic incident management in hazardous materials spills in incident clearance",
+   "previous | table of contents | next"
+  ],
+  "qc": [
+   {
+    "page": 7,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> 4.0 HAZARD MATERIALS INCIDENT CLEARANCE COMPLIANCE REQUIREMENTS ## 4.0 HAZARD MATERIALS INCIDENT CLEARANCE COMPLIANCE REQUIREMENTS In addition to being able to recognize the types of hazardous materials that might be at the incident site, the responders must be aware of the pertinent reg"
+   },
+   {
+    "page": 8,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> 5.0 AVAILABLE PRODUCT SAMPLES FOR CONTAINING/CONFINING A HAZARDOUS MATERIAL SPILL ## 5.0 AVAILABLE PRODUCT SAMPLES FOR CONTAINING/CONFINING A HAZARDOUS MATERIAL SPILL There are two basic ways to control any type of spill: containment and confinement. Containment basically means restricti"
+   },
+   {
+    "page": 12,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> Glossary ## 9.0 GLOSSARY OF TERMS Chemical Hazards Response Information System (CHRIS) Code – The CHRIS Manual contains 3-letter codes used by the U.S. Coast Guard to identify individual chemicals. Computer-Aided Management of Emergency Operations (CAMEO) – Developed by NOAA and the EPA,"
+   }
+  ]
+ },
+ "ICS-GUIDE-2006": {
+  "kind": "pdf",
+  "pages_total": 64,
+  "pages_included": "1-62,64",
+  "n_pages_included": 63,
+  "rule": "all pages",
+  "pages_without_text_layer": "63",
+  "scanned_flag": false,
+  "chars": 154203,
+  "repeated_lines_removed": 4,
+  "top_removed": [
+   "<page number line>"
+  ],
+  "qc": [
+   {
+    "page": 17,
+    "notes": "ok (automatic)",
+    "excerpt": "Exhibit 2-2: ICS Organizational Elements and Corresponding Leadership Titles Organizational Element Leadership Title • Incident Command • Incident Commander or Unified Command • Command Staff • Officer • General Staff (section) • Chief • Branch • Director • Division / Group • Supervisor • Unit* • Le"
+   },
+   {
+    "page": 43,
+    "notes": "ok (automatic)",
+    "excerpt": "Exhibit 4-6: Resource Management Processes Process Description Identify and type resources • Categorize by capability resources commonly requested, deployed, and employed • Facilitate frequent use and accuracy in obtaining needed resources Certify and credential • Attest that individuals meet profes"
+   },
+   {
+    "page": 51,
+    "notes": "ok (automatic)",
+    "excerpt": "Notification Notification of the appropriate agency that an incident has occurred is the first step in initial response and operations planning. Common methods of incident detection and verification include calls from motorists to a public safety answering point, detection by a passing first respond"
+   }
+  ]
+ },
+ "TIM-PM-WEB": {
+  "kind": "html",
+  "pages_total": 1,
+  "pages_included": "1",
+  "n_pages_included": 1,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 3411,
+  "repeated_lines_removed": 0,
+  "top_removed": [],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "| | Performance Measures to Improve TIM TIM > Performance Measures to Improve TIM TIM programs must rely on efficient data collection, analysis, and reporting to measure performance and identify opportunities to improve. However, performance management through enhanced data collection remains elusiv"
+   }
+  ]
+ },
+ "TIM-PM-2015": {
+  "kind": "html",
+  "pages_total": 13,
+  "pages_included": "1-13",
+  "n_pages_included": 13,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 102561,
+  "repeated_lines_removed": 39,
+  "top_removed": [
+   "|",
+   "| us dot home | fhwa home | operations home | privacy policy united states department of transportation - federal highway administration |"
+  ],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "Publications Process for Establishing, Implementing, and Institutionalizing a Traffic Incident Management Performance Measurement Program Printable version [ PDF 13.3 MB ] You may need the Adobe® Reader® to view the PDF s on this page. U.S. Department of Transportation Federal Highway Administration"
+   },
+   {
+    "page": 7,
+    "notes": "ok (automatic)",
+    "excerpt": "Table of Contents Process for Establishing, Implementing, and Institutionalizing a Traffic Incident Management Performance Measurement Program STEP 3: Collect and Manage Data In this step, examples of data collection and management practices used by various agencies are presented. Figures 2 through "
+   },
+   {
+    "page": 10,
+    "notes": "ok (automatic)",
+    "excerpt": "Table of Contents Process for Establishing, Implementing, and Institutionalizing a Traffic Incident Management Performance Measurement Program STEP 6: Formalize or Institutionalize Traffic Incident Management Performance Measurement Formalization and/or institutionalization of traffic incident manag"
+   }
+  ]
+ },
+ "CAD-TMC-2020": {
+  "kind": "html",
+  "pages_total": 8,
+  "pages_included": "1-8",
+  "n_pages_included": 8,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 102999,
+  "repeated_lines_removed": 24,
+  "top_removed": [
+   "|",
+   "| us dot home | fhwa home | operations home | privacy policy united states department of transportation - federal highway administration |"
+  ],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "Publications Integrating Computer-Aided Dispatch Data with Traffic Management Centers Printable version [ PDF 7.8 MB ] U.S. Department of Transportation Federal Highway Administration Office of Operations 1200 New Jersey Avenue, SE Washington, DC 20590 www.ops.fhwa.dot.gov February 2021 FHWA-HOP-20-"
+   },
+   {
+    "page": 2,
+    "notes": "ok (automatic)",
+    "excerpt": "Table of Contents Integrating Computer-Aided Dispatch Data with Traffic Management Centers Chapter 1. Introduction The Federal Highway Administration (FHWA) defines Traffic Incident Management (TIM) as the coordinated detection, response, and clearance of roadway incidents in a way that is safe for "
+   },
+   {
+    "page": 6,
+    "notes": "ok (automatic)",
+    "excerpt": "Table of Contents Integrating Computer-Aided Dispatch Data with Traffic Management Centers Chapter 5. Challenges While there are many compelling safety, mobility, and efficiency benefits of law enforcement agencies sharing Computer-Aided Dispatch (CAD) data with transportation operations, there are "
+   }
+  ]
+ },
+ "VIDEO-SHARE-2021": {
+  "kind": "pdf",
+  "pages_total": 2,
+  "pages_included": "1-2",
+  "n_pages_included": 2,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 4110,
+  "repeated_lines_removed": 0,
+  "top_removed": [],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "Next-Generation Traffic Incident Management VIDEO SHARING TECHNOLOGY ENHANC A picture is worth a thousand words, especially in the traffic incident management (TIM) world, where images from the scene can help responders and transportation management center (TMC) operators alike. Video sharing allows"
+   },
+   {
+    "page": 2,
+    "notes": "ok (automatic)",
+    "excerpt": "Next-Generation Traffic TMC to Responder Vehicle Video Sharing Many transportation agencies have CCTV cameras installed on roadways to monitor roadway conditions, traffic, and incidents. Images are often shared with the media, and sometimes with the public, through a 511 website or similar system. C"
+   }
+  ]
+ },
+ "MUTCD-11-6O": {
+  "kind": "pdf",
+  "pages_total": 204,
+  "pages_included": "90-93",
+  "n_pages_included": 4,
+  "rule": "Chapter 6O only: from the line starting 'CHAPTER 6O' (p90) up to the line starting 'CHAPTER 6P' (p93); text before/after those lines on the boundary pages is cut",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 12779,
+  "repeated_lines_removed": 856,
+  "top_removed": [
+   "guidance:",
+   "option:",
+   "standard:"
+  ],
+  "qc": [
+   {
+    "page": 90,
+    "notes": "ok (automatic)",
+    "excerpt": "CHAPTER 6O. CONTROL OF TRAFFIC THROUGH TRAFFIC INCIDENT MANAGEMENT AREAS Section 6O.01 General Support: 01 The National Incident Management System (NIMS) requires the use of the Incident Command System (ICS) at traffic incident management scenes. 02 A traffic incident is an emergency road user occur"
+   },
+   {
+    "page": 91,
+    "notes": "ok (automatic)",
+    "excerpt": "MUTCD 11th Edition Page 855 Figure 6O-1. Examples of Traffic Incident Management Area Signs W3-4 W4-2 W9-3 E5-2a M4-8a M4-9 M4-10 traffic incident management area in order to protect responders, victims, and other personnel at the site. These operations might need corroborating legislative authority"
+   },
+   {
+    "page": 93,
+    "notes": "short (<200 chars)",
+    "excerpt": "MUTCD 11th Edition Page 857 "
+   }
+  ]
+ },
+ "CEDR-TIM-2011": {
+  "kind": "pdf",
+  "pages_total": 84,
+  "pages_included": "2-84",
+  "n_pages_included": 83,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 156399,
+  "repeated_lines_removed": 166,
+  "top_removed": [
+   "page # / #",
+   "best practice in european traffic incident management",
+   "<page number line>"
+  ],
+  "qc": [
+   {
+    "page": 2,
+    "notes": "ok (automatic)",
+    "excerpt": "Prepared by: Task 13 group leader, David Stones Group members and contributors: Country Name Austria Christian Ebner Belgium-Flanders Eva van den Bossche, Armand Rouffaert Denmark Iben Louring Mortensen, Charlotte Holstrøm England David Stones (task leader), Steve Warner Finland Laura Väisänen, Timo"
+   },
+   {
+    "page": 12,
+    "notes": "ok (automatic)",
+    "excerpt": "Workshops and other venues 3.4 Apart from the final meeting at Schiphol, workshops were held at Brussels Airport for ease of accessibility and economy. Papers and presentations were given at the TRA 2010 Conference of 7–10 June 2010 (Taylor 2010) and at the EasyWay Annual Forum in Lisbon, 16– 18 Nov"
+   },
+   {
+    "page": 84,
+    "notes": "short (<200 chars)",
+    "excerpt": "Ref: CEDR report 2012/02 TDOperation2012 / Traffic Incident Management La Grande Arche, Sud 19e FR – 92055 PARIS – LA DEFENSE Tel. : + 33 (0)1 40 81 36 87 Fax : + 33 (0)1 40 81 99 16"
+   }
+  ]
+ },
+ "SEC-CRASH-2023": {
+  "kind": "pdf",
+  "pages_total": 66,
+  "pages_included": "1-3,5,7,9-11,13-15,17-21,23-39,41-63,65-66",
+  "n_pages_included": 58,
+  "rule": "all pages",
+  "pages_without_text_layer": "4,6,8,12,16,22,40,64",
+  "scanned_flag": false,
+  "chars": 101051,
+  "repeated_lines_removed": 105,
+  "top_removed": [
+   "secondary crash research",
+   "#"
+  ],
+  "qc": [
+   {
+    "page": 20,
+    "notes": "ok (automatic)",
+    "excerpt": "Source: Federal Highway Administration. Note: Data collected as described in table 1. Figure 2. Map. 15,448 verified secondary crashes. Table 2 shows the crashes marked as secondary in the original data received from the States, the number of secondary crashes that were verified via the process just"
+   },
+   {
+    "page": 43,
+    "notes": "ok (automatic)",
+    "excerpt": "ends with a brief discussion, including potential countermeasures to mitigate the occurrences of the secondary crashes. CASE STUDY INVOLVING SECONDARY CRASH TYPE 1: REAR-END IN SLOWING TRAFFIC ADJACENT TO PRIOR CRASH This case study focuses on a primary crash that led to a type 1 secondary crash: a "
+   },
+   {
+    "page": 44,
+    "notes": "ok (automatic)",
+    "excerpt": "Description of Secondary Crash Due to the activity associated with the primary crash on the This secondary crash is right shoulder, passing drivers slowed on the on-ramp. classified as a Type 1: Rear- Around 8:41 a.m., just minutes after the arrival of law End Vehicle Adjacent to/ enforcement on the"
+   }
+  ]
+ },
+ "SSP-FOG-2010": {
+  "kind": "html",
+  "pages_total": 9,
+  "pages_included": "1-9",
+  "n_pages_included": 9,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 84983,
+  "repeated_lines_removed": 23,
+  "top_removed": [
+   "table of contents",
+   "# field operations guide for safety/service patrols",
+   "previous | next"
+  ],
+  "qc": [
+   {
+    "page": 4,
+    "notes": "ok (automatic)",
+    "excerpt": "# The Basics ## Introduction Traffic Incident Management (TIM) is the detection, response, and clearance of traffic incidents to restore the capacity of the roadway quickly and safely.1 The National Traffic Incident Management Coalition (NTIMC) has defined a three-part National Unified Goal (NUG) fo"
+   },
+   {
+    "page": 8,
+    "notes": "ok (automatic)",
+    "excerpt": "# Reference ## Incident Management Structure Responders use the National Incident Management System (NIMS), a common framework for effective resolution of incidents large and small, including traffic incidents. ### National Incident Management System (NIMS) NIMS was created by the Department of Home"
+   },
+   {
+    "page": 9,
+    "notes": "ok (automatic)",
+    "excerpt": "# Field Operations Guide for Safety/Service Patrols – Checklists and Visor Cards ## Checklists Initial Action Items: Within 15 Minutes | Estimate magnitude / expected duration of incident. | Estimate vehicle queue (backup) length. | Identify the need for and request secondary response agencies. | Ma"
+   }
+  ]
+ },
+ "SSP-HB-2008": {
+  "kind": "html",
+  "pages_total": 9,
+  "pages_included": "1-9",
+  "n_pages_included": 9,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 316110,
+  "repeated_lines_removed": 27,
+  "top_removed": [
+   "|",
+   "| us dot home | fhwa home | operations home | privacy policy united states department of transportation – federal highway administration | last modified: march #, #"
+  ],
+  "qc": [
+   {
+    "page": 5,
+    "notes": "ok (automatic)",
+    "excerpt": "Publications << Back Contents Next >> Chapter 3. Full-Function Service Patrol Justification and Nature of Changes 3.1 Justification 3.1.1 The Congestion Initiative In 2006, the U.S. DOT announced its Congestion Initiative, which provides an outline for Federal, State, and local officials to consider"
+   },
+   {
+    "page": 6,
+    "notes": "ok (automatic)",
+    "excerpt": "Publications << Back Contents Next >> Chapter 4. Full-Function Service Patrol Concept 4.1 Background, Objectives, and Scope of an FFSP Section 2.1 provided the background on existing service patrols while Section 3.1 discussed justification for changes to an FFSP. FHWA is anticipating that this Hand"
+   },
+   {
+    "page": 8,
+    "notes": "ok (automatic)",
+    "excerpt": "Publications << Back Contents Next >> Chapter 6. Glossary of Abbreviations and Terms AADT – Annual Average Daily Traffic AASHTO – American Association of State Highway and Transportation Officials ADOT – Arizona Department of Transportation AED – Automated External Defibrillator ATIS – Advanced Trav"
+   }
+  ]
+ },
+ "QC-LAWS-2009": {
+  "kind": "html",
+  "pages_total": 9,
+  "pages_included": "1-9",
+  "n_pages_included": 9,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 177050,
+  "repeated_lines_removed": 94,
+  "top_removed": [
+   "table of contents",
+   "<< previous page",
+   "next page >>"
+  ],
+  "qc": [
+   {
+    "page": 4,
+    "notes": "very long word (joined text?)",
+    "excerpt": "## Role and Relevance of Quick Clearance Laws To demonstrate the importance of Quick Clearance legislation in the broader TIM process and to provide limited background information regarding its historical development, this report includes: (1) an overview of Quick Clearance programs, (2) the describ"
+   },
+   {
+    "page": 5,
+    "notes": "ok (automatic)",
+    "excerpt": "## Move Over Laws At the time of this investigation, all but seven States have enacted Move Over laws (see Figure 1). A Move Over law typically requires motorists to change lanes and/or slow down when approaching an authorized emergency vehicle that is parked or otherwise stopped on a roadway. Altho"
+   },
+   {
+    "page": 8,
+    "notes": "ok (automatic)",
+    "excerpt": "## Implementation Strategies As mentioned previously, the intent of this report was to better support Quick Clearance Law implementation efforts by: (1) preparing States to respond to questions regarding the necessity of Quick Clearance legislation by documenting common motivations for and impedimen"
+   }
+  ]
+ },
+ "TIM-PR-RES-2008": {
+  "kind": "html",
+  "pages_total": 12,
+  "pages_included": "1-12",
+  "n_pages_included": 12,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 222115,
+  "repeated_lines_removed": 19,
+  "top_removed": [
+   "# traffic incident management resource management",
+   "previous | table of contents | next"
+  ],
+  "qc": [
+   {
+    "page": 7,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> 4.0 COMMON TIM RESOURCES, FUNCTIONS, AND COSTS ## 4.0 COMMON TIM RESOURCES, FUNCTIONS, AND COSTS To transition from these hypothetical examples of potential traffic incident management (TIM) resource management improvements (achieved through the use of appropriate personnel, equipment, a"
+   },
+   {
+    "page": 8,
+    "notes": "ok (automatic)",
+    "excerpt": "## 5.0 POTENTIAL EFFICIENCY IMPROVEMENTS AND ASSOCIATED COST SAVINGS Building upon the hypothetical examples of traffic incident management (TIM) resource management efficiency improvements provided in Chapter 3 and the TIM resource function and cost information provided in Chapter 4, a general esti"
+   },
+   {
+    "page": 10,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> References # TRAFFIC INCIDENT MANAGEMENT IN HAZARDOUS MATERIALS SPILLS IN INCIDENT CLEARANCE ## 7.0 REFERENCES AND SUGGESTED READING 1. Administration. Traffic Incident Management Partners. Retrieved May 5, 2008 fromhttps://ops.fhwa.dot.gov/incidentmgmt/about/tim_partners.htm#le. Last mo"
+   }
+  ]
+ },
+ "TIM-INTRO-2022": {
+  "kind": "pdf",
+  "pages_total": 2,
+  "pages_included": "1-2",
+  "n_pages_included": 2,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 6101,
+  "repeated_lines_removed": 0,
+  "top_removed": [],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "Introduction to Traffic Incident Management Saving Lives, Time, and Money Traffic Incident Management, or TIM, offers coordinated strategies to detect, respond to, and clear traffic incidents. TIM programs increase traveler and responder safety. They also improve travel reliability, air quality, ene"
+   },
+   {
+    "page": 2,
+    "notes": "ok (automatic)",
+    "excerpt": "• 2007 | A National Unified Goal further focused the TIM community on responder safety; safe and quick clearance; and prompt, reliable, and interoperable communications. • 2013 | Free National TIM Responder Training was launched. As of the year 2020, more than 500,000 professionals have completed th"
+   }
+  ]
+ },
+ "EDC6-CAD-2022": {
+  "kind": "pdf",
+  "pages_total": 2,
+  "pages_included": "1-2",
+  "n_pages_included": 2,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 4905,
+  "repeated_lines_removed": 0,
+  "top_removed": [],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "Next-Generation Traffic Incident Management COMPUTER-AIDED DISPATCH INTEGRA Public safety agencies, like law enforcement, use Computer-Aided Dispatch (CAD) systems to catalog and coordinate activities. This makes CAD one of the richest sources of real-time incident data, since most road incidents ar"
+   },
+   {
+    "page": 2,
+    "notes": "ok (automatic)",
+    "excerpt": "Next-Generation Traffic Benefts of CAD Integration There are many benefits to integrating public safety CAD data with transportation agency operating systems. Benefits to Public Safety Agencies ` Increased officer and responder safety during incident response. ` Minimal cost or changes to law enforc"
+   }
+  ]
+ },
+ "TIM-FSI-2010": {
+  "kind": "html",
+  "pages_total": 8,
+  "pages_included": "1-8",
+  "n_pages_included": 8,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 79858,
+  "repeated_lines_removed": 16,
+  "top_removed": [
+   "| skip to content",
+   "| us dot home | fhwa home | operations home | privacy policy united states department of transportation - federal highway administration |"
+  ],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "Publications Federal Highway Administration Focus States Initiative: Traffic Incident Management Performance Measures Final Report PDF Version (496 KB) You will need the Adobe Reader to view the PDFs on this page. Contact Information: Operations Feedback at OperationsFeedback@dot.gov . Emergency Tra"
+   },
+   {
+    "page": 5,
+    "notes": "ok (automatic)",
+    "excerpt": "Table of Contents Federal Highway Administration Focus States Initiative: Traffic Incident Management Performance Measures Final Report Focus States Initiative - Lessons Learned Institutional Issues and Challenges The participating States identified the most common institutional issue as gaining acc"
+   },
+   {
+    "page": 7,
+    "notes": "ok (automatic)",
+    "excerpt": "Table of Contents Federal Highway Administration Focus States Initiative: Traffic Incident Management Performance Measures Final Report Appendix A: Traffic Incident Management Performance Measurement Presentation The referenced Traffic Incident Management Performance Measurement PowerPoint presentat"
+   }
+  ]
+ },
+ "TMC-OPS-HB": {
+  "kind": "pdf",
+  "pages_total": 198,
+  "pages_included": "1-163,165-183,185-197",
+  "n_pages_included": 195,
+  "rule": "all pages",
+  "pages_without_text_layer": "164,184",
+  "scanned_flag": false,
+  "chars": 390644,
+  "repeated_lines_removed": 0,
+  "top_removed": [],
+  "qc": [
+   {
+    "page": 50,
+    "notes": "ok (automatic)",
+    "excerpt": "Chapter 3 Handbook for Developing a TMC Operations Manual 3.4. Key Issues in Developing an Operations Manual As mentioned previously, a TMC Operations Manual is a tool that agencies are encouraged to develop, maintain, and use in managing and supporting the day-to-day operations and activities perfo"
+   },
+   {
+    "page": 63,
+    "notes": "ok (automatic)",
+    "excerpt": "Handbook for Developing a TMC Operations Manual Chapter 3 Remote operation and security procedures are generally defined in section 2.4 System Devices and Interoperation in a TMC concept of operations document. Typically, a TMC system allows operators to monitor and control the TMC field devices thr"
+   },
+   {
+    "page": 111,
+    "notes": "ok (automatic)",
+    "excerpt": "Handbook for Developing a TMC Operations Manual Chapter 5 • Location – detail street and mailing addresses, location within agency grounds, and latitude/longitude. Provide a map of the general area showing the TMC location. • Layout – provide a general plan view layout of the TMC building and a deta"
+   }
+  ]
+ },
+ "FMOH-CH10": {
+  "kind": "html",
+  "pages_total": 1,
+  "pages_included": "1",
+  "n_pages_included": 1,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 45835,
+  "repeated_lines_removed": 0,
+  "top_removed": [],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "Table of Contents ## Chapter 10 – Traffic Incident Management ### 10.1 Introduction A traffic incident is a non-recurring event that causes a reduction of roadway capacity or an abnormal increase in demand. In most metropolitan areas, traffic incident-related delay (not including other non-recurring"
+   }
+  ]
+ },
+ "NUG-2007": {
+  "kind": "pdf",
+  "pages_total": 2,
+  "pages_included": "1-2",
+  "n_pages_included": 2,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 5643,
+  "repeated_lines_removed": 0,
+  "top_removed": [],
+  "qc": [
+   {
+    "page": 1,
+    "notes": "ok (automatic)",
+    "excerpt": "National Unifi ed for Traffi c Incident Manag Working Together for Improved Safety, Cle WHAT IS THE NATIONAL UNIFIED GOAL? The Traffi c Incident Management National Unifi ed Goal is: • Responder safety; • Safe, quick clearance; and • Prompt, reliable, interoperable communications. COMMITMENT STATEME"
+   },
+   {
+    "page": 2,
+    "notes": "ok (automatic)",
+    "excerpt": "developed to promote public awareness and education regarding the public’s role in safe, effi cient resolution of incidents on the roadways. OBJECTIVE 1: RESPONDER SAFETY ■ Strategy 7. Recommended Practices for Responder Safety. Recommended practices for responder safety and for traffi c control at "
+   }
+  ]
+ },
+ "USFA-FA323": {
+  "kind": "pdf",
+  "pages_total": 45,
+  "pages_included": "1-45",
+  "n_pages_included": 45,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 106823,
+  "repeated_lines_removed": 42,
+  "top_removed": [
+   ""
+  ],
+  "qc": [
+   {
+    "page": 15,
+    "notes": "ok (automatic)",
+    "excerpt": "Observation angle (a) Between source and receptor (red and blue lines) Perpendicular to sign Figure 3–Effect of entrance and observation angles on reflectivity. Entrance angle (ß) Between source and target axis (blue and green lines) Source: FHWA, 2009 Retroreflective Technology Manufacturers of ret"
+   },
+   {
+    "page": 18,
+    "notes": "short (<200 chars)",
+    "excerpt": "Figure 7–High-conspicuity for U.K. motorcycles. Figure 8–U.K. Ambulance livery. Figure 9–U.S. adaptation of Battenburg pattern. 16 Emergency Vehicle Visibility and Conspicuity Study"
+   },
+   {
+    "page": 33,
+    "notes": "ok (automatic)",
+    "excerpt": "Ho, G., Scialfa, C.T., Caird, J.K., and Graw, T. (2001). Visual search for traffic signs: The effects of clutter, luminance, and aging. Human Factors and Ergonomics Society. Human Factors, 43, 2, 194-207. International Association of Chiefs of Police. (2004). Law Enforcement Stops and Safety Subcomm"
+   }
+  ]
+ },
+ "TSM-CH8-2026": {
+  "kind": "pdf",
+  "pages_total": 611,
+  "pages_included": "5-6,8,24,26-27,29-30,41,84,104,112,126,129-133,135,141,154,191,204,253,266,375-386,388,405,409,418,434,450-452,467,477,534,541,594,603-604,606,609",
+  "n_pages_included": 54,
+  "rule": "incident sections only: pages with >= 3 matches of \\b(incidents?|emergenc(?:y|ies)|unplanned (?:event|closure)s?|emergency services|police|breakdowns?|collisions?)\\b",
+  "pages_without_text_layer": "2",
+  "scanned_flag": false,
+  "chars": 155317,
+  "repeated_lines_removed": 1775,
+  "top_removed": [
+   "#",
+   "<page number line>"
+  ],
+  "qc": [
+   {
+    "page": 112,
+    "notes": "ok (automatic)",
+    "excerpt": "DESIGN CRITERIA 4.24.35. Symbolic signing along pre-agreed diversion routes for use in an emergency may be incorporated into existing directional informatory signing, following the design rules set out in Chapter 7 (Section 11.2). When temporary patches are used, they should be able to be removed wi"
+   },
+   {
+    "page": 383,
+    "notes": "ok (automatic)",
+    "excerpt": "EMERGENCY TRAFFIC MANAGEMENT 8.7 Advance signing 8.7.1. In an emergency, it may not always be possible to immediately provide advance warning signs equivalent to standard TTM. 8.7.2. A dynamic risk assessment of the nature and duration of the incident must be taken to determine the need for advance "
+   },
+   {
+    "page": 388,
+    "notes": "ok (automatic)",
+    "excerpt": "EMERGENCY TRAFFIC MANAGEMENT 8.11 Rolling road blocks 8.11.1. Only the police or traffic officers can implement an emergency rolling road block. ISUs should not be involved at holding back traffic at any time unless they are implementing a rolling road block according to the Mobile Carriageway Closu"
+   }
+  ]
+ },
+ "TIM-PR-WZ-2008": {
+  "kind": "html",
+  "pages_total": 10,
+  "pages_included": "1-10",
+  "n_pages_included": 10,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 148473,
+  "repeated_lines_removed": 16,
+  "top_removed": [
+   "# traffic incident management in construction and maintenance work zones",
+   "previous | table of contents | next"
+  ],
+  "qc": [
+   {
+    "page": 4,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> 1.0 INTRODUCTION ## 1.0 INTRODUCTION Work zones provide unique challenges to incident responders, including reduced access, narrowed lanes, minimal refuge locations, physical barriers, and reduced sight distances. At times, work zone elements can violate driver expectancy. In addition to"
+   },
+   {
+    "page": 5,
+    "notes": "ok (automatic)",
+    "excerpt": "Contents >> 2.0 TRANSPORTATION MANAGEMENT PLANS FOR WORK ZONES ## 2.0 TRANSPORTATION MANAGEMENT PLANS FOR WORK ZONES In September 2004, the Federal Highway Administration (FHWA) published updates to rules that govern work zone safety and mobility.1 Under the new rule, all highway construction and ma"
+   },
+   {
+    "page": 8,
+    "notes": "very long word (joined text?)",
+    "excerpt": "Contents >> 5.0 INCIDENT MANAGEMENT STRATEGIES AND TECHNIQUES FOR USE IN WORK ZONES ## 5.0 INCIDENT MANAGEMENT STRATEGIES AND TECHNIQUES FOR USE IN WORK ZONES Many strategies and techniques exist for improving incident management in work zones. These strategies are all designed to reduce the severit"
+   }
+  ]
+ },
+ "WHO-GP-2021": {
+  "kind": "pdf",
+  "pages_total": 36,
+  "pages_included": "3-34,36",
+  "n_pages_included": 33,
+  "rule": "all pages",
+  "pages_without_text_layer": "1-2,35",
+  "scanned_flag": false,
+  "chars": 65780,
+  "repeated_lines_removed": 32,
+  "top_removed": [
+   "#"
+  ],
+  "qc": [
+   {
+    "page": 10,
+    "notes": "ok (automatic)",
+    "excerpt": "PART II Recommende The following recommendations draw from proven and effective interventions and best practices for preventing road trauma and provide a comprehensive overview of actions to implement and strengthen Safe Systems. Multimodal transport and l With about 70% of the global population exp"
+   },
+   {
+    "page": 28,
+    "notes": "ok (automatic)",
+    "excerpt": "PART V Monitoring an Measuring progress towar At the global level, the WHO’s Global status report on road safety is the main mechanism for monitoring progress of the Decade of Action for Road Safety. Information for this report is collected through a survey administered to Member States in which the"
+   },
+   {
+    "page": 31,
+    "notes": "ok (automatic)",
+    "excerpt": "ANNEX I Key information resources The list of resources provided in this Annex includes primarily resources emanating from UN bodies and other International Governmental Organizations as well as resources endorsed and/or noted by the UN General Assembly in its resolutions. United Nations General Ass"
+   }
+  ]
+ }
+}

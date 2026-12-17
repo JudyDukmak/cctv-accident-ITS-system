@@ -1,0 +1,123 @@
+Chunks removed by dedup: 30 entries = 18 exact + 12 near (1827 chunks before dedup, 1797 kept)
+removed id -> kept id (the FINAL surviving chunk) | kind | similarity (Jaccard of 5-word shingles; exact = same sha256) measured against 'compared with' when that differs; then the first 150 characters of both
+
+  1. TIM-PR-INFO-2008#p014#c01  ->  kept TIM-PR-INFO-2008#p005#c05  (exact, 1.000)
+   removed: '- Emergency response to treat and transport victims and establish scene safety - Investigate incident - Clean up/restore/repair incident scene Effecti'
+   kept:    '- Emergency response to treat and transport victims and establish scene safety - Investigate incident - Clean up/restore/repair incident scene Effecti'
+
+  2. TIM-PR-INFO-2008#p014#c03  ->  kept TIM-PR-INFO-2008#p005#c07  (exact, 1.000)
+   removed: 'Land Mobile Radios Radios can be used by incident responders to communicate directly with each other. While they are typically used within a single ag'
+   kept:    'Land Mobile Radios Radios can be used by incident responders to communicate directly with each other. While they are typically used within a single ag'
+
+  3. TIM-PR-INFO-2008#p010#c00  ->  kept TIM-PR-INFO-2008#p006#c03  (exact, 1.000)
+   removed: 'CAD and ATMS CAD systems are used to track incident information with a focus on managing public safety or law enforcement responses. Many existing CAD'
+   kept:    'CAD and ATMS CAD systems are used to track incident information with a focus on managing public safety or law enforcement responses. Many existing CAD'
+
+  4. TIM-PR-INFO-2008#p010#c01  ->  kept TIM-PR-INFO-2008#p006#c04  (exact, 1.000)
+   removed: '- Develop event tracking to manage and update planned events While the Utah Department of Transportation (UDOT) and Utah Highway Patrol (UHP) staffs w'
+   kept:    '- Develop event tracking to manage and update planned events While the Utah Department of Transportation (UDOT) and Utah Highway Patrol (UHP) staffs w'
+
+  5. TIM-PR-INFO-2008#p010#c02  ->  kept TIM-PR-INFO-2008#p006#c05  (exact, 1.000)
+   removed: 'Objective #3: Extend the level of integration to include secondary responders such as utilities, towing and recovery, public works, and highway mainte'
+   kept:    'Objective #3: Extend the level of integration to include secondary responders such as utilities, towing and recovery, public works, and highway mainte'
+
+  6. TIM-PR-INFO-2008#p010#c03  ->  kept TIM-PR-INFO-2008#p006#c06  (exact, 1.000)
+   removed: 'UTA Objective: To determine if the integration of the UTA CAD system improves UTA’s ability to respond to incidents. | The CAD-TMC integration will en'
+   kept:    'UTA Objective: To determine if the integration of the UTA CAD system improves UTA’s ability to respond to incidents. | The CAD-TMC integration will en'
+
+  7. TIM-PR-INFO-2008#p010#c04  ->  kept TIM-PR-INFO-2008#p006#c07  (exact, 1.000)
+   removed: '- SECONDARY ALERT CAD Interface to push WSP CAD information to secondary responders such as local emergency medical service (EMS) providers, tow truck'
+   kept:    '- SECONDARY ALERT CAD Interface to push WSP CAD information to secondary responders such as local emergency medical service (EMS) providers, tow truck'
+
+  8. TIM-PR-INFO-2008#p010#c05  ->  kept TIM-PR-INFO-2008#p006#c08  (exact, 1.000)
+   removed: 'The CAD-TMC FOT also looks at whether or not the integration improved efficiency and productivity of incident response, reduced delays and improved mo'
+   kept:    'The CAD-TMC FOT also looks at whether or not the integration improved efficiency and productivity of incident response, reduced delays and improved mo'
+
+  9. TIM-PR-INFO-2008#p010#c06  ->  kept TIM-PR-INFO-2008#p006#c09  (exact, 1.000)
+   removed: 'Improving Information Dissemination Between Incident Responders Improving the level of coordination and collaboration between incident responders help'
+   kept:    'Improving Information Dissemination Between Incident Responders Improving the level of coordination and collaboration between incident responders help'
+
+ 10. TIM-PR-INFO-2008#p015#c00  ->  kept TIM-PR-INFO-2008#p006#c11  (exact, 1.000)
+   removed: 'Coordination between Public Safety and Transportation Agencies Information dissemination is most effective when a centralized location, such as a TMC,'
+   kept:    'Coordination between Public Safety and Transportation Agencies Information dissemination is most effective when a centralized location, such as a TMC,'
+
+ 11. TIM-PR-RES-2008#p011#c04  ->  kept TIM-PR-RES-2008#p011#c00  (exact, 1.000; compared with TIM-PR-RES-2008#p011#c02)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 12. TIM-PR-RES-2008#p011#c08  ->  kept TIM-PR-RES-2008#p011#c00  (exact, 1.000; compared with TIM-PR-RES-2008#p011#c02)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 13. TIM-PR-RES-2008#p011#c10  ->  kept TIM-PR-RES-2008#p011#c00  (exact, 1.000; compared with TIM-PR-RES-2008#p011#c02)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 14. TIM-PR-RES-2008#p011#c12  ->  kept TIM-PR-RES-2008#p011#c00  (exact, 1.000; compared with TIM-PR-RES-2008#p011#c02)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 15. TIM-PR-RES-2008#p011#c18  ->  kept TIM-PR-RES-2008#p011#c00  (exact, 1.000; compared with TIM-PR-RES-2008#p011#c02)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 16. TIM-PR-RES-2008#p011#c14  ->  kept TIM-PR-RES-2008#p011#c00  (exact, 1.000; compared with TIM-PR-RES-2008#p011#c06)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 17. TIM-PR-RES-2008#p011#c16  ->  kept TIM-PR-RES-2008#p011#c00  (exact, 1.000; compared with TIM-PR-RES-2008#p011#c06)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 18. TIM-PR-RES-2008#p011#c20  ->  kept TIM-PR-RES-2008#p011#c00  (exact, 1.000; compared with TIM-PR-RES-2008#p011#c06)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 19. TIM-PR-INFO-2008#p002#c00  ->  kept TIM-PR-HAZMAT-2008#p003#c00  (near, 0.982)
+   removed: 'FHWA-HOP-08-059 January 2009 October 31, 2008 Dear Transportation Professionals & Traffic Incident Management (TIM) Partners : As part of the mission '
+   kept:    'October 31, 2008 Dear Transportation Professionals & Traffic Incident Management (TIM) Partners: As part of the mission of the Federal Highway Adminis'
+
+ 20. TIM-PR-TC-2008#p003#c00  ->  kept TIM-PR-HAZMAT-2008#p003#c00  (near, 1.000)
+   removed: 'October 31, 2008 Dear Transportation Professionals & Traffic Incident Management (TIM) Partners : As part of the mission of the Federal Highway Admini'
+   kept:    'October 31, 2008 Dear Transportation Professionals & Traffic Incident Management (TIM) Partners: As part of the mission of the Federal Highway Adminis'
+
+ 21. TIM-PR-WZ-2008#p003#c00  ->  kept TIM-PR-HAZMAT-2008#p003#c00  (near, 0.988)
+   removed: 'TRAFFIC CONTROL CONCEPTS FOR INCIDENT CLEARANCE October 31, 2008 Dear Transportation Professionals & Traffic Incident Management (TIM) Partners : As p'
+   kept:    'October 31, 2008 Dear Transportation Professionals & Traffic Incident Management (TIM) Partners: As part of the mission of the Federal Highway Adminis'
+
+ 22. TIM-PR-INFO-2008#p013#c00  ->  kept TIM-PR-INFO-2008#p005#c02  (near, 0.971)
+   removed: 'The Incident Command System and Unified Command Incident Command System Incident responders, particularly law enforcement and fire-rescue personnel, u'
+   kept:    'Incident responders, particularly law enforcement and fire-rescue personnel, use the federally adopted Incident Command System (ICS), for all types of'
+
+ 23. TIM-PR-INFO-2008#p013#c01  ->  kept TIM-PR-INFO-2008#p005#c03  (near, 0.956)
+   removed: 'Unified Command Unified command (UC) defines the application of ICS when there is more than one agency with incident jurisdiction or when an incident '
+   kept:    'Unified Command Unified command (UC) defines the application of ICS when there is more than one agency with incident jurisdiction or when an incident '
+
+ 24. TIM-PR-INFO-2008#p014#c00  ->  kept TIM-PR-INFO-2008#p005#c04  (near, 1.000)
+   removed: 'Information Sharing Practices 3,6,7 Face-to-Face Face-to-face communications between incident responders are the most common form of information excha'
+   kept:    'Information Sharing Practices 3,6,7 Face-to-Face Face-to-face communications between incident responders are the most common form of information excha'
+
+ 25. TIM-PR-INFO-2008#p014#c02  ->  kept TIM-PR-INFO-2008#p005#c06  (near, 1.000)
+   removed: 'Remote Voice The most common ways incident responders share information between the incident scene, operations centers, and public safety facilities u'
+   kept:    'Remote Voice The most common ways incident responders share information between the incident scene, operations centers, and public safety facilities u'
+
+ 26. TIM-PR-INFO-2008#p014#c04  ->  kept TIM-PR-INFO-2008#p005#c08  (near, 0.944)
+   removed: 'Other Media and Advanced Systems Other integrated technologies can be used to share incident-related information between transportation and public saf'
+   kept:    'Other Media and Advanced Systems Other integrated technologies can be used to share incident-related information between transportation and public saf'
+
+ 27. TIM-PR-INFO-2008#p009#c04  ->  kept TIM-PR-INFO-2008#p005#c14  (near, 0.991)
+   removed: 'SAFECOM10, 11 The lack of interoperability between emergency responders—the ability for agencies to exchange voice or data with one another via radio '
+   kept:    'SAFECOM 10, 11 The lack of interoperability between emergency responders—the ability for agencies to exchange voice or data with one another via radio'
+
+ 28. TIM-PR-INFO-2008#p015#c01  ->  kept TIM-PR-INFO-2008#p006#c12  (near, 0.912)
+   removed: '- Disseminate the information externally to the public, affected jurisdictions, private sector, media, and other impacted groups Figure 6. ICS Organiz'
+   kept:    '- Disseminate the information externally to the public, affected jurisdictions, private sector, media, and other impacted groups Figure 6. ICS Organiz'
+
+ 29. TIM-PR-RES-2008#p011#c02  ->  kept TIM-PR-RES-2008#p011#c00  (near, 0.970)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
+ 30. TIM-PR-RES-2008#p011#c06  ->  kept TIM-PR-RES-2008#p011#c00  (near, 0.921)
+   removed: 'TRAFFIC INCIDENT MANAGEMENT (TIM) RESOURCE UTILIZATION SURVEY The Federal Highway Administration (FHWA) is sponsoring an investigation to determine th'
+   kept:    'The Federal Highway Administration (FHWA) is sponsoring an investigation to determine the nature and extent of public agency resources utilized when r'
+
