@@ -1,0 +1,30 @@
+{
+ "purpose": "Week 12 P9 DEVELOPMENT retrieval queries (not week-13 evaluation). Written 2026-12-07 before any search was run and before any chunk text was read; relevance rules come from the manifest topics only.",
+ "hit_rule": "A query is a hit@5 if at least one of the top-5 results of GET /procedures/search?q=<query>&k=5 has doc_id in relevant_doc_ids AND its text matches must_match (Python re, case-insensitive). No tuning beyond outright bugs.",
+ "queries": [
+  {"id": "r1", "query": "How should a traffic management centre operator verify a reported incident using CCTV cameras?",
+   "relevant_doc_ids": ["TIM-HB-2010", "TIM-BP-2010", "TIM-PR-INFO-2008", "VIDEO-SHARE-2021", "CAD-TMC-2020", "TMC-OPS-HB", "FMOH-CH10", "EDC6-CAD-2022"],
+   "must_match": "(verif|confirm)\\w*[^.]{0,200}(camera|cctv|video)|(camera|cctv|video)[^.]{0,200}(verif|confirm)"},
+  {"id": "r2", "query": "advance warning signs and taper for a lane closure at a traffic incident scene",
+   "relevant_doc_ids": ["MUTCD-11-6O", "TIM-PR-TC-2008", "TSM-CH8-2026", "TIM-HB-2010", "TIM-BP-2010"],
+   "must_match": "taper|advance warning"},
+  {"id": "r3", "query": "definition of roadway clearance time and incident clearance time",
+   "relevant_doc_ids": ["TIM-PM-WEB", "TIM-PM-2015", "TIM-FSI-2010", "TIM-HB-2010", "TIM-INTRO-2022"],
+   "must_match": "roadway clearance time|incident clearance time"},
+  {"id": "r4", "query": "what is a secondary crash and how can responders prevent secondary crashes",
+   "relevant_doc_ids": ["SEC-CRASH-2023", "TIM-PM-WEB", "TIM-PM-2015", "TIM-HB-2010", "NUG-2007", "TIM-INTRO-2022", "TIM-BP-2010"],
+   "must_match": "secondary (crash|incident|collision)"},
+  {"id": "r5", "query": "quick clearance laws: driver removal and authority removal of vehicles from the travel lanes",
+   "relevant_doc_ids": ["QC-LAWS-2009", "NCHRP-SYN-318", "TIM-HB-2010", "TIM-BP-2010"],
+   "must_match": "(driver|authority) removal|move it|steer it|quick clearance"},
+  {"id": "r6", "query": "hazardous materials spill on the highway: notification and identification of the material",
+   "relevant_doc_ids": ["TIM-PR-HAZMAT-2008", "TIM-HB-2010", "TIM-BP-2010"],
+   "must_match": "hazardous material|hazmat"},
+  {"id": "r7", "query": "unified command and the role of the incident commander at a highway incident",
+   "relevant_doc_ids": ["ICS-GUIDE-2006", "TIM-HB-2010", "TIM-BP-2010", "NUG-2007", "FMOH-CH10"],
+   "must_match": "unified command|incident command"},
+  {"id": "r8", "query": "where should a safety service patrol vehicle be positioned to protect the incident scene",
+   "relevant_doc_ids": ["SSP-FOG-2010", "SSP-HB-2008", "TIM-HB-2010", "USFA-FA323", "CEDR-TIM-2011", "TIM-PR-TC-2008"],
+   "must_match": "(position|park|block)\\w*[^.]{0,200}(vehicle|patrol|truck|lane)|(vehicle|patrol|truck)[^.]{0,200}(position|park|block)"}
+ ]
+}

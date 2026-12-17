@@ -1,0 +1,52 @@
+{
+ "purpose": "Week 12 P11 DEVELOPMENT events for the assistant dev run; EXCLUDED from week-13 evaluation.",
+ "rule": "evt_000401 (the replay event) + 5 events drawn with numpy.random.default_rng(0).choice(np.arange(1, 401), size=5, replace=False) from evt_000001..evt_000400, sorted",
+ "numpy_version": "2.5.5",
+ "created": "2026-12-07T15:10:58+03:00",
+ "event_ids": [
+  "evt_000401",
+  "evt_000108",
+  "evt_000124",
+  "evt_000204",
+  "evt_000253",
+  "evt_000337"
+ ],
+ "stored_fields_at_creation": {
+  "evt_000401": {
+   "status": "unverified",
+   "zone": "zone_C",
+   "collision_type": "rear-end",
+   "type_fallback_reason": "too few frames"
+  },
+  "evt_000108": {
+   "status": "unverified",
+   "zone": "zone_C",
+   "collision_type": "rear-end",
+   "type_fallback_reason": "too few frames"
+  },
+  "evt_000124": {
+   "status": "unverified",
+   "zone": "zone_B",
+   "collision_type": "rear-end",
+   "type_fallback_reason": "too few frames"
+  },
+  "evt_000204": {
+   "status": "unverified",
+   "zone": "zone_A",
+   "collision_type": "single",
+   "type_fallback_reason": null
+  },
+  "evt_000253": {
+   "status": "unverified",
+   "zone": "zone_D",
+   "collision_type": "single",
+   "type_fallback_reason": null
+  },
+  "evt_000337": {
+   "status": "unverified",
+   "zone": "zone_E",
+   "collision_type": "rear-end",
+   "type_fallback_reason": "no track at contact"
+  }
+ }
+}

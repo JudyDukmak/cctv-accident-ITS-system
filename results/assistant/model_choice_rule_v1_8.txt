@@ -1,0 +1,1 @@
+The assistant model for week 13 is the one with the higher system score on the 15 development questions x 3 runs under v1.8 code. If the difference is 3 or fewer of 45, choose the one with the lower mean time per question run. The development set was used to design v1.8, so this choice is provisional. The week 13 scenarios are the test.

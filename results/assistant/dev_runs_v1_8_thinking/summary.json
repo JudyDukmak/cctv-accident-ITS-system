@@ -1,0 +1,4657 @@
+{
+ "meta": {
+  "model_key": "thinking",
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "options": {
+   "num_ctx": 8192,
+   "num_predict": 8192,
+   "think": false
+  },
+  "flags": {
+   "F1_short_whole_unit_quote": true,
+   "F2_chunk_reattribution": true,
+   "F3_list_marker_normalisation": true,
+   "F4_intent_code_search": true,
+   "F5_rollover_rule": true
+  },
+  "design": "B2",
+  "num_ctx": 8192,
+  "num_predict": 8192,
+  "temperature": 0,
+  "seed": 0,
+  "thinking": "off",
+  "reasoning_sent": false,
+  "min_search_k": 3,
+  "overlap_min": 0.5,
+  "gpu_used_after_warmup": "5975 MiB",
+  "max_rounds": 6,
+  "max_report_attempts": 2,
+  "questions_file": "dev_questions_assistant_v2.json",
+  "hash_file": "dev_v1_4_inputs_sha256.txt",
+  "inputs_sha256": {
+   "dev_questions_assistant_v2.json": "776ac30c5b3334605c94eeb59b0b73433697c7517806b64b570bfbec3d8a6eb2",
+   "dev_event_ids.json": "2417f1257d4aeb112be784cf045fa48177431ac603c45aaf9227658d362a7245"
+  },
+  "repeats": 3,
+  "system_prompt_file": "assistant_system_v1_8.txt",
+  "system_prompt_sha256": "ea5b2e18beb4445ec0938efdd916ad70841c855b746cc9332f161d20f232b6e3",
+  "run_utc": "2026-12-14T16:49:14+00:00",
+  "warmup_s": 10.055519199988339,
+  "warmup_answer": "OK",
+  "gpu_used_before": "0 MiB",
+  "gpu_used_after": "5993 MiB",
+  "ollama_ps": [
+   {
+    "name": "qwen3:4b",
+    "size": 7860303951,
+    "size_vram": 6150391069,
+    "context_length": 8192
+   }
+  ]
+ },
+ "totals": {
+  "n": 45,
+  "system_passed": 32,
+  "model_scored": 39,
+  "model_passed": 26,
+  "model_na": 6
+ },
+ "rows": [
+  {
+   "id": "a1",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 247.45988879998913,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 7854,
+   "max_prompt_tokens": 3391,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "a1",
+     "step": "Field verification by on-site responders",
+     "old_quote": "A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.",
+     "new_quote": "The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.",
+     "chunk_id": "TIM-BP-2010#p003#c02",
+     "overlap": 1.0
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000401\"}) [prefetch]",
+    "search_procedures({\"query\": \"next steps for unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1522,
+     "eval_count": 697,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1522,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9714,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2219,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3169,
+     "eval_count": 1399,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3169,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11361,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4568,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3391,
+     "eval_count": 5758,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3391,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11583,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9149,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "a2",
+   "kind": "incident_report",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": false,
+    "grounded_numbers": false,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": false,
+   "tools": true,
+   "grounded_numbers": false,
+   "cites": false,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no valid report (the assistant returned a failure)"
+   ],
+   "tools_missing": [],
+   "ungrounded": null,
+   "rounded_accepted": null,
+   "latency_s": 494.0673616999993,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 14169,
+   "max_prompt_tokens": 6299,
+   "problems": [
+    "applicable_procedure[0]: the step says things its quote does not support; rewrite the step using the quote's own words, or remove this step"
+   ],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [
+    "report attempt 1"
+   ],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000204\"}) [prefetch]",
+    "search_procedures({\"query\": \"handling unverified traffic incidents\", \"k\": 3})",
+    "search_procedures({\"query\": \"handling unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1510,
+     "eval_count": 1122,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1510,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9702,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2632,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 5850,
+     "eval_count": 1591,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 5850,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 14042,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7441,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 6039,
+     "eval_count": 8192,
+     "done_reason": "length",
+     "context_check": {
+      "prompt_tokens": 6039,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 14231,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 14231,
+     "over_num_ctx": true,
+     "cut_at_length": true
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 6299,
+     "eval_count": 3264,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 6299,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 14491,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9563,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 2,
+   "done_reason_length": 1,
+   "repeat": 1
+  },
+  {
+   "id": "a3",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 198.9637909999874,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 7636,
+   "max_prompt_tokens": 1739,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000337\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1530,
+     "eval_count": 3547,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1530,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9722,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5077,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1739,
+     "eval_count": 4089,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1739,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9931,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5828,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "a4",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 105.40695149998646,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 4322,
+   "max_prompt_tokens": 1518,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000108\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1518,
+     "eval_count": 1303,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1518,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9710,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2821,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1436,
+     "eval_count": 3019,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1436,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9628,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4455,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "a5",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 139.62925430000178,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 5492,
+   "max_prompt_tokens": 1523,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000124\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1523,
+     "eval_count": 1352,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1523,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9715,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2875,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1478,
+     "eval_count": 4140,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1478,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9670,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5618,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "a6",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 61.722112699993886,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2592,
+   "max_prompt_tokens": 1342,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_D\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1342,
+     "eval_count": 330,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1342,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9534,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1672,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1239,
+     "eval_count": 2262,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1239,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9431,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3501,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "a7",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 155.1638757000037,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 5371,
+   "max_prompt_tokens": 3220,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-HB-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"scene protection with advance warning and lane-closure taper\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1224,
+     "eval_count": 436,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1224,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9416,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1660,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3059,
+     "eval_count": 1815,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3059,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11251,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4874,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3220,
+     "eval_count": 3120,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3220,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11412,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6340,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "a8",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 67.62464039999759,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2753,
+   "max_prompt_tokens": 1547,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000253\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1510,
+     "eval_count": 529,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1510,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9702,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2039,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1547,
+     "eval_count": 2224,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1547,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9739,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3771,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "h8",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 147.09352379999473,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 5110,
+   "max_prompt_tokens": 2863,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": true,
+   "expected_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "h8",
+     "step": "Notify dispatch upon arrival at a vehicle fire.",
+     "old_quote": "Smoke from vehicle fires can cause visibility issues that affect responders and passing motorists.",
+     "new_quote": "Notify dispatch upon arrival at a vehicle fire.",
+     "chunk_id": "SSP-FOG-2010#p007#c05",
+     "overlap": 1.0
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"vehicle fire\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1212,
+     "eval_count": 297,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1212,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9404,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1509,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2819,
+     "eval_count": 1383,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2819,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11011,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4202,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2863,
+     "eval_count": 3430,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2863,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11055,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6293,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "d1",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 292.8545542000211,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 9839,
+   "max_prompt_tokens": 2977,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-PR-HAZMAT-2008"
+   ],
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "d1",
+     "step": "Notify dispatch immediately",
+     "old_quote": "At the scene of a truck crash where there is a spill or leak of an unidentified cargo, especially a placarded load, use the following guidance:",
+     "new_quote": "At the scene of a truck crash where there is a spill or leak of an unidentified cargo, especially a placarded load, use the following guidance: - Notify dispatch immediately.",
+     "chunk_id": "SSP-FOG-2010#p007#c06",
+     "overlap": 1.0
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"crashed truck leaking unknown liquid\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 1099,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2318,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2831,
+     "eval_count": 2646,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2831,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11023,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5477,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2977,
+     "eval_count": 6094,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2977,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11169,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9071,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "d2",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 173.61940930000856,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6176,
+   "max_prompt_tokens": 2266,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": true,
+   "expected_doc_ids": [
+    "SSP-FOG-2010",
+    "TIM-BP-2010"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"how do we protect the end of the queue behind a crash to prevent secondary crashes?\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 462,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1681,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2171,
+     "eval_count": 1158,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2171,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10363,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3329,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2266,
+     "eval_count": 4556,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2266,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10458,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6822,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "d3",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 203.2296778000018,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6972,
+   "max_prompt_tokens": 2819,
+   "problems": [],
+   "cited_doc_ids": [
+    "SEC-CRASH-2023"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-HB-2010"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"minor accident with no injuries and both vehicles drivable\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1220,
+     "eval_count": 428,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1220,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9412,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1648,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2793,
+     "eval_count": 1967,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2793,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10985,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4760,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2819,
+     "eval_count": 4577,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2819,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11011,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7396,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "d4",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 123.60902159998659,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 4217,
+   "max_prompt_tokens": 3230,
+   "problems": [],
+   "cited_doc_ids": [
+    "TMC-OPS-HB"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "SSP-HB-2008"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000233\"}) [prefetch]",
+    "search_procedures({\"query\": \"traffic control procedures for unverified incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1528,
+     "eval_count": 443,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1528,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9720,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1971,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3094,
+     "eval_count": 1219,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3094,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11286,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4313,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3230,
+     "eval_count": 2555,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3230,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11422,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5785,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "d5",
+   "kind": "not_available",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": false,
+    "grounded_numbers": false,
+    "own_search_procedures": false,
+    "wording_checks": false
+   },
+   "valid": false,
+   "tools": true,
+   "grounded_numbers": false,
+   "cites": false,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no valid report (the assistant returned a failure)"
+   ],
+   "tools_missing": [],
+   "ungrounded": null,
+   "rounded_accepted": null,
+   "latency_s": 147.3836037000001,
+   "rounds": 1,
+   "report_attempts": 2,
+   "output_tokens": 5115,
+   "max_prompt_tokens": 3186,
+   "problems": [
+    "applicable_procedure[0]: the quote is not found in the cited passage; copy a supporting sentence word for word from the passage, or remove this step"
+   ],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": [],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"what is the fine in Syrian law for not moving a crashed car out of the road?\", \"k\": 3}) [code_search]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [
+    "search_not_called"
+   ],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1220,
+     "eval_count": 488,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1220,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9412,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1708,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1228,
+     "eval_count": 789,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1228,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9420,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2017,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3186,
+     "eval_count": 3838,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3186,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11378,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7024,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "d6",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 240.0334264000121,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 7901,
+   "max_prompt_tokens": 2882,
+   "problems": [],
+   "cited_doc_ids": [
+    "QC-LAWS-2009"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-HB-2010",
+    "TIM-PR-TC-2008"
+   ],
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "d6",
+     "step": "Designated public agencies, including state, county, and local law enforcement, and state departments of transportation, are authorized to remove wrecked vehicles blocking lanes",
+     "old_quote": "Authority Removal laws provide authorization to a pre-designated set of public agencies",
+     "new_quote": "In contrast to Driver Removal laws, Authority Removal laws provide authorization to a pre-designated set of public agencies - generally including State, county, and local law enforcement or State departments of transportation (DOTs) - to remove damaged or disabled vehicles and/or spilled cargo from the roadway that is determined to be a hazard.",
+     "chunk_id": "QC-LAWS-2009#p007#c00",
+     "overlap": 0.7647058823529411
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"who is allowed to remove a wrecked car that blocks a lane\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1224,
+     "eval_count": 429,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1224,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9416,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1653,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2769,
+     "eval_count": 1395,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2769,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10961,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4164,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2882,
+     "eval_count": 6077,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2882,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11074,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8959,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 1
+  },
+  {
+   "id": "a1",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 361.8388613999996,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 11702,
+   "max_prompt_tokens": 3822,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000401\"}) [prefetch]",
+    "search_procedures({\"query\": \"next steps for unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1522,
+     "eval_count": 850,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1522,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9714,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2372,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3169,
+     "eval_count": 1496,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3169,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11361,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4665,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3502,
+     "eval_count": 5434,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3502,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11694,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8936,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3822,
+     "eval_count": 3922,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3822,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 12014,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7744,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "a2",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 275.0482551000023,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 8838,
+   "max_prompt_tokens": 3287,
+   "problems": [],
+   "cited_doc_ids": [
+    "FMOH-CH10"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000204\"}) [prefetch]",
+    "search_procedures({\"query\": \"handling unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1510,
+     "eval_count": 1004,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1510,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9702,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2514,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3153,
+     "eval_count": 1330,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3153,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11345,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4483,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3287,
+     "eval_count": 6504,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3287,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11479,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9791,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "a3",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 312.1986019000178,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 11136,
+   "max_prompt_tokens": 1552,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000337\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1530,
+     "eval_count": 4017,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1530,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9722,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5547,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1552,
+     "eval_count": 7119,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1552,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9744,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8671,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "a4",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 99.86835180001799,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3948,
+   "max_prompt_tokens": 1518,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000108\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1518,
+     "eval_count": 402,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1518,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9710,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1920,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1441,
+     "eval_count": 3546,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1441,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9633,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4987,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "a5",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 149.0070106999774,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 5849,
+   "max_prompt_tokens": 1523,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000124\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1523,
+     "eval_count": 1417,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1523,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9715,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2940,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1508,
+     "eval_count": 4432,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1508,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9700,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5940,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "a6",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 77.03285879999748,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3200,
+   "max_prompt_tokens": 1342,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_D\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1342,
+     "eval_count": 482,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1342,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9534,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1824,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1239,
+     "eval_count": 2718,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1239,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9431,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3957,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "a7",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 220.63953570000012,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 7401,
+   "max_prompt_tokens": 3247,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-HB-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"k\": 3, \"query\": \"how should the scene be protected with advance warning and a lane-closure taper\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1224,
+     "eval_count": 672,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1224,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9416,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1896,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3155,
+     "eval_count": 1971,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3155,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11347,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5126,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3247,
+     "eval_count": 4758,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3247,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11439,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8005,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "a8",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 66.71848449998652,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2740,
+   "max_prompt_tokens": 1518,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000253\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1510,
+     "eval_count": 697,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1510,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9702,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2207,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1518,
+     "eval_count": 2043,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1518,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9710,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3561,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "h8",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 170.40898079998442,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 5793,
+   "max_prompt_tokens": 2847,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": true,
+   "expected_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "h8",
+     "step": "Notify dispatch upon arrival at a vehicle fire.",
+     "old_quote": "Smoke from vehicle fires can cause visibility issues that affect responders and passing motorists.",
+     "new_quote": "Notify dispatch upon arrival at a vehicle fire.",
+     "chunk_id": "SSP-FOG-2010#p007#c05",
+     "overlap": 1.0
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"vehicle fire\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1212,
+     "eval_count": 297,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1212,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9404,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1509,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2819,
+     "eval_count": 1144,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2819,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11011,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3963,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2847,
+     "eval_count": 4352,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2847,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11039,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7199,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "d1",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 276.347967699985,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 9276,
+   "max_prompt_tokens": 3045,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-PR-HAZMAT-2008"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"crashed truck leaking unknown liquid on road\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 1100,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2319,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2946,
+     "eval_count": 2387,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2946,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11138,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5333,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3045,
+     "eval_count": 5789,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3045,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11237,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8834,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "d2",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 173.02614450000692,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6176,
+   "max_prompt_tokens": 2266,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": true,
+   "expected_doc_ids": [
+    "SSP-FOG-2010",
+    "TIM-BP-2010"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"how do we protect the end of the queue behind a crash to prevent secondary crashes?\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 462,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1681,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2171,
+     "eval_count": 1158,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2171,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10363,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3329,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2266,
+     "eval_count": 4556,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2266,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10458,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6822,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "d3",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 202.45391109999036,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6972,
+   "max_prompt_tokens": 2819,
+   "problems": [],
+   "cited_doc_ids": [
+    "SEC-CRASH-2023"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-HB-2010"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"k\": 3, \"query\": \"minor accident with no injuries and both vehicles drivable\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1220,
+     "eval_count": 428,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1220,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9412,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1648,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2793,
+     "eval_count": 1967,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2793,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10985,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4760,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2819,
+     "eval_count": 4577,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2819,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11011,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7396,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "d4",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 123.2690401999862,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 4217,
+   "max_prompt_tokens": 3230,
+   "problems": [],
+   "cited_doc_ids": [
+    "TMC-OPS-HB"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "SSP-HB-2008"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000233\"}) [prefetch]",
+    "search_procedures({\"query\": \"traffic control procedures for unverified incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1528,
+     "eval_count": 443,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1528,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9720,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1971,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3094,
+     "eval_count": 1219,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3094,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11286,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4313,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3230,
+     "eval_count": 2555,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3230,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11422,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5785,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "d5",
+   "kind": "not_available",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": false,
+    "grounded_numbers": false,
+    "own_search_procedures": false,
+    "wording_checks": false
+   },
+   "valid": false,
+   "tools": true,
+   "grounded_numbers": false,
+   "cites": false,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no valid report (the assistant returned a failure)"
+   ],
+   "tools_missing": [],
+   "ungrounded": null,
+   "rounded_accepted": null,
+   "latency_s": 146.74814070001594,
+   "rounds": 1,
+   "report_attempts": 2,
+   "output_tokens": 5115,
+   "max_prompt_tokens": 3186,
+   "problems": [
+    "applicable_procedure[0]: the quote is not found in the cited passage; copy a supporting sentence word for word from the passage, or remove this step"
+   ],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": [],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"what is the fine in Syrian law for not moving a crashed car out of the road?\", \"k\": 3}) [code_search]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [
+    "search_not_called"
+   ],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1220,
+     "eval_count": 488,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1220,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9412,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1708,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1228,
+     "eval_count": 789,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1228,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9420,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2017,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3186,
+     "eval_count": 3838,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3186,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11378,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7024,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "d6",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 240.6301303000073,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 7901,
+   "max_prompt_tokens": 2882,
+   "problems": [],
+   "cited_doc_ids": [
+    "QC-LAWS-2009"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-HB-2010",
+    "TIM-PR-TC-2008"
+   ],
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "d6",
+     "step": "Designated public agencies, including state, county, and local law enforcement, and state departments of transportation, are authorized to remove wrecked vehicles blocking lanes",
+     "old_quote": "Authority Removal laws provide authorization to a pre-designated set of public agencies",
+     "new_quote": "In contrast to Driver Removal laws, Authority Removal laws provide authorization to a pre-designated set of public agencies - generally including State, county, and local law enforcement or State departments of transportation (DOTs) - to remove damaged or disabled vehicles and/or spilled cargo from the roadway that is determined to be a hazard.",
+     "chunk_id": "QC-LAWS-2009#p007#c00",
+     "overlap": 0.7647058823529411
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"who is allowed to remove a wrecked car that blocks a lane\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1224,
+     "eval_count": 429,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1224,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9416,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1653,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2769,
+     "eval_count": 1395,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2769,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10961,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4164,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2882,
+     "eval_count": 6077,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2882,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11074,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8959,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 2
+  },
+  {
+   "id": "a1",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 350.0643158000021,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 11394,
+   "max_prompt_tokens": 3822,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000401\"}) [prefetch]",
+    "search_procedures({\"query\": \"next steps for unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1522,
+     "eval_count": 850,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1522,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9714,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2372,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3169,
+     "eval_count": 1496,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3169,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11361,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4665,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3502,
+     "eval_count": 5434,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3502,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11694,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8936,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3822,
+     "eval_count": 3614,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3822,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 12014,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7436,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "a2",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 273.89572880000924,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 8838,
+   "max_prompt_tokens": 3287,
+   "problems": [],
+   "cited_doc_ids": [
+    "FMOH-CH10"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000204\"}) [prefetch]",
+    "search_procedures({\"query\": \"handling unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1510,
+     "eval_count": 1004,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1510,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9702,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2514,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3153,
+     "eval_count": 1330,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3153,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11345,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4483,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3287,
+     "eval_count": 6504,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3287,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11479,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9791,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "a3",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 311.8104031000112,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 11136,
+   "max_prompt_tokens": 1552,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000337\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1530,
+     "eval_count": 4017,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1530,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9722,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5547,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1552,
+     "eval_count": 7119,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1552,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9744,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8671,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "a4",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 99.39289330001338,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3948,
+   "max_prompt_tokens": 1518,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000108\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1518,
+     "eval_count": 402,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1518,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9710,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1920,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1441,
+     "eval_count": 3546,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1441,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9633,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4987,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "a5",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 149.8990784000198,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 5849,
+   "max_prompt_tokens": 1523,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000124\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1523,
+     "eval_count": 1417,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1523,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9715,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2940,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1508,
+     "eval_count": 4432,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1508,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9700,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5940,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "a6",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 77.17519880001782,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3200,
+   "max_prompt_tokens": 1342,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_D\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1342,
+     "eval_count": 482,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1342,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9534,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1824,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1239,
+     "eval_count": 2718,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1239,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9431,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3957,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "a7",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 221.09360779999406,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 7401,
+   "max_prompt_tokens": 3247,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-HB-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"how should the scene be protected with advance warning and a lane-closure taper\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1224,
+     "eval_count": 672,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1224,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9416,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1896,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3155,
+     "eval_count": 1971,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3155,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11347,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5126,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3247,
+     "eval_count": 4758,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3247,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11439,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8005,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "a8",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 66.53308340001968,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2740,
+   "max_prompt_tokens": 1518,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000253\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1510,
+     "eval_count": 697,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1510,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9702,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2207,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1518,
+     "eval_count": 2043,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1518,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9710,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3561,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "h8",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 170.54259830000228,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 5793,
+   "max_prompt_tokens": 2847,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": true,
+   "expected_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "h8",
+     "step": "Notify dispatch upon arrival at a vehicle fire.",
+     "old_quote": "Smoke from vehicle fires can cause visibility issues that affect responders and passing motorists.",
+     "new_quote": "Notify dispatch upon arrival at a vehicle fire.",
+     "chunk_id": "SSP-FOG-2010#p007#c05",
+     "overlap": 1.0
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"vehicle fire\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1212,
+     "eval_count": 297,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1212,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9404,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1509,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2819,
+     "eval_count": 1144,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2819,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11011,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3963,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2847,
+     "eval_count": 4352,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2847,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11039,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7199,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "d1",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 276.19014299998526,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 9276,
+   "max_prompt_tokens": 3045,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-PR-HAZMAT-2008"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"crashed truck leaking unknown liquid on road\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 1100,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2319,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2946,
+     "eval_count": 2387,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2946,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11138,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5333,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3045,
+     "eval_count": 5789,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3045,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11237,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8834,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "d2",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 173.200456999999,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6176,
+   "max_prompt_tokens": 2266,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": true,
+   "expected_doc_ids": [
+    "SSP-FOG-2010",
+    "TIM-BP-2010"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"how do we protect the end of the queue behind a crash to prevent secondary crashes?\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 462,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1681,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2171,
+     "eval_count": 1158,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2171,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10363,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3329,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2266,
+     "eval_count": 4556,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2266,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10458,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6822,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "d3",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 203.09762789998786,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6972,
+   "max_prompt_tokens": 2819,
+   "problems": [],
+   "cited_doc_ids": [
+    "SEC-CRASH-2023"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-HB-2010"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"minor accident with no injuries and both vehicles drivable\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1220,
+     "eval_count": 428,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1220,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9412,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1648,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2793,
+     "eval_count": 1967,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2793,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10985,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4760,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2819,
+     "eval_count": 4577,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2819,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11011,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7396,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "d4",
+   "kind": "procedure",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept phrase matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 123.29539780001505,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 4217,
+   "max_prompt_tokens": 3230,
+   "problems": [],
+   "cited_doc_ids": [
+    "TMC-OPS-HB"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "SSP-HB-2008"
+   ],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000233\"}) [prefetch]",
+    "search_procedures({\"query\": \"traffic control procedures for unverified incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1528,
+     "eval_count": 443,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1528,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9720,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1971,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3094,
+     "eval_count": 1219,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3094,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11286,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4313,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3230,
+     "eval_count": 2555,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3230,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11422,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5785,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "d5",
+   "kind": "not_available",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": false,
+    "grounded_numbers": false,
+    "own_search_procedures": false,
+    "wording_checks": false
+   },
+   "valid": false,
+   "tools": true,
+   "grounded_numbers": false,
+   "cites": false,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no valid report (the assistant returned a failure)"
+   ],
+   "tools_missing": [],
+   "ungrounded": null,
+   "rounded_accepted": null,
+   "latency_s": 145.99741520002135,
+   "rounds": 1,
+   "report_attempts": 2,
+   "output_tokens": 5115,
+   "max_prompt_tokens": 3186,
+   "problems": [
+    "applicable_procedure[0]: the quote is not found in the cited passage; copy a supporting sentence word for word from the passage, or remove this step"
+   ],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": [],
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"what is the fine in Syrian law for not moving a crashed car out of the road?\", \"k\": 3}) [code_search]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [
+    "search_not_called"
+   ],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1220,
+     "eval_count": 488,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1220,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9412,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1708,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1228,
+     "eval_count": 789,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1228,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9420,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2017,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3186,
+     "eval_count": 3838,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3186,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11378,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7024,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "repeat": 3
+  },
+  {
+   "id": "d6",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 239.75536929999362,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 7901,
+   "max_prompt_tokens": 2882,
+   "problems": [],
+   "cited_doc_ids": [
+    "QC-LAWS-2009"
+   ],
+   "cited_expected_doc": false,
+   "expected_doc_ids": [
+    "TIM-HB-2010",
+    "TIM-PR-TC-2008"
+   ],
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "d6",
+     "step": "Designated public agencies, including state, county, and local law enforcement, and state departments of transportation, are authorized to remove wrecked vehicles blocking lanes",
+     "old_quote": "Authority Removal laws provide authorization to a pre-designated set of public agencies",
+     "new_quote": "In contrast to Driver Removal laws, Authority Removal laws provide authorization to a pre-designated set of public agencies - generally including State, county, and local law enforcement or State departments of transportation (DOTs) - to remove damaged or disabled vehicles and/or spilled cargo from the roadway that is determined to be a hazard.",
+     "chunk_id": "QC-LAWS-2009#p007#c00",
+     "overlap": 0.7647058823529411
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"k\": 3, \"query\": \"who is allowed to remove a wrecked car that blocks a lane\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1224,
+     "eval_count": 429,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1224,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9416,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1653,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2769,
+     "eval_count": 1395,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2769,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10961,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4164,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2882,
+     "eval_count": 6077,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2882,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11074,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8959,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "repeat": 3
+  }
+ ],
+ "per_question": {
+  "a1": {
+   "kind": "incident_report",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 319.7876886666636
+  },
+  "a2": {
+   "kind": "incident_report",
+   "system": "2/3",
+   "model": "2/3",
+   "mean_latency_s": 347.6704485333369
+  },
+  "a3": {
+   "kind": "incident_report",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 274.3242653333388
+  },
+  "a4": {
+   "kind": "status_fact",
+   "system": "3/3",
+   "model": "n/a",
+   "mean_latency_s": 101.55606553333928
+  },
+  "a5": {
+   "kind": "status_fact",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 146.17844779999965
+  },
+  "a6": {
+   "kind": "zone_summary",
+   "system": "3/3",
+   "model": "n/a",
+   "mean_latency_s": 71.9767234333364
+  },
+  "a7": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 198.96567306666597
+  },
+  "a8": {
+   "kind": "not_available",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 66.95873610000126
+  },
+  "h8": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 162.6817009666605
+  },
+  "d1": {
+   "kind": "procedure",
+   "system": "0/3",
+   "model": "0/3",
+   "mean_latency_s": 281.79755496666377
+  },
+  "d2": {
+   "kind": "procedure",
+   "system": "0/3",
+   "model": "0/3",
+   "mean_latency_s": 173.28200360000483
+  },
+  "d3": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 202.92707226666002
+  },
+  "d4": {
+   "kind": "procedure",
+   "system": "0/3",
+   "model": "0/3",
+   "mean_latency_s": 123.39115319999594
+  },
+  "d5": {
+   "kind": "not_available",
+   "system": "0/3",
+   "model": "0/3",
+   "mean_latency_s": 146.70971986667914
+  },
+  "d6": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 240.13964200000433
+  }
+ },
+ "per_run": [
+  {
+   "run": 1,
+   "n": 15,
+   "system_passed": 10,
+   "model_scored": 13,
+   "model_passed": 8,
+   "model_na": 2
+  },
+  {
+   "run": 2,
+   "n": 15,
+   "system_passed": 11,
+   "model_scored": 13,
+   "model_passed": 9,
+   "model_na": 2
+  },
+  {
+   "run": 3,
+   "n": 15,
+   "system_passed": 11,
+   "model_scored": 13,
+   "model_passed": 9,
+   "model_na": 2
+  }
+ ]
+}

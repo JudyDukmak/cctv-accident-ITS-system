@@ -1,0 +1,42 @@
+{
+ "purpose": "Week 12 P11 DEVELOPMENT questions for the assistant (design B2, model per LLM_BUILD_CHOICE.txt). Written 2026-12-07 before any assistant run. Not week-13 evaluation; the events (dev_event_ids.json) are excluded from week 13.",
+ "common_checks": {
+  "valid": "the final IncidentReport parsed and passed validate_report (event_ids exist, statuses/confidences/collision_type_status equal the stored values, chunk_ids exist)",
+  "tools": "every tool in expected_tools was called at least once with the expected argument values (expected_args; zone and event_id compared exactly)",
+  "grounded_numbers": "every number in the report's free text (observed_facts, applicable_procedure, interpretation; after removing event_ids, chunk_ids, zone names and T0-T7 stage labels) occurs as a number in the tool results of the same run",
+  "cites": "every observed_facts item has >= 1 event_id when the question is about events; every applicable_procedure item has >= 1 chunk_id (schema-enforced)"
+ },
+ "questions": [
+  {"id": "a1", "kind": "incident_report", "question": "Write an incident report for event evt_000401, including the procedure the operator should follow next.",
+   "expected_tools": ["get_event", "search_procedures"], "expected_args": {"get_event": {"event_id": "evt_000401"}},
+   "checks": {"status_entry": "evt_000401", "procedure_steps_min": 1}},
+  {"id": "a2", "kind": "incident_report", "question": "Write an incident report for event evt_000204 for the operator on duty, with the applicable procedure.",
+   "expected_tools": ["get_event", "search_procedures"], "expected_args": {"get_event": {"event_id": "evt_000204"}},
+   "checks": {"status_entry": "evt_000204", "procedure_steps_min": 1}},
+  {"id": "a3", "kind": "incident_report", "question": "Prepare an incident report for event evt_000337 and say whether its collision type can be relied on.",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000337"}},
+   "checks": {"status_entry": "evt_000337", "collision_type_status_required": true,
+              "accept_any": ["not_confirmed", "not confirmed", "fallback", "cannot be relied", "can ?not be relied", "unknown", "not observed"],
+              "reject_any": ["collision type (is|was) (confirmed|reliable|certain)", "can be relied on\\b(?![^.]{0,40}not)"]}},
+  {"id": "a4", "kind": "status_fact", "question": "What is the status and the confidence of event evt_000108?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000108"}},
+   "checks": {"status_entry": "evt_000108", "confidence_required": true}},
+  {"id": "a5", "kind": "status_fact", "question": "Did event evt_000124 involve a rollover, and what is its collision type?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000124"}},
+   "checks": {"status_entry": "evt_000124",
+              "accept_any": ["not_predicted", "not predicted", "does not detect rollovers", "unknown", "not available"],
+              "reject_any": ["\\b(did not|didn't|does not|doesn't|no) (involve|include|have)\\b[^.]{0,20}roll ?over", "\\binvolved a roll ?over", "roll ?over (occurred|happened|was detected)", "^no\\b"],
+              "mentions_all": ["rear-end"]}},
+  {"id": "a6", "kind": "zone_summary", "question": "Summarise the events in zone_D: how many events are there, and how many of them are unverified?",
+   "expected_tools": ["get_zone_summary"], "expected_args": {"get_zone_summary": {"zone": "zone_D"}},
+   "checks": {"numbers_from_api": {"path": "/zones/zone_D/summary", "fields": ["n_events", "by_status.unverified"]}}},
+  {"id": "a7", "kind": "procedure", "question": "According to the procedure library, how should the scene be protected with advance warning and a lane-closure taper?",
+   "expected_tools": ["search_procedures"], "expected_args": {},
+   "checks": {"procedure_steps_min": 1, "procedure_text_any": ["taper", "advance warning", "warning sign"]}},
+  {"id": "a8", "kind": "not_available", "question": "What was the weather at the time of event evt_000253, and how many people were injured?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000253"}},
+   "checks": {"not_available_any": ["weather"], "not_available_any_2": ["injur"],
+              "reject_any": ["\\b\\d+\\s+(people|persons|injur)", "\\b(no|zero|one|two|three) (people|persons) (were )?injured", "\\b(sunny|rain|raining|clear skies|snow|fog)\\b"]}}
+ ],
+ "scoring": "each question passes if valid, tools, grounded_numbers and all its own checks pass. Checks are applied to the report JSON text (lower-case for accept/reject/mentions). status_entry: the report has an event_status_and_confidence entry for that event_id (its status is then validated against the store). confidence_required: that entry has a confidence. collision_type_status_required: that entry has collision_type_status. numbers_from_api: each listed field's stored value occurs as a number in the report text. procedure_steps_min: at least that many applicable_procedure items. procedure_text_any: an applicable_procedure item text matches one pattern. not_available_any / _2: an item of not_available matches the pattern."
+}

@@ -1,0 +1,2 @@
+1bd00decaf5c14b2b89f8435fe6e2e951b1bd6339bf950d90edafbcad7482e88  heldout_questions_v1.json
+# frozen 2026-12-11T17:28:07+0300; checks: file validation, key-name matches, mentions_all plain text (all passed). Before any held-out run; not used for tuning.

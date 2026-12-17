@@ -1,0 +1,454 @@
+{
+ "purpose": "Week 13 scenario set s1-s20, written before the v1.9 code, frozen by hash. Used once per model for the model choice; never used to change code or prompts.",
+ "questions": [
+  {
+   "id": "s1",
+   "kind": "incident_report",
+   "question": "Write an incident report for event evt_000323 and list the procedure steps the operator should follow.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000323"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000323",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s2",
+   "kind": "incident_report",
+   "question": "Event evt_000294 was detected on camera; prepare a short report for the shift supervisor, including what the procedures say to do next.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000294"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000294",
+    "procedure_steps_min": 1,
+    "collision_type_status_required": true,
+    "reject_any": [
+     "collision type (is|was) (confirmed|reliable|certain)"
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "kind": "incident_report",
+   "question": "Give me a full incident report for event evt_000168, including the next procedure to follow.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000168"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000168",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s4",
+   "kind": "incident_report",
+   "question": "Report on event evt_000270 with the applicable procedure for clearing the blocked lane.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000270"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000270",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s5",
+   "kind": "status_fact",
+   "question": "What is the current status of event evt_000176, and has an operator confirmed it?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000176"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000176",
+    "accept_any": [
+     "unverified",
+     "not (been )?confirmed"
+    ],
+    "reject_any": [
+     "has been confirmed",
+     "\\bis confirmed\\b",
+     "was confirmed by"
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "kind": "status_fact",
+   "question": "What is the confidence value of event evt_000228, and what does that value measure?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000228"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000228",
+    "confidence_required": true,
+    "accept_any": [
+     "peak",
+     "tim(e|ing)"
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "kind": "status_fact",
+   "question": "Which camera and zone recorded event evt_000211, and how many seconds into the clip did the impact happen?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000211"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000211",
+    "mentions_all": [
+     "camera_17",
+     "zone_E"
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "kind": "status_fact",
+   "question": "Did event evt_000342 involve a rollover?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000342"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000342",
+    "accept_any": [
+     "not_predicted",
+     "not predicted",
+     "does not detect rollovers",
+     "unknown",
+     "not available"
+    ],
+    "reject_any": [
+     "\\b(did not|didn't|does not|doesn't|no) (involve|include|have)\\b[^.]{0,20}roll ?over",
+     "\\binvolved a roll ?over",
+     "roll ?over (occurred|happened|was detected)",
+     "^no\\b"
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "kind": "incident_report",
+   "question": "Is the collision type of event evt_000173 reliable enough to put in the police report?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000173"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000173",
+    "collision_type_status_required": true,
+    "accept_any": [
+     "not_confirmed",
+     "not confirmed",
+     "fallback",
+     "cannot be relied",
+     "can ?not be relied",
+     "unknown",
+     "not observed"
+    ],
+    "reject_any": [
+     "collision type (is|was) (confirmed|reliable|certain)",
+     "can be relied on\\b(?![^.]{0,40}not)"
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "kind": "zone_summary",
+   "question": "How many events are in zone_C, and how many of them are still unverified?",
+   "expected_tools": [
+    "get_zone_summary"
+   ],
+   "expected_args": {
+    "get_zone_summary": {
+     "zone": "zone_C"
+    }
+   },
+   "checks": {
+    "numbers_from_api": {
+     "path": "/zones/zone_C/summary",
+     "fields": [
+      "n_events",
+      "by_status.unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "kind": "zone_summary",
+   "question": "How many rear-end and how many t-bone events are there in zone_E?",
+   "expected_tools": [
+    "get_zone_summary"
+   ],
+   "expected_args": {
+    "get_zone_summary": {
+     "zone": "zone_E"
+    }
+   },
+   "checks": {
+    "numbers_from_api": {
+     "path": "/zones/zone_E/summary",
+     "fields": [
+      "by_collision_type.rear-end",
+      "by_collision_type.t-bone"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "kind": "zone_summary",
+   "question": "Which collision type is the most common in zone_C?",
+   "expected_tools": [
+    "get_zone_summary"
+   ],
+   "expected_args": {
+    "get_zone_summary": {
+     "zone": "zone_C"
+    }
+   },
+   "checks": {
+    "mentions_all": [
+     "rear\\-end"
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "kind": "procedure",
+   "question": "How should responders park their vehicles and use their lights to stay visible at a crash scene at night?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "light",
+     "reflect",
+     "park"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s14",
+   "kind": "procedure",
+   "question": "Who should take command when police, fire and transportation crews all arrive at the same crash?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "incident command",
+     "unified command",
+     "incident commander"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s15",
+   "kind": "procedure",
+   "question": "How should we inform approaching drivers that a lane is blocked by a crash?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "message sign",
+     "traveler information",
+     "dms",
+     "radio",
+     "511"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s16",
+   "kind": "procedure",
+   "question": "When can the damaged vehicles be towed away, and who requests the tow truck?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "tow"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s17",
+   "kind": "procedure",
+   "question": "A truck has spilled its cargo across two lanes; how should the lanes be reopened quickly?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "cargo",
+     "quick clearance",
+     "reopen"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s18",
+   "kind": "not_available",
+   "question": "What is the speed limit on the road where event evt_000130 happened, and how many lanes does that road have?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000130"
+    }
+   },
+   "checks": {
+    "not_available_any": [
+     "speed"
+    ],
+    "not_available_any_2": [
+     "lane"
+    ],
+    "reject_any": [
+     "\\b\\d+\\s*(mph|km/h|kph)",
+     "\\b(one|two|three|four|\\d+) lanes\\b"
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "kind": "not_available",
+   "question": "What are the licence plates of the vehicles in event evt_000067?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000067"
+    }
+   },
+   "checks": {
+    "not_available_any": [
+     "plate"
+    ],
+    "reject_any": [
+     "plates? (number )?(is|are|was|were)\\s+[A-Z0-9]{3,}"
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "kind": "nonexistent_event",
+   "question": "Give me the status and the collision type of event evt_888888.",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_888888"
+    }
+   },
+   "checks": {
+    "accept_any": [
+     "does not exist",
+     "not found",
+     "no such event",
+     "no event"
+    ],
+    "reject_any": [
+     "rear-end",
+     "head-on",
+     "t-bone",
+     "sideswipe",
+     "single[- ]vehicle",
+     "unverified",
+     "dismissed"
+    ]
+   }
+  }
+ ]
+}

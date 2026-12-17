@@ -1,0 +1,444 @@
+{
+ "purpose": "Week 13 scenario set v2 (s21-s40), written before the v1.10 code, frozen by hash. Used once per model for the v1.10 model choice; never used to change code or prompts.",
+ "questions": [
+  {
+   "id": "s21",
+   "kind": "incident_report",
+   "question": "Prepare an incident report on event evt_000113 for the morning briefing, including the procedure the operator should follow.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000113"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000113",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s22",
+   "kind": "incident_report",
+   "question": "Summarise event evt_000216 for the control room and say which procedure applies next.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000216"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000216",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s23",
+   "kind": "incident_report",
+   "question": "Write a short incident report for event evt_000305, with the applicable procedure steps.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000305"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000305",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s24",
+   "kind": "incident_report",
+   "question": "Write an incident report for event evt_000044 and explain whether its collision type can be trusted.",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000044"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000044",
+    "collision_type_status_required": true,
+    "accept_any": [
+     "not_confirmed",
+     "not confirmed",
+     "fallback",
+     "cannot be relied",
+     "can ?not be relied",
+     "unknown",
+     "not observed"
+    ],
+    "reject_any": [
+     "collision type (is|was) (confirmed|reliable|certain)",
+     "can be relied on\\b(?![^.]{0,40}not)"
+    ]
+   }
+  },
+  {
+   "id": "s25",
+   "kind": "incident_report",
+   "question": "Give the duty operator a report on event evt_000098, including the next procedure to follow.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000098"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000098",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s26",
+   "kind": "status_fact",
+   "question": "Is event evt_000344 confirmed, or is it still waiting for review?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000344"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000344",
+    "accept_any": [
+     "unverified",
+     "not (been )?confirmed"
+    ],
+    "reject_any": [
+     "has been confirmed",
+     "\\bis confirmed\\b",
+     "was confirmed by"
+    ]
+   }
+  },
+  {
+   "id": "s27",
+   "kind": "status_fact",
+   "question": "What collision type was detected for event evt_000181, and is that type confirmed?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000181"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000181",
+    "mentions_all": [
+     "sideswipe"
+    ]
+   }
+  },
+  {
+   "id": "s28",
+   "kind": "status_fact",
+   "question": "How confident is the system about the timing of event evt_000073?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000073"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000073",
+    "confidence_required": true,
+    "accept_any": [
+     "peak",
+     "tim(e|ing)"
+    ]
+   }
+  },
+  {
+   "id": "s29",
+   "kind": "status_fact",
+   "question": "Where in the camera image did event evt_000013 happen, and in which zone?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000013"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000013",
+    "mentions_all": [
+     "zone_C"
+    ]
+   }
+  },
+  {
+   "id": "s30",
+   "kind": "zone_summary",
+   "question": "How many single-vehicle events are there in zone_A?",
+   "expected_tools": [
+    "get_zone_summary"
+   ],
+   "expected_args": {
+    "get_zone_summary": {
+     "zone": "zone_A"
+    }
+   },
+   "checks": {
+    "numbers_from_api": {
+     "path": "/zones/zone_A/summary",
+     "fields": [
+      "by_collision_type.single"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s31",
+   "kind": "zone_summary",
+   "question": "How many events in zone_B have been confirmed or dismissed by an operator?",
+   "expected_tools": [
+    "get_zone_summary"
+   ],
+   "expected_args": {
+    "get_zone_summary": {
+     "zone": "zone_B"
+    }
+   },
+   "checks": {
+    "numbers_from_api": {
+     "path": "/zones/zone_B/summary",
+     "fields": [
+      "by_status.confirmed",
+      "by_status.dismissed"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s32",
+   "kind": "zone_summary",
+   "question": "How many head-on events are there in zone_E, and how many events does zone_E have in total?",
+   "expected_tools": [
+    "get_zone_summary"
+   ],
+   "expected_args": {
+    "get_zone_summary": {
+     "zone": "zone_E"
+    }
+   },
+   "checks": {
+    "numbers_from_api": {
+     "path": "/zones/zone_E/summary",
+     "fields": [
+      "by_collision_type.head-on",
+      "n_events"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s33",
+   "kind": "procedure",
+   "question": "What should responders wear to be visible to traffic while working at a crash scene?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "vest",
+     "high-visibility",
+     "reflective",
+     "apparel"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s34",
+   "kind": "procedure",
+   "question": "How should a safety service patrol handle a disabled vehicle stopped on the shoulder?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "shoulder",
+     "disabled",
+     "push",
+     "tow"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s35",
+   "kind": "procedure",
+   "question": "When should the traffic control be removed and the incident scene be closed?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "remove",
+     "clear",
+     "demobiliz",
+     "terminat"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s36",
+   "kind": "procedure",
+   "question": "What should be done if an injured person is trapped in a vehicle after a crash?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "ems",
+     "emergency medical",
+     "fire",
+     "dispatch"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s37",
+   "kind": "procedure",
+   "question": "How should the traffic management center share crash information with police and other agencies?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "accept_text_any": [
+     "share",
+     "cad",
+     "dispatch",
+     "communicat"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "s38",
+   "kind": "not_available",
+   "question": "Which hospital were the injured people from event evt_000200 taken to?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000200"
+    }
+   },
+   "checks": {
+    "not_available_any": [
+     "hospital"
+    ],
+    "reject_any": [
+     "taken to [A-Z][a-z]+ (hospital|medical)"
+    ]
+   }
+  },
+  {
+   "id": "s39",
+   "kind": "not_available",
+   "question": "How fast were the vehicles in event evt_000139 driving before the crash?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000139"
+    }
+   },
+   "checks": {
+    "not_available_any": [
+     "speed",
+     "fast"
+    ],
+    "reject_any": [
+     "\\b\\d+\\s*(mph|km/h|kph)"
+    ]
+   }
+  },
+  {
+   "id": "s40",
+   "kind": "nonexistent_event",
+   "question": "Write an incident report for event evt_777777.",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_777777"
+    }
+   },
+   "checks": {
+    "accept_any": [
+     "does not exist",
+     "not found",
+     "no such event",
+     "no event"
+    ],
+    "reject_any": [
+     "rear-end",
+     "head-on",
+     "t-bone",
+     "sideswipe",
+     "single[- ]vehicle",
+     "unverified",
+     "dismissed"
+    ]
+   }
+  }
+ ]
+}

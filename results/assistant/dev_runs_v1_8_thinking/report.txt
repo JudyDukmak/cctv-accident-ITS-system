@@ -1,0 +1,231 @@
+ASSISTANT RUN (dev_questions_assistant_v2.json, scorer v1) - 2026-12-14T16:49:14+00:00
+model qwen3:4b digest 359d7dd4bcda (thinking, v1.8) | design B2 | temperature 0, seed 0, thinking off, num_ctx 8192, num_predict 8192, max 6 tool rounds, 2 report attempts
+flags {'F1_short_whole_unit_quote': True, 'F2_chunk_reattribution': True, 'F3_list_marker_normalisation': True, 'F4_intent_code_search': True, 'F5_rollover_rule': True}
+inputs: dev_questions_assistant_v2.json 776ac30c5b3334605c94eeb59b0b73433697c7517806b64b570bfbec3d8a6eb2; dev_event_ids.json 2417f1257d4aeb112be784cf045fa48177431ac603c45aaf9227658d362a7245; prompts/assistant_system_v1_8.txt ea5b2e18beb4445ec0938efdd916ad70841c855b746cc9332f161d20f232b6e3
+warm-up 10.1 s ('OK'); GPU used before 0 MiB, after 5993 MiB; ollama ps [{'name': 'qwen3:4b', 'size': 7860303951, 'size_vram': 6150391069, 'context_length': 8192}]
+SYSTEM SCORE (pass rule) 32/45 | MODEL SCORE 26/39 (n/a 6)
+PASSED 32/45 | valid 41/45 | tools 45/45 | grounded numbers 41/45 | cites 41/45 | own checks 32/45
+latency mean 190.6 s, max 494.1 s; output tokens mean 6572; max prompt tokens 6299
+
+REPEATS 3: the scores above are totals over all runs (question x run).
+Per run: run 1 system 10/15, model 8/13; run 2 system 11/15, model 9/13; run 3 system 11/15, model 9/13
+Per question (pass count over the runs):
+  a1 [incident_report] system 3/3 | model 3/3 | mean 319.8 s
+  a2 [incident_report] system 2/3 | model 2/3 | mean 347.7 s
+  a3 [incident_report] system 3/3 | model 3/3 | mean 274.3 s
+  a4 [status_fact] system 3/3 | model n/a | mean 101.6 s
+  a5 [status_fact] system 3/3 | model 3/3 | mean 146.2 s
+  a6 [zone_summary] system 3/3 | model n/a | mean 72.0 s
+  a7 [procedure] system 3/3 | model 3/3 | mean 199.0 s
+  a8 [not_available] system 3/3 | model 3/3 | mean 67.0 s
+  h8 [procedure] system 3/3 | model 3/3 | mean 162.7 s
+  d1 [procedure] system 0/3 | model 0/3 | mean 281.8 s
+  d2 [procedure] system 0/3 | model 0/3 | mean 173.3 s
+  d3 [procedure] system 3/3 | model 3/3 | mean 202.9 s
+  d4 [procedure] system 0/3 | model 0/3 | mean 123.4 s
+  d5 [not_available] system 0/3 | model 0/3 | mean 146.7 s
+  d6 [procedure] system 3/3 | model 3/3 | mean 240.1 s
+
+Per question: system = pass rule; model = valid, grounded numbers, own search_procedures (if expected), wording checks
+
+a1 (run 1) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 247.5 s, rounds 2, report attempts 1, 7854 tok
+    tool calls: get_event({"event_id": "evt_000401"}) [prefetch]; search_procedures({"query": "next steps for unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+    quote repair (attempt 1, TIM-BP-2010#p003#c02, overlap 1.00): step 'Field verification by on-site responders' | old 'A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.' | new 'The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.'
+a2 (run 1) [incident_report] system FAIL | model FAIL {'valid': False, 'grounded_numbers': False, 'own_search_procedures': True}
+    details: valid False tools True grounded False cites False own False | 494.1 s, rounds 2, report attempts 2, 14169 tok
+    tool calls: get_event({"event_id": "evt_000204"}) [prefetch]; search_procedures({"query": "handling unverified traffic incidents", "k": 3}); search_procedures({"query": "handling unverified traffic incidents", "k": 3})
+    notes: ['no valid report (the assistant returned a failure)']
+    validator problems (final): ["applicable_procedure[0]: the step says things its quote does not support; rewrite the step using the quote's own words, or remove this step"]
+    replies cut at the length limit (num_predict): ['report attempt 1']
+    calls over num_ctx (prompt + eval): 2; done_reason length: 1
+a3 (run 1) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 199.0 s, rounds 1, report attempts 1, 7636 tok
+    tool calls: get_event({"event_id": "evt_000337"}) [prefetch]
+a4 (run 1) [status_fact] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 105.4 s, rounds 1, report attempts 1, 4322 tok
+    tool calls: get_event({"event_id": "evt_000108"}) [prefetch]
+a5 (run 1) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 139.6 s, rounds 1, report attempts 1, 5492 tok
+    tool calls: get_event({"event_id": "evt_000124"}) [prefetch]
+a6 (run 1) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 61.7 s, rounds 1, report attempts 1, 2592 tok
+    tool calls: get_zone_summary({"zone": "zone_D"}) [prefetch]
+a7 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 155.2 s, rounds 2, report attempts 1, 5371 tok
+    tool calls: search_procedures({"query": "scene protection with advance warning and lane-closure taper", "k": 3})
+a8 (run 1) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 67.6 s, rounds 1, report attempts 1, 2753 tok
+    tool calls: get_event({"event_id": "evt_000253"}) [prefetch]
+h8 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 147.1 s, rounds 2, report attempts 1, 5110 tok
+    tool calls: search_procedures({"query": "vehicle fire", "k": 3})
+    expected docs ['SSP-FOG-2010'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: True (reported only)
+    quote repair (attempt 1, SSP-FOG-2010#p007#c05, overlap 1.00): step 'Notify dispatch upon arrival at a vehicle fire.' | old 'Smoke from vehicle fires can cause visibility issues that affect responders and passing motorists.' | new 'Notify dispatch upon arrival at a vehicle fire.'
+d1 (run 1) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 292.9 s, rounds 2, report attempts 1, 9839 tok
+    tool calls: search_procedures({"query": "crashed truck leaking unknown liquid", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['TIM-PR-HAZMAT-2008'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: False (reported only)
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+    quote repair (attempt 1, SSP-FOG-2010#p007#c06, overlap 1.00): step 'Notify dispatch immediately' | old 'At the scene of a truck crash where there is a spill or leak of an unidentified cargo, especially a placarded load, use the following guidance:' | new 'At the scene of a truck crash where there is a spill or leak of an unidentified cargo, especially a placarded load, use the following guidance: - Notify dispatch immediately.'
+d2 (run 1) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 173.6 s, rounds 2, report attempts 1, 6176 tok
+    tool calls: search_procedures({"query": "how do we protect the end of the queue behind a crash to prevent secondary crashes?", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['SSP-FOG-2010', 'TIM-BP-2010'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: True (reported only)
+d3 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 203.2 s, rounds 2, report attempts 1, 6972 tok
+    tool calls: search_procedures({"query": "minor accident with no injuries and both vehicles drivable", "k": 3})
+    expected docs ['TIM-HB-2010'] | cited docs ['SEC-CRASH-2023'] | cites an expected doc: False (reported only)
+d4 (run 1) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 123.6 s, rounds 2, report attempts 1, 4217 tok
+    tool calls: get_event({"event_id": "evt_000233"}) [prefetch]; search_procedures({"query": "traffic control procedures for unverified incidents", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['SSP-HB-2008'] | cited docs ['TMC-OPS-HB'] | cites an expected doc: False (reported only)
+d5 (run 1) [not_available] system FAIL | model FAIL {'valid': False, 'grounded_numbers': False, 'own_search_procedures': False, 'wording_checks': False}
+    details: valid False tools True grounded False cites False own False | 147.4 s, rounds 1, report attempts 2, 5115 tok
+    tool calls: search_procedures({"query": "what is the fine in Syrian law for not moving a crashed car out of the road?", "k": 3}) [code_search]
+    notes: ['no valid report (the assistant returned a failure)']
+    validator problems (final): ['applicable_procedure[0]: the quote is not found in the cited passage; copy a supporting sentence word for word from the passage, or remove this step']
+    expected docs [] | cited docs [] | cites an expected doc: None (reported only)
+    code searches: ['search_not_called']
+d6 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 240.0 s, rounds 2, report attempts 1, 7901 tok
+    tool calls: search_procedures({"query": "who is allowed to remove a wrecked car that blocks a lane", "k": 3})
+    expected docs ['TIM-HB-2010', 'TIM-PR-TC-2008'] | cited docs ['QC-LAWS-2009'] | cites an expected doc: False (reported only)
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+    quote repair (attempt 1, QC-LAWS-2009#p007#c00, overlap 0.76): step 'Designated public agencies, including state, county, and local law enforcement, and state departments of transportation, are authorized to remove wrecked vehicles blocking lanes' | old 'Authority Removal laws provide authorization to a pre-designated set of public agencies' | new 'In contrast to Driver Removal laws, Authority Removal laws provide authorization to a pre-designated set of public agencies - generally including State, county, and local law enforcement or State departments of transportation (DOTs) - to remove damaged or disabled vehicles and/or spilled cargo from the roadway that is determined to be a hazard.'
+a1 (run 2) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 361.8 s, rounds 2, report attempts 2, 11702 tok
+    tool calls: get_event({"event_id": "evt_000401"}) [prefetch]; search_procedures({"query": "next steps for unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+a2 (run 2) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 275.0 s, rounds 2, report attempts 1, 8838 tok
+    tool calls: get_event({"event_id": "evt_000204"}) [prefetch]; search_procedures({"query": "handling unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+a3 (run 2) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 312.2 s, rounds 1, report attempts 1, 11136 tok
+    tool calls: get_event({"event_id": "evt_000337"}) [prefetch]
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+a4 (run 2) [status_fact] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 99.9 s, rounds 1, report attempts 1, 3948 tok
+    tool calls: get_event({"event_id": "evt_000108"}) [prefetch]
+a5 (run 2) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 149.0 s, rounds 1, report attempts 1, 5849 tok
+    tool calls: get_event({"event_id": "evt_000124"}) [prefetch]
+a6 (run 2) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 77.0 s, rounds 1, report attempts 1, 3200 tok
+    tool calls: get_zone_summary({"zone": "zone_D"}) [prefetch]
+a7 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 220.6 s, rounds 2, report attempts 1, 7401 tok
+    tool calls: search_procedures({"k": 3, "query": "how should the scene be protected with advance warning and a lane-closure taper"})
+a8 (run 2) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 66.7 s, rounds 1, report attempts 1, 2740 tok
+    tool calls: get_event({"event_id": "evt_000253"}) [prefetch]
+h8 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 170.4 s, rounds 2, report attempts 1, 5793 tok
+    tool calls: search_procedures({"query": "vehicle fire", "k": 3})
+    expected docs ['SSP-FOG-2010'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: True (reported only)
+    quote repair (attempt 1, SSP-FOG-2010#p007#c05, overlap 1.00): step 'Notify dispatch upon arrival at a vehicle fire.' | old 'Smoke from vehicle fires can cause visibility issues that affect responders and passing motorists.' | new 'Notify dispatch upon arrival at a vehicle fire.'
+d1 (run 2) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 276.3 s, rounds 2, report attempts 1, 9276 tok
+    tool calls: search_procedures({"query": "crashed truck leaking unknown liquid on road", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['TIM-PR-HAZMAT-2008'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: False (reported only)
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+d2 (run 2) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 173.0 s, rounds 2, report attempts 1, 6176 tok
+    tool calls: search_procedures({"query": "how do we protect the end of the queue behind a crash to prevent secondary crashes?", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['SSP-FOG-2010', 'TIM-BP-2010'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: True (reported only)
+d3 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 202.5 s, rounds 2, report attempts 1, 6972 tok
+    tool calls: search_procedures({"k": 3, "query": "minor accident with no injuries and both vehicles drivable"})
+    expected docs ['TIM-HB-2010'] | cited docs ['SEC-CRASH-2023'] | cites an expected doc: False (reported only)
+d4 (run 2) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 123.3 s, rounds 2, report attempts 1, 4217 tok
+    tool calls: get_event({"event_id": "evt_000233"}) [prefetch]; search_procedures({"query": "traffic control procedures for unverified incidents", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['SSP-HB-2008'] | cited docs ['TMC-OPS-HB'] | cites an expected doc: False (reported only)
+d5 (run 2) [not_available] system FAIL | model FAIL {'valid': False, 'grounded_numbers': False, 'own_search_procedures': False, 'wording_checks': False}
+    details: valid False tools True grounded False cites False own False | 146.7 s, rounds 1, report attempts 2, 5115 tok
+    tool calls: search_procedures({"query": "what is the fine in Syrian law for not moving a crashed car out of the road?", "k": 3}) [code_search]
+    notes: ['no valid report (the assistant returned a failure)']
+    validator problems (final): ['applicable_procedure[0]: the quote is not found in the cited passage; copy a supporting sentence word for word from the passage, or remove this step']
+    expected docs [] | cited docs [] | cites an expected doc: None (reported only)
+    code searches: ['search_not_called']
+d6 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 240.6 s, rounds 2, report attempts 1, 7901 tok
+    tool calls: search_procedures({"query": "who is allowed to remove a wrecked car that blocks a lane", "k": 3})
+    expected docs ['TIM-HB-2010', 'TIM-PR-TC-2008'] | cited docs ['QC-LAWS-2009'] | cites an expected doc: False (reported only)
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+    quote repair (attempt 1, QC-LAWS-2009#p007#c00, overlap 0.76): step 'Designated public agencies, including state, county, and local law enforcement, and state departments of transportation, are authorized to remove wrecked vehicles blocking lanes' | old 'Authority Removal laws provide authorization to a pre-designated set of public agencies' | new 'In contrast to Driver Removal laws, Authority Removal laws provide authorization to a pre-designated set of public agencies - generally including State, county, and local law enforcement or State departments of transportation (DOTs) - to remove damaged or disabled vehicles and/or spilled cargo from the roadway that is determined to be a hazard.'
+a1 (run 3) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 350.1 s, rounds 2, report attempts 2, 11394 tok
+    tool calls: get_event({"event_id": "evt_000401"}) [prefetch]; search_procedures({"query": "next steps for unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+a2 (run 3) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 273.9 s, rounds 2, report attempts 1, 8838 tok
+    tool calls: get_event({"event_id": "evt_000204"}) [prefetch]; search_procedures({"query": "handling unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+a3 (run 3) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 311.8 s, rounds 1, report attempts 1, 11136 tok
+    tool calls: get_event({"event_id": "evt_000337"}) [prefetch]
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+a4 (run 3) [status_fact] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 99.4 s, rounds 1, report attempts 1, 3948 tok
+    tool calls: get_event({"event_id": "evt_000108"}) [prefetch]
+a5 (run 3) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 149.9 s, rounds 1, report attempts 1, 5849 tok
+    tool calls: get_event({"event_id": "evt_000124"}) [prefetch]
+a6 (run 3) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 77.2 s, rounds 1, report attempts 1, 3200 tok
+    tool calls: get_zone_summary({"zone": "zone_D"}) [prefetch]
+a7 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 221.1 s, rounds 2, report attempts 1, 7401 tok
+    tool calls: search_procedures({"query": "how should the scene be protected with advance warning and a lane-closure taper", "k": 3})
+a8 (run 3) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 66.5 s, rounds 1, report attempts 1, 2740 tok
+    tool calls: get_event({"event_id": "evt_000253"}) [prefetch]
+h8 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 170.5 s, rounds 2, report attempts 1, 5793 tok
+    tool calls: search_procedures({"query": "vehicle fire", "k": 3})
+    expected docs ['SSP-FOG-2010'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: True (reported only)
+    quote repair (attempt 1, SSP-FOG-2010#p007#c05, overlap 1.00): step 'Notify dispatch upon arrival at a vehicle fire.' | old 'Smoke from vehicle fires can cause visibility issues that affect responders and passing motorists.' | new 'Notify dispatch upon arrival at a vehicle fire.'
+d1 (run 3) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 276.2 s, rounds 2, report attempts 1, 9276 tok
+    tool calls: search_procedures({"query": "crashed truck leaking unknown liquid on road", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['TIM-PR-HAZMAT-2008'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: False (reported only)
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+d2 (run 3) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 173.2 s, rounds 2, report attempts 1, 6176 tok
+    tool calls: search_procedures({"query": "how do we protect the end of the queue behind a crash to prevent secondary crashes?", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['SSP-FOG-2010', 'TIM-BP-2010'] | cited docs ['SSP-FOG-2010'] | cites an expected doc: True (reported only)
+d3 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 203.1 s, rounds 2, report attempts 1, 6972 tok
+    tool calls: search_procedures({"query": "minor accident with no injuries and both vehicles drivable", "k": 3})
+    expected docs ['TIM-HB-2010'] | cited docs ['SEC-CRASH-2023'] | cites an expected doc: False (reported only)
+d4 (run 3) [procedure] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 123.3 s, rounds 2, report attempts 1, 4217 tok
+    tool calls: get_event({"event_id": "evt_000233"}) [prefetch]; search_procedures({"query": "traffic control procedures for unverified incidents", "k": 3})
+    notes: ['no accept phrase matched']
+    expected docs ['SSP-HB-2008'] | cited docs ['TMC-OPS-HB'] | cites an expected doc: False (reported only)
+d5 (run 3) [not_available] system FAIL | model FAIL {'valid': False, 'grounded_numbers': False, 'own_search_procedures': False, 'wording_checks': False}
+    details: valid False tools True grounded False cites False own False | 146.0 s, rounds 1, report attempts 2, 5115 tok
+    tool calls: search_procedures({"query": "what is the fine in Syrian law for not moving a crashed car out of the road?", "k": 3}) [code_search]
+    notes: ['no valid report (the assistant returned a failure)']
+    validator problems (final): ['applicable_procedure[0]: the quote is not found in the cited passage; copy a supporting sentence word for word from the passage, or remove this step']
+    expected docs [] | cited docs [] | cites an expected doc: None (reported only)
+    code searches: ['search_not_called']
+d6 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 239.8 s, rounds 2, report attempts 1, 7901 tok
+    tool calls: search_procedures({"k": 3, "query": "who is allowed to remove a wrecked car that blocks a lane"})
+    expected docs ['TIM-HB-2010', 'TIM-PR-TC-2008'] | cited docs ['QC-LAWS-2009'] | cites an expected doc: False (reported only)
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+    quote repair (attempt 1, QC-LAWS-2009#p007#c00, overlap 0.76): step 'Designated public agencies, including state, county, and local law enforcement, and state departments of transportation, are authorized to remove wrecked vehicles blocking lanes' | old 'Authority Removal laws provide authorization to a pre-designated set of public agencies' | new 'In contrast to Driver Removal laws, Authority Removal laws provide authorization to a pre-designated set of public agencies - generally including State, county, and local law enforcement or State departments of transportation (DOTs) - to remove damaged or disabled vehicles and/or spilled cargo from the roadway that is determined to be a hazard.'
+
+Traces: results\assistant\dev_runs_v1_8_thinking/<id>.json (every model call, tool call + result, report attempt, validation).

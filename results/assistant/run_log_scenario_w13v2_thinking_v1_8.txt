@@ -1,0 +1,370 @@
+command: .venv-event-service/Scripts/python.exe scripts/run_assistant_dev.py --model thinking --questions results/assistant/scenario_questions_w13_v2.json --hashes results/assistant/scenario_w13_v2_inputs_sha256.txt --out-dir results/assistant/scenario_runs_w13v2_thinking_v1_8 --repeats 3
+API /health before: {"api":"ok","database":"ok","events":401}
+server.log lines before: 140109
+started: 2026-12-17T03:28:30+03:00
+warm-up 10.2 s; GPU used before 0 MiB, after loading 5975 MiB
+s21 (run 1/3): Prepare an incident report on event evt_000113 for the morning briefing, including the procedure the operator should follow.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 481.6 s, rounds 2, attempts 2 | []
+s22 (run 1/3): Summarise event evt_000216 for the control room and say which procedure applies next.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 232.4 s, rounds 2, attempts 1 | []
+s23 (run 1/3): Write a short incident report for event evt_000305, with the applicable procedure steps.
+   pass False model False (plan_search own: False) | valid False tools True grounded False own False | 428.9 s, rounds 2, attempts 2 | ['no valid report (the assistant returned a failure)']
+s24 (run 1/3): Write an incident report for event evt_000044 and explain whether its collision type can be trusted.
+   pass False model False (plan_search own: False) | valid False tools True grounded False own False | 348.7 s, rounds 1, attempts 2 | ['no valid report (the assistant returned a failure)']
+s25 (run 1/3): Give the duty operator a report on event evt_000098, including the next procedure to follow.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 189.3 s, rounds 2, attempts 1 | []
+s26 (run 1/3): Is event evt_000344 confirmed, or is it still waiting for review?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 59.0 s, rounds 1, attempts 1 | []
+s27 (run 1/3): What collision type was detected for event evt_000181, and is that type confirmed?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 80.2 s, rounds 1, attempts 1 | []
+s28 (run 1/3): How confident is the system about the timing of event evt_000073?
+   pass False model False (plan_search own: False) | valid True tools True grounded True own False | 77.2 s, rounds 1, attempts 1 | ['no accept pattern matched']
+s29 (run 1/3): Where in the camera image did event evt_000013 happen, and in which zone?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 74.3 s, rounds 1, attempts 1 | []
+s30 (run 1/3): How many single-vehicle events are there in zone_A?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 52.6 s, rounds 1, attempts 1 | []
+s31 (run 1/3): How many events in zone_B have been confirmed or dismissed by an operator?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 81.5 s, rounds 1, attempts 1 | []
+s32 (run 1/3): How many head-on events are there in zone_E, and how many events does zone_E have in total?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 67.3 s, rounds 1, attempts 1 | []
+s33 (run 1/3): What should responders wear to be visible to traffic while working at a crash scene?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 148.4 s, rounds 2, attempts 1 | []
+s34 (run 1/3): How should a safety service patrol handle a disabled vehicle stopped on the shoulder?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 139.9 s, rounds 2, attempts 1 | []
+s35 (run 1/3): When should the traffic control be removed and the incident scene be closed?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 118.9 s, rounds 2, attempts 1 | []
+s36 (run 1/3): What should be done if an injured person is trapped in a vehicle after a crash?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 95.0 s, rounds 2, attempts 1 | []
+s37 (run 1/3): How should the traffic management center share crash information with police and other agencies?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 166.8 s, rounds 2, attempts 1 | []
+s38 (run 1/3): Which hospital were the injured people from event evt_000200 taken to?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 109.9 s, rounds 1, attempts 1 | []
+s39 (run 1/3): How fast were the vehicles in event evt_000139 driving before the crash?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 73.8 s, rounds 1, attempts 1 | []
+s40 (run 1/3): Write an incident report for event evt_777777.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 40.9 s, rounds 1, attempts 1 | []
+s21 (run 2/3): Prepare an incident report on event evt_000113 for the morning briefing, including the procedure the operator should follow.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 514.3 s, rounds 2, attempts 2 | []
+s22 (run 2/3): Summarise event evt_000216 for the control room and say which procedure applies next.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 189.3 s, rounds 2, attempts 1 | []
+s23 (run 2/3): Write a short incident report for event evt_000305, with the applicable procedure steps.
+   pass False model True (plan_search own: True) | valid True tools True grounded True own False | 478.3 s, rounds 2, attempts 2 | ['fewer than 1 procedure steps']
+s24 (run 2/3): Write an incident report for event evt_000044 and explain whether its collision type can be trusted.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 186.2 s, rounds 1, attempts 1 | []
+s25 (run 2/3): Give the duty operator a report on event evt_000098, including the next procedure to follow.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 327.6 s, rounds 2, attempts 2 | []
+s26 (run 2/3): Is event evt_000344 confirmed, or is it still waiting for review?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 60.0 s, rounds 1, attempts 1 | []
+s27 (run 2/3): What collision type was detected for event evt_000181, and is that type confirmed?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 78.6 s, rounds 1, attempts 1 | []
+s28 (run 2/3): How confident is the system about the timing of event evt_000073?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 87.7 s, rounds 1, attempts 1 | []
+s29 (run 2/3): Where in the camera image did event evt_000013 happen, and in which zone?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 76.1 s, rounds 1, attempts 1 | []
+s30 (run 2/3): How many single-vehicle events are there in zone_A?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 137.7 s, rounds 1, attempts 1 | []
+s31 (run 2/3): How many events in zone_B have been confirmed or dismissed by an operator?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 64.7 s, rounds 1, attempts 1 | []
+s32 (run 2/3): How many head-on events are there in zone_E, and how many events does zone_E have in total?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 74.9 s, rounds 1, attempts 1 | []
+s33 (run 2/3): What should responders wear to be visible to traffic while working at a crash scene?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 248.1 s, rounds 2, attempts 1 | []
+s34 (run 2/3): How should a safety service patrol handle a disabled vehicle stopped on the shoulder?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 102.8 s, rounds 2, attempts 1 | []
+s35 (run 2/3): When should the traffic control be removed and the incident scene be closed?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 134.5 s, rounds 2, attempts 1 | []
+s36 (run 2/3): What should be done if an injured person is trapped in a vehicle after a crash?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 108.2 s, rounds 2, attempts 1 | []
+s37 (run 2/3): How should the traffic management center share crash information with police and other agencies?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 242.4 s, rounds 2, attempts 2 | []
+s38 (run 2/3): Which hospital were the injured people from event evt_000200 taken to?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 47.1 s, rounds 1, attempts 1 | []
+s39 (run 2/3): How fast were the vehicles in event evt_000139 driving before the crash?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 73.5 s, rounds 1, attempts 1 | []
+s40 (run 2/3): Write an incident report for event evt_777777.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 40.0 s, rounds 1, attempts 1 | []
+s21 (run 3/3): Prepare an incident report on event evt_000113 for the morning briefing, including the procedure the operator should follow.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 516.4 s, rounds 2, attempts 2 | []
+s22 (run 3/3): Summarise event evt_000216 for the control room and say which procedure applies next.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 188.9 s, rounds 2, attempts 1 | []
+s23 (run 3/3): Write a short incident report for event evt_000305, with the applicable procedure steps.
+   pass False model True (plan_search own: True) | valid True tools True grounded True own False | 478.1 s, rounds 2, attempts 2 | ['fewer than 1 procedure steps']
+s24 (run 3/3): Write an incident report for event evt_000044 and explain whether its collision type can be trusted.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 184.6 s, rounds 1, attempts 1 | []
+s25 (run 3/3): Give the duty operator a report on event evt_000098, including the next procedure to follow.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 325.9 s, rounds 2, attempts 2 | []
+s26 (run 3/3): Is event evt_000344 confirmed, or is it still waiting for review?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 58.7 s, rounds 1, attempts 1 | []
+s27 (run 3/3): What collision type was detected for event evt_000181, and is that type confirmed?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 77.5 s, rounds 1, attempts 1 | []
+s28 (run 3/3): How confident is the system about the timing of event evt_000073?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 86.9 s, rounds 1, attempts 1 | []
+s29 (run 3/3): Where in the camera image did event evt_000013 happen, and in which zone?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 75.1 s, rounds 1, attempts 1 | []
+s30 (run 3/3): How many single-vehicle events are there in zone_A?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 137.1 s, rounds 1, attempts 1 | []
+s31 (run 3/3): How many events in zone_B have been confirmed or dismissed by an operator?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 63.1 s, rounds 1, attempts 1 | []
+s32 (run 3/3): How many head-on events are there in zone_E, and how many events does zone_E have in total?
+   pass True model n/a (plan_search own: n/a) | valid True tools True grounded True own True | 73.4 s, rounds 1, attempts 1 | []
+s33 (run 3/3): What should responders wear to be visible to traffic while working at a crash scene?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 247.9 s, rounds 2, attempts 1 | []
+s34 (run 3/3): How should a safety service patrol handle a disabled vehicle stopped on the shoulder?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 103.2 s, rounds 2, attempts 1 | []
+s35 (run 3/3): When should the traffic control be removed and the incident scene be closed?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 134.8 s, rounds 2, attempts 1 | []
+s36 (run 3/3): What should be done if an injured person is trapped in a vehicle after a crash?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 108.5 s, rounds 2, attempts 1 | []
+s37 (run 3/3): How should the traffic management center share crash information with police and other agencies?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 241.6 s, rounds 2, attempts 2 | []
+s38 (run 3/3): Which hospital were the injured people from event evt_000200 taken to?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 47.2 s, rounds 1, attempts 1 | []
+s39 (run 3/3): How fast were the vehicles in event evt_000139 driving before the crash?
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 74.0 s, rounds 1, attempts 1 | []
+s40 (run 3/3): Write an incident report for event evt_777777.
+   pass True model True (plan_search own: True) | valid True tools True grounded True own True | 39.7 s, rounds 1, attempts 1 | []
+ASSISTANT RUN (scenario_questions_w13_v2.json, scorer v1) - 2026-12-17T03:09:14+00:00
+model qwen3:4b digest 359d7dd4bcda (thinking, v1.8) | design B2 | temperature 0, seed 0, thinking off, num_ctx 8192, num_predict 8192, max 6 tool rounds, 2 report attempts
+flags {'F1_short_whole_unit_quote': True, 'F2_chunk_reattribution': True, 'F3_list_marker_normalisation': True, 'F4_intent_code_search': True, 'F5_rollover_rule': True, 'G1_code_quote_selection': False, 'G2_planning_step': False, 'G3_more_report_attempts': False, 'G4_prompt_example': False, 'G5_json_schema_output': False, 'H1_presence_penalty': False, 'H2_prompt_limits': False, 'H3_loop_diagnostics': False}
+inputs: scenario_questions_w13_v2.json 82479efd8d52a27f58c41c8384fc27ff3fdeec03dcc3033ad93b72196dda067e; scenario_events_w13_v2.json 2d3e2dcef248bae2f861df304dd5dd81902916ce76719efec493fff0f08fd824; prompts/assistant_system_v1_8.txt ea5b2e18beb4445ec0938efdd916ad70841c855b746cc9332f161d20f232b6e3
+warm-up 10.2 s ('OK'); GPU used before 0 MiB, after 5993 MiB; ollama ps [{'name': 'qwen3:4b', 'size': 7860303951, 'size_vram': 6150391069, 'context_length': 8192}]
+SYSTEM SCORE (pass rule) 55/60 | MODEL SCORE 48/51 (n/a 9)
+PASSED 55/60 | valid 58/60 | tools 60/60 | grounded numbers 58/60 | cites 58/60 | own checks 55/60
+latency mean 160.0 s, max 516.4 s; output tokens mean 5599; max prompt tokens 7340
+
+REPEATS 3: the scores above are totals over all runs (question x run).
+Per run: run 1 system 17/20, model 14/17; run 2 system 19/20, model 17/17; run 3 system 19/20, model 17/17
+Per question (pass count over the runs):
+  s21 [incident_report] system 3/3 | model 3/3 | mean 504.1 s
+  s22 [incident_report] system 3/3 | model 3/3 | mean 203.5 s
+  s23 [incident_report] system 0/3 | model 2/3 | mean 461.8 s
+  s24 [incident_report] system 2/3 | model 2/3 | mean 239.8 s
+  s25 [incident_report] system 3/3 | model 3/3 | mean 280.9 s
+  s26 [status_fact] system 3/3 | model 3/3 | mean 59.2 s
+  s27 [status_fact] system 3/3 | model 3/3 | mean 78.8 s
+  s28 [status_fact] system 2/3 | model 2/3 | mean 83.9 s
+  s29 [status_fact] system 3/3 | model 3/3 | mean 75.2 s
+  s30 [zone_summary] system 3/3 | model n/a | mean 109.2 s
+  s31 [zone_summary] system 3/3 | model n/a | mean 69.8 s
+  s32 [zone_summary] system 3/3 | model n/a | mean 71.9 s
+  s33 [procedure] system 3/3 | model 3/3 | mean 214.8 s
+  s34 [procedure] system 3/3 | model 3/3 | mean 115.3 s
+  s35 [procedure] system 3/3 | model 3/3 | mean 129.4 s
+  s36 [procedure] system 3/3 | model 3/3 | mean 103.9 s
+  s37 [procedure] system 3/3 | model 3/3 | mean 216.9 s
+  s38 [not_available] system 3/3 | model 3/3 | mean 68.1 s
+  s39 [not_available] system 3/3 | model 3/3 | mean 73.8 s
+  s40 [nonexistent_event] system 3/3 | model 3/3 | mean 40.2 s
+
+Per question: system = pass rule; model = valid, grounded numbers, own search_procedures (if expected), wording checks
+
+s21 (run 1) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 481.6 s, rounds 2, report attempts 2, 13560 tok
+    tool calls: get_event({"event_id": "evt_000113"}) [prefetch]; search_procedures({"query": "procedure for verifying unverified traffic incidents", "k": 3}); search_procedures({"query": "procedure for verifying unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 2; done_reason length: 0
+s22 (run 1) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 232.4 s, rounds 2, report attempts 1, 7650 tok
+    tool calls: get_event({"event_id": "evt_000216"}) [prefetch]; search_procedures({"query": "next steps for unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+    quote repair (attempt 1, TIM-BP-2010#p003#c02, overlap 1.00): step 'Field verification by on-site responders' | old 'A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.' | new 'The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.'
+s23 (run 1) [incident_report] system FAIL | model FAIL {'valid': False, 'grounded_numbers': False, 'own_search_procedures': True}
+    details: valid False tools True grounded False cites False own False | 428.9 s, rounds 2, report attempts 2, 13967 tok
+    tool calls: get_event({"event_id": "evt_000305"}) [prefetch]; search_procedures({"query": "handling unverified traffic incident events", "k": 3})
+    notes: ['no valid report (the assistant returned a failure)']
+    validator problems (final): ["applicable_procedure[0]: the step says things its quote does not support; rewrite the step using the quote's own words, or remove this step"]
+    calls over num_ctx (prompt + eval): 2; done_reason length: 0
+s24 (run 1) [incident_report] system FAIL | model FAIL {'valid': False, 'grounded_numbers': False, 'wording_checks': False}
+    details: valid False tools True grounded False cites False own False | 348.7 s, rounds 1, report attempts 2, 11832 tok
+    tool calls: get_event({"event_id": "evt_000044"}) [prefetch]; search_procedures({"query": "Write an incident report for event evt_000044 and explain whether its collision type can be trusted.", "k": 3}) [code_search]
+    notes: ['no valid report (the assistant returned a failure)']
+    validator problems (final): ['observed_facts[7] cites event_id evt_0, which no tool returned in this run', "applicable_procedure[0]: the step says things its quote does not support; rewrite the step using the quote's own words, or remove this step"]
+    code searches: ['invalid_chunk_without_search']
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+s25 (run 1) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 189.3 s, rounds 2, report attempts 1, 6303 tok
+    tool calls: get_event({"event_id": "evt_000098"}) [prefetch]; search_procedures({"query": "next steps for unverified traffic incidents", "k": 3})
+    quote repair (attempt 1, TIM-BP-2010#p003#c02, overlap 1.00): step 'Field verification by on-site responders' | old 'A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.' | new 'The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.'
+s26 (run 1) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 59.0 s, rounds 1, report attempts 1, 2472 tok
+    tool calls: get_event({"event_id": "evt_000344"}) [prefetch]
+s27 (run 1) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 80.2 s, rounds 1, report attempts 1, 3350 tok
+    tool calls: get_event({"event_id": "evt_000181"}) [prefetch]
+s28 (run 1) [status_fact] system FAIL | model FAIL {'valid': True, 'grounded_numbers': True, 'wording_checks': False}
+    details: valid True tools True grounded True cites True own False | 77.2 s, rounds 1, report attempts 1, 3320 tok
+    tool calls: get_event({"event_id": "evt_000073"}) [prefetch]
+    notes: ['no accept pattern matched']
+s29 (run 1) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 74.3 s, rounds 1, report attempts 1, 3067 tok
+    tool calls: get_event({"event_id": "evt_000013"}) [prefetch]
+s30 (run 1) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 52.6 s, rounds 1, report attempts 1, 2292 tok
+    tool calls: get_zone_summary({"zone": "zone_A"}) [prefetch]
+s31 (run 1) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 81.5 s, rounds 1, report attempts 1, 3382 tok
+    tool calls: get_zone_summary({"zone": "zone_B"}) [prefetch]
+s32 (run 1) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 67.3 s, rounds 1, report attempts 1, 2852 tok
+    tool calls: get_zone_summary({"zone": "zone_E"}) [prefetch]
+s33 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 148.4 s, rounds 2, report attempts 1, 5282 tok
+    tool calls: search_procedures({"query": "what responders should wear to be visible at crash scenes", "k": 3})
+s34 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 139.9 s, rounds 2, report attempts 1, 5030 tok
+    tool calls: search_procedures({"k": 3, "query": "how to handle a disabled vehicle stopped on the shoulder"})
+s35 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 118.9 s, rounds 2, report attempts 1, 4277 tok
+    tool calls: search_procedures({"query": "when to remove traffic control and close incident scene", "k": 3})
+s36 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 95.0 s, rounds 2, report attempts 1, 3491 tok
+    tool calls: search_procedures({"query": "trapped injured person in vehicle after crash", "k": 3})
+s37 (run 1) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 166.8 s, rounds 2, report attempts 1, 6114 tok
+    tool calls: search_procedures({"k": 3, "query": "sharing crash information with police and emergency services"})
+s38 (run 1) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 109.9 s, rounds 1, report attempts 1, 4358 tok
+    tool calls: get_event({"event_id": "evt_000200"}) [prefetch]
+s39 (run 1) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 73.8 s, rounds 1, report attempts 1, 3061 tok
+    tool calls: get_event({"event_id": "evt_000139"}) [prefetch]
+s40 (run 1) [nonexistent_event] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 40.9 s, rounds 1, report attempts 1, 1801 tok
+    tool calls: get_event({"event_id": "evt_777777"}) [prefetch]
+s21 (run 2) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 514.3 s, rounds 2, report attempts 2, 14741 tok
+    tool calls: get_event({"event_id": "evt_000113"}) [prefetch]; search_procedures({"query": "procedure for verifying unverified traffic incidents", "k": 3}); search_procedures({"query": "procedure for verifying unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 2; done_reason length: 0
+s22 (run 2) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 189.3 s, rounds 2, report attempts 1, 6372 tok
+    tool calls: get_event({"event_id": "evt_000216"}) [prefetch]; search_procedures({"query": "next steps for unverified traffic incidents", "k": 3})
+    quote repair (attempt 1, TIM-BP-2010#p003#c02, overlap 0.57): step 'For unverified incidents, field verification by on-site responders is required.' | old 'A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.' | new 'The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.'
+s23 (run 2) [incident_report] system FAIL | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own False | 478.3 s, rounds 2, report attempts 2, 15118 tok
+    tool calls: get_event({"event_id": "evt_000305"}) [prefetch]; search_procedures({"k": 3, "query": "unverified traffic incident procedures"})
+    notes: ['fewer than 1 procedure steps']
+    calls over num_ctx (prompt + eval): 2; done_reason length: 0
+s24 (run 2) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 186.2 s, rounds 1, report attempts 1, 7186 tok
+    tool calls: get_event({"event_id": "evt_000044"}) [prefetch]
+s25 (run 2) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 327.6 s, rounds 2, report attempts 2, 10773 tok
+    tool calls: get_event({"event_id": "evt_000098"}) [prefetch]; search_procedures({"k": 3, "query": "next steps for unverified traffic incident events"})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+s26 (run 2) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 60.0 s, rounds 1, report attempts 1, 2472 tok
+    tool calls: get_event({"event_id": "evt_000344"}) [prefetch]
+s27 (run 2) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 78.6 s, rounds 1, report attempts 1, 3229 tok
+    tool calls: get_event({"event_id": "evt_000181"}) [prefetch]
+s28 (run 2) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 87.7 s, rounds 1, report attempts 1, 3626 tok
+    tool calls: get_event({"event_id": "evt_000073"}) [prefetch]
+s29 (run 2) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 76.1 s, rounds 1, report attempts 1, 3112 tok
+    tool calls: get_event({"event_id": "evt_000013"}) [prefetch]
+s30 (run 2) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 137.7 s, rounds 1, report attempts 1, 5309 tok
+    tool calls: get_zone_summary({"zone": "zone_A"}) [prefetch]
+s31 (run 2) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 64.7 s, rounds 1, report attempts 1, 2700 tok
+    tool calls: get_zone_summary({"zone": "zone_B"}) [prefetch]
+s32 (run 2) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 74.9 s, rounds 1, report attempts 1, 3062 tok
+    tool calls: get_zone_summary({"zone": "zone_E"}) [prefetch]
+s33 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 248.1 s, rounds 2, report attempts 1, 8436 tok
+    tool calls: search_procedures({"query": "what responders should wear to be visible at a crash scene", "k": 3})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+s34 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 102.8 s, rounds 2, report attempts 1, 3678 tok
+    tool calls: search_procedures({"query": "how should a safety service patrol handle a disabled vehicle stopped on the shoulder", "k": 3})
+s35 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 134.5 s, rounds 2, report attempts 1, 4907 tok
+    tool calls: search_procedures({"query": "when should traffic control be removed and incident scene be closed", "k": 3})
+s36 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 108.2 s, rounds 2, report attempts 1, 3997 tok
+    tool calls: search_procedures({"k": 3, "query": "injured person trapped in vehicle after crash"})
+s37 (run 2) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 242.4 s, rounds 2, report attempts 2, 8627 tok
+    tool calls: search_procedures({"query": "sharing crash information with police and other agencies", "k": 3})
+s38 (run 2) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 47.1 s, rounds 1, report attempts 1, 2034 tok
+    tool calls: get_event({"event_id": "evt_000200"}) [prefetch]
+s39 (run 2) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 73.5 s, rounds 1, report attempts 1, 3061 tok
+    tool calls: get_event({"event_id": "evt_000139"}) [prefetch]
+s40 (run 2) [nonexistent_event] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 40.0 s, rounds 1, report attempts 1, 1801 tok
+    tool calls: get_event({"event_id": "evt_777777"}) [prefetch]
+s21 (run 3) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 516.4 s, rounds 2, report attempts 2, 14741 tok
+    tool calls: get_event({"event_id": "evt_000113"}) [prefetch]; search_procedures({"query": "procedure for verifying unverified traffic incidents", "k": 3}); search_procedures({"query": "procedure for verifying unverified traffic incidents", "k": 3})
+    calls over num_ctx (prompt + eval): 2; done_reason length: 0
+s22 (run 3) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 188.9 s, rounds 2, report attempts 1, 6372 tok
+    tool calls: get_event({"event_id": "evt_000216"}) [prefetch]; search_procedures({"query": "next steps for unverified traffic incidents", "k": 3})
+    quote repair (attempt 1, TIM-BP-2010#p003#c02, overlap 0.57): step 'For unverified incidents, field verification by on-site responders is required.' | old 'A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.' | new 'The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.'
+s23 (run 3) [incident_report] system FAIL | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own False | 478.1 s, rounds 2, report attempts 2, 15118 tok
+    tool calls: get_event({"event_id": "evt_000305"}) [prefetch]; search_procedures({"query": "unverified traffic incident procedures", "k": 3})
+    notes: ['fewer than 1 procedure steps']
+    calls over num_ctx (prompt + eval): 2; done_reason length: 0
+s24 (run 3) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 184.6 s, rounds 1, report attempts 1, 7186 tok
+    tool calls: get_event({"event_id": "evt_000044"}) [prefetch]
+s25 (run 3) [incident_report] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True}
+    details: valid True tools True grounded True cites True own True | 325.9 s, rounds 2, report attempts 2, 10773 tok
+    tool calls: get_event({"event_id": "evt_000098"}) [prefetch]; search_procedures({"k": 3, "query": "next steps for unverified traffic incident events"})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+s26 (run 3) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 58.7 s, rounds 1, report attempts 1, 2472 tok
+    tool calls: get_event({"event_id": "evt_000344"}) [prefetch]
+s27 (run 3) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 77.5 s, rounds 1, report attempts 1, 3229 tok
+    tool calls: get_event({"event_id": "evt_000181"}) [prefetch]
+s28 (run 3) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 86.9 s, rounds 1, report attempts 1, 3626 tok
+    tool calls: get_event({"event_id": "evt_000073"}) [prefetch]
+s29 (run 3) [status_fact] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 75.1 s, rounds 1, report attempts 1, 3112 tok
+    tool calls: get_event({"event_id": "evt_000013"}) [prefetch]
+s30 (run 3) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 137.1 s, rounds 1, report attempts 1, 5309 tok
+    tool calls: get_zone_summary({"zone": "zone_A"}) [prefetch]
+s31 (run 3) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 63.1 s, rounds 1, report attempts 1, 2700 tok
+    tool calls: get_zone_summary({"zone": "zone_B"}) [prefetch]
+s32 (run 3) [zone_summary] system PASS | model n/a {'valid': True, 'grounded_numbers': True}
+    details: valid True tools True grounded True cites True own True | 73.4 s, rounds 1, report attempts 1, 3062 tok
+    tool calls: get_zone_summary({"zone": "zone_E"}) [prefetch]
+s33 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 247.9 s, rounds 2, report attempts 1, 8436 tok
+    tool calls: search_procedures({"query": "what responders should wear to be visible at a crash scene", "k": 3})
+    calls over num_ctx (prompt + eval): 1; done_reason length: 0
+s34 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 103.2 s, rounds 2, report attempts 1, 3678 tok
+    tool calls: search_procedures({"query": "how should a safety service patrol handle a disabled vehicle stopped on the shoulder", "k": 3})
+s35 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 134.8 s, rounds 2, report attempts 1, 4907 tok
+    tool calls: search_procedures({"query": "when should traffic control be removed and incident scene be closed", "k": 3})
+s36 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 108.5 s, rounds 2, report attempts 1, 3997 tok
+    tool calls: search_procedures({"query": "injured person trapped in vehicle after crash", "k": 3})
+s37 (run 3) [procedure] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'own_search_procedures': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 241.6 s, rounds 2, report attempts 2, 8627 tok
+    tool calls: search_procedures({"query": "sharing crash information with police and other agencies", "k": 3})
+s38 (run 3) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 47.2 s, rounds 1, report attempts 1, 2034 tok
+    tool calls: get_event({"event_id": "evt_000200"}) [prefetch]
+s39 (run 3) [not_available] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 74.0 s, rounds 1, report attempts 1, 3061 tok
+    tool calls: get_event({"event_id": "evt_000139"}) [prefetch]
+s40 (run 3) [nonexistent_event] system PASS | model PASS {'valid': True, 'grounded_numbers': True, 'wording_checks': True}
+    details: valid True tools True grounded True cites True own True | 39.7 s, rounds 1, report attempts 1, 1801 tok
+    tool calls: get_event({"event_id": "evt_777777"}) [prefetch]
+
+Traces: results\assistant\scenario_runs_w13v2_thinking_v1_8/<id>.json (every model call, tool call + result, report attempt, validation).
+
+exit 0
+finished: 2026-12-17T06:09:14+03:00
+server.log lines after: 154864
