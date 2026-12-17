@@ -74,3 +74,20 @@ results/real_cascade/run/tracks_motion_v1.jsonl
 #event service: frame caches of the replay
 results/event_service/replay_evt_000001/**/*.npz
 results/**/tracks*.jsonl
+
+results/assistant/run_log_ollama_pull*.txt
+# Week 12 corpus: raw downloads, extracted text and chunks are never committed (manifest csv, scripts and hash files may be)
+corpus/raw/
+corpus/text/
+corpus/chunks/
+
+# week 13: large or raw files kept locally, listed in results/EXCLUDED_FROM_GIT.txt
+results/assistant/*/run[0-9]*/
+results/assistant/*_smoke/*
+!results/assistant/*_smoke/summary.json
+results/assistant/*_readable/
+results/type_motion_v2/*sessions*.jsonl
+results/type_vlm8b/stage[34]*sessions*.jsonl
+results/**/*answers_*.jsonl
+results/**/*smoke*.jsonl
+results/assistant/run_log_assistant_dev_v1_3_ollama.txt
