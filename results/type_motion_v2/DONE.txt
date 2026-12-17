@@ -1,0 +1,7 @@
+TYPE OPTION 4 v2 DONE (run_type_motion_v2_and_cot.ps1)
+start: 2026-11-28T22:08:43Z
+end: 2026-11-29T00:31:07Z
+exit code e1_track: 0
+exit code e1_score: 0
+result: exit 0
+report: results\type_motion_v2\report.txt (exists: True)

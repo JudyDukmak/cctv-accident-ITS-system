@@ -1,0 +1,1235 @@
+{
+ "plan_sha256": "b0b169df88253789ec256f5b741c870dccd6381eb4bbfe344f8f623c39729133",
+ "results": {
+  "f02": {
+   "motion_v2": {
+    "n": 1456,
+    "accuracy": 0.4010989010989011,
+    "macro_accuracy": 0.3048267299197893,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.12077294685990338,
+     "rear-end": 0.7678916827852998,
+     "t-bone": 0.3850574712643678,
+     "sideswipe": 0.23154362416107382,
+     "single": 0.018867924528301886
+    },
+    "n_per_type": {
+     "head-on": 414,
+     "rear-end": 517,
+     "t-bone": 174,
+     "sideswipe": 298,
+     "single": 53
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      50,
+      276,
+      41,
+      45,
+      2,
+      0
+     ],
+     [
+      5,
+      397,
+      51,
+      46,
+      18,
+      0
+     ],
+     [
+      10,
+      77,
+      67,
+      17,
+      3,
+      0
+     ],
+     [
+      0,
+      175,
+      38,
+      69,
+      16,
+      0
+     ],
+     [
+      0,
+      42,
+      5,
+      5,
+      1,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 9,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.18058019408391865,
+      0.45076921910418916
+     ],
+     "mean": 0.33078372404228257
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 1456,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.28343382454384797,
+      0.3260846814147984
+     ],
+     "mean": 0.30493545994049986
+    },
+    "success": false,
+    "answer_distribution": {
+     "head-on": 65,
+     "rear-end": 967,
+     "t-bone": 202,
+     "sideswipe": 182,
+     "single": 40
+    },
+    "macro_two_vehicle_types": 0.3763164312676612
+   },
+   "motion_v1_oracle": {
+    "n": 1456,
+    "accuracy": 0.7218406593406593,
+    "macro_accuracy": 0.7578859179880459,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.46859903381642515,
+     "rear-end": 0.9980657640232108,
+     "t-bone": 0.8563218390804598,
+     "sideswipe": 0.4664429530201342,
+     "single": 1.0
+    },
+    "n_per_type": {
+     "head-on": 414,
+     "rear-end": 517,
+     "t-bone": 174,
+     "sideswipe": 298,
+     "single": 53
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      194,
+      207,
+      13,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      516,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      7,
+      8,
+      149,
+      10,
+      0,
+      0
+     ],
+     [
+      1,
+      117,
+      41,
+      139,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      53,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 9,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.5657526232724287,
+      0.9432132166705043
+     ],
+     "mean": 0.7439215647567315
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 1456,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.7405629667591015,
+      0.7763407943872366
+     ],
+     "mean": 0.7580987649840376
+    },
+    "success": true,
+    "answer_distribution": {
+     "head-on": 202,
+     "rear-end": 848,
+     "t-bone": 204,
+     "sideswipe": 149,
+     "single": 53
+    },
+    "macro_two_vehicle_types": 0.6973573974850574
+   },
+   "majority_scenario_folds": {
+    "n": 1456,
+    "accuracy": 0.3550824175824176,
+    "macro_accuracy": 0.2,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.0,
+     "rear-end": 1.0,
+     "t-bone": 0.0,
+     "sideswipe": 0.0,
+     "single": 0.0
+    },
+    "n_per_type": {
+     "head-on": 414,
+     "rear-end": 517,
+     "t-bone": 174,
+     "sideswipe": 298,
+     "single": 53
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      0,
+      414,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      517,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      174,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      298,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      53,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 9,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.0,
+      0.3333333333333333
+     ],
+     "mean": 0.21872500000000003
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 1456,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.2,
+      0.2
+     ],
+     "mean": 0.20000000000000004
+    },
+    "success": false,
+    "answer_distribution": {
+     "head-on": 0,
+     "rear-end": 1456,
+     "t-bone": 0,
+     "sideswipe": 0,
+     "single": 0
+    },
+    "macro_two_vehicle_types": 0.25
+   }
+  },
+  "f02_split_t_star_inside": {
+   "False": {
+    "motion_v2": {
+     "n": 280,
+     "accuracy": 0.3678571428571429,
+     "macro_accuracy": 0.22627366489117642,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.06451612903225806,
+      "rear-end": 0.5850340136054422,
+      "t-bone": 0.3,
+      "sideswipe": 0.18181818181818182,
+      "single": 0.0
+     },
+     "n_per_type": {
+      "head-on": 62,
+      "rear-end": 147,
+      "t-bone": 10,
+      "sideswipe": 55,
+      "single": 6
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       4,
+       39,
+       6,
+       12,
+       1,
+       0
+      ],
+      [
+       4,
+       86,
+       30,
+       20,
+       7,
+       0
+      ],
+      [
+       0,
+       6,
+       3,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       40,
+       4,
+       10,
+       1,
+       0
+      ],
+      [
+       0,
+       3,
+       2,
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "motion_v1_oracle": {
+     "n": 280,
+     "accuracy": 0.8535714285714285,
+     "macro_accuracy": 0.7715542521994135,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.9032258064516129,
+      "rear-end": 1.0,
+      "t-bone": 0.5,
+      "sideswipe": 0.45454545454545453,
+      "single": 1.0
+     },
+     "n_per_type": {
+      "head-on": 62,
+      "rear-end": 147,
+      "t-bone": 10,
+      "sideswipe": 55,
+      "single": 6
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       56,
+       5,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       147,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4,
+       5,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       20,
+       10,
+       25,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       6,
+       0
+      ]
+     ]
+    },
+    "majority_scenario_folds": {
+     "n": 280,
+     "accuracy": 0.525,
+     "macro_accuracy": 0.2,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 1.0,
+      "t-bone": 0.0,
+      "sideswipe": 0.0,
+      "single": 0.0
+     },
+     "n_per_type": {
+      "head-on": 62,
+      "rear-end": 147,
+      "t-bone": 10,
+      "sideswipe": 55,
+      "single": 6
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       62,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       147,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       10,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       55,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "True": {
+    "motion_v2": {
+     "n": 1176,
+     "accuracy": 0.40901360544217685,
+     "macro_accuracy": 0.3251082421631058,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.13068181818181818,
+      "rear-end": 0.8405405405405405,
+      "t-bone": 0.3902439024390244,
+      "sideswipe": 0.24279835390946503,
+      "single": 0.02127659574468085
+     },
+     "n_per_type": {
+      "head-on": 352,
+      "rear-end": 370,
+      "t-bone": 164,
+      "sideswipe": 243,
+      "single": 47
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       46,
+       237,
+       35,
+       33,
+       1,
+       0
+      ],
+      [
+       1,
+       311,
+       21,
+       26,
+       11,
+       0
+      ],
+      [
+       10,
+       71,
+       64,
+       17,
+       2,
+       0
+      ],
+      [
+       0,
+       135,
+       34,
+       59,
+       15,
+       0
+      ],
+      [
+       0,
+       39,
+       3,
+       4,
+       1,
+       0
+      ]
+     ]
+    },
+    "motion_v1_oracle": {
+     "n": 1176,
+     "accuracy": 0.6904761904761905,
+     "macro_accuracy": 0.7473054669599385,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.39204545454545453,
+      "rear-end": 0.9972972972972973,
+      "t-bone": 0.8780487804878049,
+      "sideswipe": 0.4691358024691358,
+      "single": 1.0
+     },
+     "n_per_type": {
+      "head-on": 352,
+      "rear-end": 370,
+      "t-bone": 164,
+      "sideswipe": 243,
+      "single": 47
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       138,
+       202,
+       12,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       369,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       7,
+       4,
+       144,
+       9,
+       0,
+       0
+      ],
+      [
+       1,
+       97,
+       31,
+       114,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       47,
+       0
+      ]
+     ]
+    },
+    "majority_scenario_folds": {
+     "n": 1176,
+     "accuracy": 0.31462585034013607,
+     "macro_accuracy": 0.2,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 1.0,
+      "t-bone": 0.0,
+      "sideswipe": 0.0,
+      "single": 0.0
+     },
+     "n_per_type": {
+      "head-on": 352,
+      "rear-end": 370,
+      "t-bone": 164,
+      "sideswipe": 243,
+      "single": 47
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       352,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       370,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       164,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       243,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       47,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "f0": {
+   "motion_v2": {
+    "n": 770,
+    "accuracy": 0.37012987012987014,
+    "macro_accuracy": 0.2925972653966381,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.1782178217821782,
+     "rear-end": 0.7061224489795919,
+     "t-bone": 0.3511450381679389,
+     "sideswipe": 0.20863309352517986,
+     "single": 0.018867924528301886
+    },
+    "n_per_type": {
+     "head-on": 202,
+     "rear-end": 245,
+     "t-bone": 131,
+     "sideswipe": 139,
+     "single": 53
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      36,
+      120,
+      21,
+      23,
+      2,
+      0
+     ],
+     [
+      2,
+      173,
+      36,
+      32,
+      2,
+      0
+     ],
+     [
+      7,
+      61,
+      46,
+      14,
+      3,
+      0
+     ],
+     [
+      0,
+      91,
+      17,
+      29,
+      2,
+      0
+     ],
+     [
+      0,
+      42,
+      5,
+      5,
+      1,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 5,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.1352396132785533,
+      0.4573777712523859
+     ],
+     "mean": 0.2960602898143366
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 770,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.26560756106807104,
+      0.32093325881324963
+     ],
+     "mean": 0.29241998521239837
+    },
+    "success": false,
+    "answer_distribution": {
+     "head-on": 45,
+     "rear-end": 487,
+     "t-bone": 125,
+     "sideswipe": 103,
+     "single": 10
+    },
+    "macro_two_vehicle_types": 0.3610296006137222
+   },
+   "motion_v1_oracle": {
+    "n": 770,
+    "accuracy": 0.8480519480519481,
+    "macro_accuracy": 0.8359067896465081,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.9356435643564357,
+     "rear-end": 1.0,
+     "t-bone": 0.8625954198473282,
+     "sideswipe": 0.381294964028777,
+     "single": 1.0
+    },
+    "n_per_type": {
+     "head-on": 202,
+     "rear-end": 245,
+     "t-bone": 131,
+     "sideswipe": 139,
+     "single": 53
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      189,
+      8,
+      5,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      245,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      8,
+      113,
+      10,
+      0,
+      0
+     ],
+     [
+      1,
+      44,
+      41,
+      53,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      53,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 5,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.6906474820143885,
+      0.9785478547854786
+     ],
+     "mean": 0.8385876180576208
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 770,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.814572667299938,
+      0.8583566967941672
+     ],
+     "mean": 0.83595820511234
+    },
+    "success": true,
+    "answer_distribution": {
+     "head-on": 190,
+     "rear-end": 305,
+     "t-bone": 159,
+     "sideswipe": 63,
+     "single": 53
+    },
+    "macro_two_vehicle_types": 0.7948834870581352
+   },
+   "majority_scenario_folds": {
+    "n": 770,
+    "accuracy": 0.3181818181818182,
+    "macro_accuracy": 0.2,
+    "n_types_in_macro": 5,
+    "recall": {
+     "head-on": 0.0,
+     "rear-end": 1.0,
+     "t-bone": 0.0,
+     "sideswipe": 0.0,
+     "single": 0.0
+    },
+    "n_per_type": {
+     "head-on": 202,
+     "rear-end": 245,
+     "t-bone": 131,
+     "sideswipe": 139,
+     "single": 53
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      0,
+      202,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      245,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      131,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      139,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      53,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 5,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.0,
+      0.5
+     ],
+     "mean": 0.20495
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 770,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.2,
+      0.2
+     ],
+     "mean": 0.20000000000000004
+    },
+    "success": false,
+    "answer_distribution": {
+     "head-on": 0,
+     "rear-end": 770,
+     "t-bone": 0,
+     "sideswipe": 0,
+     "single": 0
+    },
+    "macro_two_vehicle_types": 0.25
+   }
+  },
+  "f2": {
+   "motion_v2": {
+    "n": 686,
+    "accuracy": 0.4358600583090379,
+    "macro_accuracy": 0.40737789192026086,
+    "n_types_in_macro": 4,
+    "recall": {
+     "head-on": 0.0660377358490566,
+     "rear-end": 0.8235294117647058,
+     "t-bone": 0.4883720930232558,
+     "sideswipe": 0.25157232704402516
+    },
+    "n_per_type": {
+     "head-on": 212,
+     "rear-end": 272,
+     "t-bone": 43,
+     "sideswipe": 159
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      14,
+      156,
+      20,
+      22,
+      0,
+      0
+     ],
+     [
+      3,
+      224,
+      15,
+      14,
+      16,
+      0
+     ],
+     [
+      3,
+      16,
+      21,
+      3,
+      0,
+      0
+     ],
+     [
+      0,
+      84,
+      21,
+      40,
+      14,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 4,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.15880503144654087,
+      0.6559507523939808
+     ],
+     "mean": 0.4073226290699108
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 686,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.3619964171212938,
+      0.4509089927904257
+     ],
+     "mean": 0.4069130546837056
+    },
+    "success": false,
+    "answer_distribution": {
+     "head-on": 20,
+     "rear-end": 480,
+     "t-bone": 77,
+     "sideswipe": 79,
+     "single": 30
+    },
+    "macro_two_vehicle_types": 0.40737789192026086
+   },
+   "motion_v1_oracle": {
+    "n": 686,
+    "accuracy": 0.5801749271137027,
+    "macro_accuracy": 0.5994995601355944,
+    "n_types_in_macro": 4,
+    "recall": {
+     "head-on": 0.02358490566037736,
+     "rear-end": 0.9963235294117647,
+     "t-bone": 0.8372093023255814,
+     "sideswipe": 0.5408805031446541
+    },
+    "n_per_type": {
+     "head-on": 212,
+     "rear-end": 272,
+     "t-bone": 43,
+     "sideswipe": 159
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      5,
+      199,
+      8,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      271,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      7,
+      0,
+      36,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      73,
+      0,
+      86,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 4,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.28223270440251574,
+      0.916766415868673
+     ],
+     "mean": 0.5992868107939571
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 686,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.563969762876215,
+      0.6315825180765099
+     ],
+     "mean": 0.5989452299520178
+    },
+    "success": true,
+    "answer_distribution": {
+     "head-on": 12,
+     "rear-end": 543,
+     "t-bone": 45,
+     "sideswipe": 86,
+     "single": 0
+    },
+    "macro_two_vehicle_types": 0.5994995601355944
+   },
+   "majority_scenario_folds": {
+    "n": 686,
+    "accuracy": 0.3965014577259475,
+    "macro_accuracy": 0.25,
+    "n_types_in_macro": 4,
+    "recall": {
+     "head-on": 0.0,
+     "rear-end": 1.0,
+     "t-bone": 0.0,
+     "sideswipe": 0.0
+    },
+    "n_per_type": {
+     "head-on": 212,
+     "rear-end": 272,
+     "t-bone": 43,
+     "sideswipe": 159
+    },
+    "n_invalid": 0,
+    "confusion": [
+     [
+      0,
+      212,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      272,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      43,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      159,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "bootstrap_scenario": {
+     "unit": "scenario",
+     "n_units": 4,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.0,
+      0.5
+     ],
+     "mean": 0.2499583333333333
+    },
+    "bootstrap_clip": {
+     "unit": "clip",
+     "n_units": 686,
+     "n": 2000,
+     "seed": 0,
+     "ci95": [
+      0.25,
+      0.25
+     ],
+     "mean": 0.25
+    },
+    "success": false,
+    "answer_distribution": {
+     "head-on": 0,
+     "rear-end": 686,
+     "t-bone": 0,
+     "sideswipe": 0,
+     "single": 0
+    },
+    "macro_two_vehicle_types": 0.25
+   }
+  }
+ }
+}
