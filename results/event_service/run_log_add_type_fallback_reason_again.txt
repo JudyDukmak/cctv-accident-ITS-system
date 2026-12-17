@@ -1,0 +1,4 @@
+﻿command: .venv-event-service\Scripts\python.exe scripts\add_type_fallback_reason.py (second run: must refuse)
+started: 2026-12-07T13:16:41.8659292+03:00
+REFUSED: results\event_service\fallback_reason_hashes.csv exists (already applied); nothing written
+exit: 2

@@ -31,8 +31,17 @@ def test_raw_event_rebuilds_the_400_stored_events_exactly():
     conf = B.by_path(pd.read_csv(B.CONF, usecols=["rgb_path", "confidence"]), "rgb_path", "clip_predictions")
     lines = JSONL.read_text(encoding="utf-8").splitlines()
     assert len(lines) == len(order) == 400
+    n_fallback = 0
     for i, (clip, line) in enumerate(zip(order, lines), start=1):
         cam, zone = assign(clip)
         raw = B.raw_event(f"evt_{i:06d}", clip, pred.loc[clip], typ.loc[clip], float(conf.loc[clip, "confidence"]),
                           cam, zone)
-        assert Event.model_validate(raw).model_dump(mode="json") == json.loads(line), clip
+        built = Event.model_validate(raw).model_dump(mode="json")
+        # Week 12 step 2: raw_event adds evidence.type_fallback_reason, which the Week 11 jsonl predates; everything
+        # else must be exactly the jsonl line, and the new key must be the csv's reason (None if observed)
+        reason = built["evidence"].pop("type_fallback_reason")
+        assert built == json.loads(line), clip
+        fb = str(typ.loc[clip, "fallback"]) == "True"
+        assert reason == (typ.loc[clip, "fallback_reason"] if fb else None), clip
+        n_fallback += reason is not None
+    assert n_fallback == 155
