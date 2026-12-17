@@ -1,0 +1,112 @@
+TYPE MODEL, OPTION 1 (ZERO-SHOT QWEN3-VL-8B): STAGE 4a REPORT, VIEW ONLY (FULL FRAME vs STAGE 3 CROP)
+Synthetic only (755 fold-1 window-A clips); no real file. As STAGE4_PLAN.txt (sha256 d27e75056819bae4576b223d4c6cf6efeeecda539d18c964da5ee5fc0d3f3807); PROMPT_COT.txt sha256 85f87cfea6c1aee22b3eabf6373255ae114e8b27173eb7632e288de333b3af5d; PLAN.txt sha256 d00eb03c32c0e2d200c3e81637c274840d8517a3620a9f360ecde0ae112deff6; PROMPT.txt sha256 a85361c1b94c6773d9f797de809ca7d90321f755150c723ef66bdee35c5aa552. Same model and loading as stage 3 (AMENDMENT_1; AMENDMENT_2 step 2). Earlier files and results unchanged; nothing committed.
+
+Run 4a changes only the view: the full 1920 x 1080 frame resized to 512 x 288 (aspect kept; grid [8, 18, 32]) instead of the 448 x 448 crop. PROMPT.txt unchanged (its sentence 'cropped around the area of the collision' is not true for the full frame; kept because only the view changes), scene 'not given'. Scoring exactly as stage 3; q from this run.
+
+1. RUN
+  smoke clip #26: argmax t-bone; 5.37 s; peak 5.80 GB
+  smoke clip #355: argmax t-bone; 4.33 s; peak 5.80 GB
+  smoke clip #384: argmax t-bone; 4.09 s; peak 5.80 GB
+  smoke clip #568: argmax t-bone; 4.22 s; peak 5.80 GB
+  smoke clip #716: argmax t-bone; 4.03 s; peak 5.80 GB
+  session 2026-11-27T21:39:58Z -> 2026-11-27T22:33:31Z: 755 clips in 53.4 min (done before 0; total after 755); load 6.1 s, GPU after load 4.41 GB, 4-bit modules {'visual': 0, 'language_model': 252, 'other': 0}; power start 'BatteryStatus 2 (2 = on AC mains), charge 80%', end 'BatteryStatus 2 (2 = on AC mains), charge 80%'
+  per clip: scoring mean 3.48 s, frames mean 0.74 s, total mean 4.23 s; max peak GPU allocated 5.80 GB (reserved 6.77 GB); input tokens {1405: 596, 1406: 25, 1407: 15, 1408: 13, 1409: 11, 1410: 15, 1411: 20, 1412: 10, 1413: 50}
+  mass: min 0.9944, median 0.9988; max p per clip: mean 0.945, median 0.994, share above 0.9 0.841
+  same prediction as stage 3 on: uncalibrated 502 / 755, calibrated 396 / 755
+
+2. BIAS q (mean p over the 755 clips; no labels; 4a recorded in stage4a_q.json; not decided for the real run)
+  stage4a: head-on 6.976e-05; rear-end 0.07476; t-bone 0.9077; sideswipe 0.01361; single 0.003894
+  stage3: head-on 4.272e-05; rear-end 0.0664; t-bone 0.6548; sideswipe 0.2305; single 0.04829
+  mean p by true type (rows true; columns answer):
+    stage4a         head-on   rear-end     t-bone  sideswipe     single
+    head-on           0.000      0.061      0.893      0.035      0.012
+    rear-end          0.000      0.130      0.863      0.006      0.001
+    t-bone            0.000      0.010      0.984      0.006      0.001
+    sideswipe         0.000      0.072      0.909      0.015      0.004
+    single            0.000      0.017      0.972      0.001      0.010
+    stage3          head-on   rear-end     t-bone  sideswipe     single
+    head-on           0.000      0.014      0.852      0.081      0.053
+    rear-end          0.000      0.125      0.457      0.360      0.059
+    t-bone            0.000      0.006      0.854      0.123      0.018
+    sideswipe         0.000      0.110      0.528      0.333      0.029
+    single            0.000      0.031      0.463      0.149      0.357
+
+3. SCORE (755 clips)
+  stage4a_uncalibrated: accuracy 0.285; macro accuracy 0.224
+    per-type recall: head-on 0.000 (n=174); rear-end 0.108 (n=277); t-bone 1.000 (n=184); sideswipe 0.009 (n=107); single 0.000 (n=13)
+    answer distribution: head-on 0, rear-end 46, t-bone 702, sideswipe 6, single 1
+    confusion matrix (rows true, columns predicted; counts / row-normalised):
+                             head-on      rear-end        t-bone     sideswipe        single
+      true head-on          0 / 0.00     11 / 0.06    157 / 0.90      5 / 0.03      1 / 0.01
+      true rear-end         0 / 0.00     30 / 0.11    247 / 0.89      0 / 0.00      0 / 0.00
+      true t-bone           0 / 0.00      0 / 0.00    184 / 1.00      0 / 0.00      0 / 0.00
+      true sideswipe        0 / 0.00      5 / 0.05    101 / 0.94      1 / 0.01      0 / 0.00
+      true single           0 / 0.00      0 / 0.00     13 / 1.00      0 / 0.00      0 / 0.00
+  stage4a_calibrated: accuracy 0.253; macro accuracy 0.246
+    per-type recall: head-on 0.063 (n=174); rear-end 0.217 (n=277); t-bone 0.614 (n=184); sideswipe 0.028 (n=107); single 0.308 (n=13)
+    answer distribution: head-on 107, rear-end 80, t-bone 511, sideswipe 34, single 23
+    confusion matrix (rows true, columns predicted; counts / row-normalised):
+                             head-on      rear-end        t-bone     sideswipe        single
+      true head-on         11 / 0.06      6 / 0.03    134 / 0.77     14 / 0.08      9 / 0.05
+      true rear-end        22 / 0.08     60 / 0.22    181 / 0.65      8 / 0.03      6 / 0.02
+      true t-bone          61 / 0.33      0 / 0.00    113 / 0.61      9 / 0.05      1 / 0.01
+      true sideswipe       11 / 0.10     14 / 0.13     76 / 0.71      3 / 0.03      3 / 0.03
+      true single           2 / 0.15      0 / 0.00      7 / 0.54      0 / 0.00      4 / 0.31
+  stage3_uncalibrated: accuracy 0.303; macro accuracy 0.337
+    per-type recall: head-on 0.000 (n=174); rear-end 0.105 (n=277); t-bone 0.870 (n=184); sideswipe 0.327 (n=107); single 0.385 (n=13)
+    answer distribution: head-on 0, rear-end 40, t-bone 505, sideswipe 176, single 34
+    confusion matrix (rows true, columns predicted; counts / row-normalised):
+                             head-on      rear-end        t-bone     sideswipe        single
+      true head-on          0 / 0.00      2 / 0.01    151 / 0.87     14 / 0.08      7 / 0.04
+      true rear-end         0 / 0.00     29 / 0.10    126 / 0.45    105 / 0.38     17 / 0.06
+      true t-bone           0 / 0.00      1 / 0.01    160 / 0.87     20 / 0.11      3 / 0.02
+      true sideswipe        0 / 0.00      8 / 0.07     62 / 0.58     35 / 0.33      2 / 0.02
+      true single           0 / 0.00      0 / 0.00      6 / 0.46      2 / 0.15      5 / 0.38
+  stage3_calibrated: accuracy 0.330; macro accuracy 0.349
+    per-type recall: head-on 0.126 (n=174); rear-end 0.173 (n=277); t-bone 0.783 (n=184); sideswipe 0.280 (n=107); single 0.385 (n=13)
+    answer distribution: head-on 56, rear-end 77, t-bone 415, sideswipe 154, single 53
+    confusion matrix (rows true, columns predicted; counts / row-normalised):
+                             head-on      rear-end        t-bone     sideswipe        single
+      true head-on         22 / 0.13      2 / 0.01    127 / 0.73      9 / 0.05     14 / 0.08
+      true rear-end        22 / 0.08     48 / 0.17     95 / 0.34     91 / 0.33     21 / 0.08
+      true t-bone          10 / 0.05      2 / 0.01    144 / 0.78     22 / 0.12      6 / 0.03
+      true sideswipe        2 / 0.02     25 / 0.23     43 / 0.40     30 / 0.28      7 / 0.07
+      true single           0 / 0.00      0 / 0.00      6 / 0.46      2 / 0.15      5 / 0.38
+  files: stage4a_confusion_{uncalibrated,calibrated}_{counts,rownorm}.csv, stage4a_confusion.png (2 x 2: stage 3 crop top, 4a full frame bottom)
+
+  COMPARISON on the same 755 clips (scenario and clip 95% bootstrap intervals of macro accuracy; 2,000 draws, seed 0; q fixed in the bootstrap):
+    model                        accuracy   macro   scenario CI      clip CI          per-type recall head-on/rear-end/t-bone/sideswipe/single
+    stage4a_uncalibrated            0.285   0.224   [0.003, 0.500]   [0.216, 0.232]   0.000 / 0.108 / 1.000 / 0.009 / 0.000
+    stage4a_calibrated              0.253   0.246   [0.103, 0.415]   [0.190, 0.306]   0.063 / 0.217 / 0.614 / 0.028 / 0.308
+    stage3_uncalibrated             0.303   0.337   [0.144, 0.598]   [0.279, 0.396]   0.000 / 0.105 / 0.870 / 0.327 / 0.385
+    stage3_calibrated               0.330   0.349   [0.193, 0.531]   [0.291, 0.410]   0.126 / 0.173 / 0.783 / 0.280 / 0.385
+    majority_scenario_folds         0.367   0.200   [0.000, 0.500]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+    (majority_scenario_folds = the majority type of folds 0 and 2; a constant answer has macro accuracy 0.20.)
+
+4. SPLIT: true box vs the stage-2 crop (macro accuracy / accuracy; n)
+  fully inside (n 407): stage4a_uncalibrated 0.220 / 0.317; stage4a_calibrated 0.328 / 0.287; stage3_uncalibrated 0.281 / 0.322; stage3_calibrated 0.311 / 0.359; majority_scenario_folds 0.200 / 0.290
+    stage4a_uncalibrated recall: head-on 0.000 (n=116), rear-end 0.102 (n=118), t-bone 1.000 (n=117), sideswipe 0.000 (n=50), single 0.000 (n=6)
+    stage4a_calibrated recall: head-on 0.034 (n=116), rear-end 0.237 (n=118), t-bone 0.684 (n=117), sideswipe 0.020 (n=50), single 0.667 (n=6)
+    stage3_uncalibrated recall: head-on 0.000 (n=116), rear-end 0.102 (n=118), t-bone 0.915 (n=117), sideswipe 0.220 (n=50), single 0.167 (n=6)
+    stage3_calibrated recall: head-on 0.078 (n=116), rear-end 0.178 (n=118), t-bone 0.872 (n=117), sideswipe 0.260 (n=50), single 0.167 (n=6)
+  outside (n 186): stage4a_uncalibrated 0.224 / 0.371; stage4a_calibrated 0.167 / 0.242; stage3_uncalibrated 0.343 / 0.349; stage3_calibrated 0.339 / 0.333; majority_scenario_folds 0.200 / 0.366
+    stage4a_uncalibrated recall: head-on 0.000 (n=30), rear-end 0.118 (n=68), t-bone 1.000 (n=61), sideswipe 0.000 (n=22), single 0.000 (n=5)
+    stage4a_calibrated recall: head-on 0.167 (n=30), rear-end 0.132 (n=68), t-bone 0.492 (n=61), sideswipe 0.045 (n=22), single 0.000 (n=5)
+    stage3_uncalibrated recall: head-on 0.000 (n=30), rear-end 0.074 (n=68), t-bone 0.787 (n=61), sideswipe 0.455 (n=22), single 0.400 (n=5)
+    stage3_calibrated recall: head-on 0.133 (n=30), rear-end 0.147 (n=68), t-bone 0.607 (n=61), sideswipe 0.409 (n=22), single 0.400 (n=5)
+  partly inside (n 162): stage4a_uncalibrated 0.228 / 0.105; stage4a_calibrated 0.171 / 0.179; stage3_uncalibrated 0.473 / 0.204; stage3_calibrated 0.514 / 0.253; majority_scenario_folds 0.200 / 0.562
+    stage4a_uncalibrated recall: head-on 0.000 (n=28), rear-end 0.110 (n=91), t-bone 1.000 (n=6), sideswipe 0.029 (n=35), single 0.000 (n=2)
+    stage4a_calibrated recall: head-on 0.071 (n=28), rear-end 0.253 (n=91), t-bone 0.500 (n=6), sideswipe 0.029 (n=35), single 0.000 (n=2)
+    stage3_uncalibrated recall: head-on 0.000 (n=28), rear-end 0.132 (n=91), t-bone 0.833 (n=6), sideswipe 0.400 (n=35), single 1.000 (n=2)
+    stage3_calibrated recall: head-on 0.321 (n=28), rear-end 0.187 (n=91), t-bone 0.833 (n=6), sideswipe 0.229 (n=35), single 1.000 (n=2)
+  (types are unevenly represented within a split group; compare models within a group.)
+
+5. SUCCESS RULE (PLAN.txt): macro accuracy above 0.20 with the 95% scenario bootstrap interval excluding 0.20 (2,000 draws, seed 0); clip interval reported next to it
+  stage4a_uncalibrated: macro 0.224; scenario 95% [0.003, 0.500] (mean 0.228); clip 95% [0.216, 0.232]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage4a_calibrated: macro 0.246; scenario 95% [0.103, 0.415] (mean 0.250); clip 95% [0.190, 0.306]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage3_uncalibrated: macro 0.337; scenario 95% [0.144, 0.598] (mean 0.342); clip 95% [0.279, 0.396]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  stage3_calibrated: macro 0.349; scenario 95% [0.193, 0.531] (mean 0.353); clip 95% [0.291, 0.410]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  Accuracy vs macro accuracy: the benchmark scores type by accuracy, calibration aims at macro accuracy; both are reported; the choice for the real run is left to the supervisor.
+  Caveats (STAGE4_PLAN.txt, as stage 3): fold 1 has 5 scenarios, each one type, so the scenario interval is wide and the clip interval (clips treated as independent) too narrow; the fold-1 type mix (rear-end 277, t-bone 184, head-on 174, sideswipe 107, single 13) is not the real one; synthetic images differ from real ones; clip names contain the true type but the model never sees them. q is estimated on the same clips that are scored (no labels) and kept fixed in the bootstrap.
+
+6. FILES: STAGE4_PLAN.txt, STAGE4_SHA256.txt, stage4a_smoke.jsonl, stage4a_scores.jsonl, stage4a_sessions.jsonl, stage4a_q.json, stage4a_predictions.csv, stage4a_metrics.json, stage4a_confusion_*.csv/png, run_log_stage4*_*.txt; scripts type_vlm8b_stage4a_run.py, type_vlm8b_stage4_score.py.

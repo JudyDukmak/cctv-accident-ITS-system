@@ -1,0 +1,6 @@
+,pred head-on,pred rear-end,pred t-bone,pred sideswipe,pred single
+true head-on,11,6,134,14,9
+true rear-end,22,60,181,8,6
+true t-bone,61,0,113,9,1
+true sideswipe,11,14,76,3,3
+true single,2,0,7,0,4

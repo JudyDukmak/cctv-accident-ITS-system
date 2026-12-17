@@ -1,0 +1,73 @@
+{
+ "start": "2026-11-29T00:31:32Z",
+ "amendment_3_sha256": "a14e8dd6d72706eadbe7ad1ee020c19da2f2d15dfba6aa37d0092411ec6b2aea",
+ "tolerance": 0.05,
+ "pass": true,
+ "reason": "answers equal to stage 2 on 5/5 clips; scores within 0.05 of stage 3 on 5/5 clips (max difference 0.0000)",
+ "clips": [
+  {
+   "clip_index": 26,
+   "answer_equal": true,
+   "max_abs_diff": 0.0,
+   "scores_within_tol": true,
+   "peak_alloc_gb": 5.911872863769531,
+   "gen_s": 5.61154329997953
+  },
+  {
+   "clip_index": 355,
+   "answer_equal": true,
+   "max_abs_diff": 0.0,
+   "scores_within_tol": true,
+   "peak_alloc_gb": 5.912559986114502,
+   "gen_s": 4.461700899992138
+  },
+  {
+   "clip_index": 384,
+   "answer_equal": true,
+   "max_abs_diff": 0.0,
+   "scores_within_tol": true,
+   "peak_alloc_gb": 5.911872863769531,
+   "gen_s": 4.2819490999681875
+  },
+  {
+   "clip_index": 568,
+   "answer_equal": true,
+   "max_abs_diff": 0.0,
+   "scores_within_tol": true,
+   "peak_alloc_gb": 5.911872863769531,
+   "gen_s": 4.400593200000003
+  },
+  {
+   "clip_index": 716,
+   "answer_equal": true,
+   "max_abs_diff": 0.0,
+   "scores_within_tol": true,
+   "peak_alloc_gb": 5.911872863769531,
+   "gen_s": 4.376164499961305
+  }
+ ],
+ "power_start": "BatteryStatus 2 (2 = on AC mains), charge 80%",
+ "load_s": 9.750908851623535,
+ "mem_after_load_alloc_gb": 4.411757469177246,
+ "linear4bit_modules": {
+  "visual": 0,
+  "language_model": 252,
+  "other": 0
+ },
+ "mem_after_cpu_head_alloc_gb": 4.411757469177246,
+ "lm_head_amendment_3": {
+  "stored_key": "lm_head.weight",
+  "shape": [
+   151936,
+   4096
+  ],
+  "dtype": "torch.bfloat16",
+  "device": "cpu",
+  "hook_removed": "AlignDevicesHook"
+ },
+ "head_calls": {
+  "calls": 75,
+  "positions": 125
+ },
+ "end": "2026-11-29T00:32:27Z"
+}

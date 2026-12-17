@@ -1,0 +1,69 @@
+command: PYTORCH_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 .venv-vlm/Scripts/python.exe type_vlm8b_stage4b_run.py --smoke --smoke-out stage4b_smoke_retry1.jsonl
+start: 2026-11-27T21:37:57Z
+W1128 00:38:01.209000 22940 .venv-vlm\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+2026-11-27T21:38:01Z 4b: 0 clips already done, 5 to do
+C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\modeling_utils.py:5148: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:39.)
+  _ = torch.empty(int(byte_count // 2), dtype=torch.float16, device=device, requires_grad=False)
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   3%|▎         | 21/750 [00:00<00:03, 194.16it/s]Loading weights:   5%|▌         | 41/750 [00:00<00:04, 173.68it/s]Loading weights:   8%|▊         | 59/750 [00:00<00:04, 159.55it/s]Loading weights:  11%|█         | 79/750 [00:00<00:04, 155.46it/s]Loading weights:  13%|█▎        | 100/750 [00:00<00:03, 171.29it/s]Loading weights:  16%|█▌        | 118/750 [00:00<00:03, 165.20it/s]Loading weights:  18%|█▊        | 135/750 [00:00<00:03, 156.33it/s]Loading weights:  20%|██        | 153/750 [00:00<00:03, 161.40it/s]Loading weights:  23%|██▎       | 170/750 [00:01<00:03, 155.46it/s]Loading weights:  25%|██▍       | 186/750 [00:01<00:03, 148.47it/s]Loading weights:  28%|██▊       | 207/750 [00:01<00:03, 164.51it/s]Loading weights:  30%|██▉       | 224/750 [00:01<00:03, 157.76it/s]Loading weights:  32%|███▏      | 241/750 [00:01<00:03, 157.31it/s]Loading weights:  35%|███▍      | 260/750 [00:01<00:02, 166.33it/s]Loading weights:  37%|███▋      | 277/750 [00:01<00:02, 159.62it/s]Loading weights:  40%|███▉      | 298/750 [00:01<00:02, 173.43it/s]Loading weights:  42%|████▏     | 316/750 [00:01<00:02, 166.76it/s]Loading weights:  44%|████▍     | 333/750 [00:02<00:02, 155.20it/s]Loading weights:  47%|████▋     | 353/750 [00:02<00:02, 164.45it/s]Loading weights:  49%|████▉     | 370/750 [00:02<00:02, 158.16it/s]Loading weights:  51%|█████▏    | 386/750 [00:02<00:02, 156.91it/s]Loading weights:  58%|█████▊    | 435/750 [00:02<00:01, 248.18it/s]Loading weights:  66%|██████▌   | 492/750 [00:02<00:00, 336.46it/s]Loading weights:  74%|███████▍  | 555/750 [00:02<00:00, 412.94it/s]Loading weights:  83%|████████▎ | 619/750 [00:02<00:00, 470.31it/s]Loading weights:  90%|█████████ | 678/750 [00:02<00:00, 503.20it/s]Loading weights:  97%|█████████▋| 729/750 [00:03<00:00, 431.81it/s]Loading weights: 100%|██████████| 750/750 [00:03<00:00, 236.09it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+step 2: loaded in 6.1 s; GPU allocated 4.41 GB (reserved 4.41 GB); 4-bit modules {'visual': 0, 'language_model': 252, 'other': 0}; on CPU {}
+2026-11-27T21:38:08Z loaded in 6.1 s; GPU 4.41 GB; 4-bit {'visual': 0, 'language_model': 252, 'other': 0}; PYTORCH_ALLOC_CONF=expandable_segments:True
+2026-11-27T21:38:12Z session end: 0 clips this session; 0 in stage4b_smoke_retry1.jsonl; power BatteryStatus 2 (2 = on AC mains), charge 80%
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\type_vlm8b_stage4b_run.py", line 98, in <module>
+    A.drive("4b", files, setup_b, process_b, describe_b, smoke)
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\type_vlm8b_stage4a_run.py", line 136, in drive
+    row = process(model, proc, ctx, p, man, meta, e1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\type_vlm8b_stage4b_run.py", line 69, in process_b
+    out = model.generate(**x, max_new_tokens=MAX_NEW_COT, do_sample=False, use_cache=True,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\generation\utils.py", line 3000, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\generation\utils.py", line 3200, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\generation\utils.py", line 4312, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\nn\modules\module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\utils\generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\models\qwen3_vl\modeling_qwen3_vl.py", line 1382, in forward
+    logits = self.lm_head(hidden_states)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\nn\modules\module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\hooks.py", line 187, in new_forward
+    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\hooks.py", line 50, in wrapper
+    return wrapper._compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\hooks.py", line 388, in pre_forward
+    set_module_tensor_to_device(
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\utils\modeling.py", line 353, in set_module_tensor_to_device
+    new_value = value.to(device, non_blocking=non_blocking)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 7.96 GiB of which 799.00 MiB is free. Of the allocated memory 4.78 GiB is allocated by PyTorch, and 1.29 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+exit 1

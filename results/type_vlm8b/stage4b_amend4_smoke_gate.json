@@ -1,0 +1,33 @@
+{
+ "start": "2026-11-29T08:09:02Z",
+ "amendment_4_sha256": "37002037105d20885cba970cef242b2fd6b1101d07e1a8fbbf256e54eb24523d",
+ "peak_max_gb": 7.5,
+ "min_parse": 4,
+ "pass": true,
+ "reason": "5 clips; peak GPU allocated 6.02 GB (limit 7.5); 5/5 answers parse (need 4)",
+ "n_clips": 5,
+ "n_parse_ok": 5,
+ "peak_alloc_gb_max": 6.0235371589660645,
+ "clip_s": [
+  13.6,
+  14.3,
+  9.9,
+  10.7,
+  10.0
+ ],
+ "new_tokens": [
+  110,
+  122,
+  75,
+  78,
+  74
+ ],
+ "s_per_new_token": [
+  0.1175,
+  0.1114,
+  0.1267,
+  0.1283,
+  0.1278
+ ],
+ "end": "2026-11-29T08:10:10Z"
+}

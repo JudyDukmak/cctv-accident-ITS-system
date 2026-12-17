@@ -1,0 +1,26 @@
+{
+ "types": [
+  "head-on",
+  "rear-end",
+  "t-bone",
+  "sideswipe",
+  "single"
+ ],
+ "q": [
+  6.975860441887737e-05,
+  0.07475543060099586,
+  0.9076691699911484,
+  0.013611418695102918,
+  0.003894222108333602
+ ],
+ "log_q": [
+  -9.570469784027003,
+  -2.5935334191696913,
+  -0.09687531700252858,
+  -4.2968462285813445,
+  -5.548261335052296
+ ],
+ "n_clips": 755,
+ "source": "mean softmax over the 5 answer-string scores, stage 4a (full frame 512 x 288, PROMPT.txt), 755 fold-1 window-A synthetic clips; no labels used",
+ "note": "recorded only; q for the real run is not decided here"
+}

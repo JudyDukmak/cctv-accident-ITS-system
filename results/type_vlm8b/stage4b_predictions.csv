@@ -1,0 +1,151 @@
+rgb_path,scenario_id,type,day_night,t_star_inside,crop_cover,stage4b_cot,b_parse_ok,b_parse_reason,b_new_tokens,b_hit_token_limit,relation,step2_marker,stage2_greedy,stage3_uncalibrated,stage3_calibrated,majority_scenario_folds
+synthetic_videos/videos/head-on/Town05_head-on_clear_00.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,69,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_clear_02.mp4,Town05_head-on,head-on,day,True,partly inside,t-bone,True,,89,False,crossing,True,sideswipe,sideswipe,head-on,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_clear_04.mp4,Town05_head-on,head-on,day,True,partly inside,t-bone,True,,169,False,unclear,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_clear_06.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,70,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_clear_15.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,66,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_clear_26.mp4,Town05_head-on,head-on,day,True,fully inside,rear-end,True,,128,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_clear_37.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,70,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_clear_42.mp4,Town05_head-on,head-on,day,True,outside,t-bone,True,,138,False,unclear,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_night_05.mp4,Town05_head-on,head-on,night,True,partly inside,head-on,True,,119,False,opposite,True,rear-end,rear-end,head-on,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_night_13.mp4,Town05_head-on,head-on,night,True,outside,single,True,,126,False,unclear,True,single,single,single,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_night_39.mp4,Town05_head-on,head-on,night,True,partly inside,t-bone,True,,91,False,crossing,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_03.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,72,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_09.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,85,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_19.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,86,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_23.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,81,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_24.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,102,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_27.mp4,Town05_head-on,head-on,day,True,partly inside,t-bone,True,,78,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_34.mp4,Town05_head-on,head-on,day,True,outside,t-bone,True,,128,False,opposite,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_35.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,70,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_rain_52.mp4,Town05_head-on,head-on,day,True,partly inside,t-bone,True,,97,False,unclear,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_04.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,106,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_13.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,70,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_19.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,71,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_23.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,78,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_30.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,104,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_35.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,74,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_42.mp4,Town05_head-on,head-on,day,False,outside,rear-end,True,,85,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_48.mp4,Town05_head-on,head-on,day,True,partly inside,t-bone,True,,92,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_sunset_53.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,73,False,crossing,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_wet_11.mp4,Town05_head-on,head-on,day,True,outside,t-bone,True,,96,False,crossing,True,sideswipe,sideswipe,single,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_wet_12.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,75,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_wet_27.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,97,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_wet_38.mp4,Town05_head-on,head-on,day,True,partly inside,t-bone,True,,122,False,opposite,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_wet_41.mp4,Town05_head-on,head-on,day,True,fully inside,t-bone,True,,73,False,opposite,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/head-on/Town05_head-on_wet_52.mp4,Town05_head-on,head-on,day,False,partly inside,t-bone,True,,97,False,crossing,True,sideswipe,sideswipe,head-on,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_clear_206.mp4,Town05_rear-end,rear-end,day,True,fully inside,rear-end,True,,94,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_clear_212.mp4,Town05_rear-end,rear-end,day,False,partly inside,rear-end,True,,69,False,opposite,True,single,single,single,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_clear_216.mp4,Town05_rear-end,rear-end,day,True,fully inside,t-bone,True,,83,False,unclear,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_132.mp4,Town05_rear-end,rear-end,night,True,outside,t-bone,True,,95,False,unclear,True,t-bone,t-bone,single,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_145.mp4,Town05_rear-end,rear-end,night,True,fully inside,t-bone,True,,77,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_202.mp4,Town05_rear-end,rear-end,night,False,partly inside,rear-end,True,,87,False,same,True,sideswipe,sideswipe,rear-end,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_209.mp4,Town05_rear-end,rear-end,night,True,partly inside,head-on,True,,80,False,opposite,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_216.mp4,Town05_rear-end,rear-end,night,True,fully inside,rear-end,True,,76,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_219.mp4,Town05_rear-end,rear-end,night,True,fully inside,rear-end,True,,63,False,same,True,rear-end,rear-end,rear-end,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_220.mp4,Town05_rear-end,rear-end,night,False,partly inside,rear-end,True,,184,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_224.mp4,Town05_rear-end,rear-end,night,True,fully inside,sideswipe,True,,69,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_226.mp4,Town05_rear-end,rear-end,night,True,fully inside,rear-end,True,,103,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_night_227.mp4,Town05_rear-end,rear-end,night,False,outside,single,True,,113,False,unclear,True,single,single,single,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_100.mp4,Town05_rear-end,rear-end,day,False,partly inside,t-bone,True,,129,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_105.mp4,Town05_rear-end,rear-end,day,True,fully inside,rear-end,True,,75,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_106.mp4,Town05_rear-end,rear-end,day,True,fully inside,t-bone,True,,101,False,unclear,True,t-bone,t-bone,rear-end,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_125.mp4,Town05_rear-end,rear-end,day,True,fully inside,t-bone,True,,85,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_139.mp4,Town05_rear-end,rear-end,day,True,fully inside,t-bone,True,,77,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_202.mp4,Town05_rear-end,rear-end,day,False,partly inside,single,True,,71,False,unclear,True,single,single,single,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_205.mp4,Town05_rear-end,rear-end,day,False,partly inside,t-bone,True,,93,False,unclear,True,sideswipe,sideswipe,head-on,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_208.mp4,Town05_rear-end,rear-end,day,False,fully inside,rear-end,True,,83,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_222.mp4,Town05_rear-end,rear-end,day,False,fully inside,t-bone,True,,86,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_rain_232.mp4,Town05_rear-end,rear-end,day,True,outside,rear-end,True,,94,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_sunset_140.mp4,Town05_rear-end,rear-end,day,False,outside,t-bone,True,,113,False,opposite,True,sideswipe,rear-end,rear-end,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_sunset_200.mp4,Town05_rear-end,rear-end,day,False,partly inside,rear-end,True,,67,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_sunset_209.mp4,Town05_rear-end,rear-end,day,True,fully inside,t-bone,True,,113,False,unclear,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_sunset_217.mp4,Town05_rear-end,rear-end,day,True,fully inside,rear-end,True,,73,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_sunset_224.mp4,Town05_rear-end,rear-end,day,True,fully inside,rear-end,True,,91,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_sunset_232.mp4,Town05_rear-end,rear-end,day,True,fully inside,rear-end,True,,73,False,same,True,rear-end,rear-end,rear-end,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_wet_114.mp4,Town05_rear-end,rear-end,day,True,fully inside,t-bone,True,,79,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_wet_119.mp4,Town05_rear-end,rear-end,day,True,fully inside,rear-end,True,,73,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_wet_130.mp4,Town05_rear-end,rear-end,day,True,fully inside,rear-end,True,,157,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_wet_145.mp4,Town05_rear-end,rear-end,day,True,fully inside,t-bone,True,,72,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/rear-end/Town05_rear-end_wet_147.mp4,Town05_rear-end,rear-end,day,True,fully inside,t-bone,True,,78,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_01.mp4,Town05_sideswipe,sideswipe,day,True,fully inside,rear-end,True,,79,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_02.mp4,Town05_sideswipe,sideswipe,day,True,fully inside,rear-end,True,,95,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_03.mp4,Town05_sideswipe,sideswipe,day,False,outside,t-bone,True,,157,False,opposite,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_08.mp4,Town05_sideswipe,sideswipe,day,False,partly inside,rear-end,True,,85,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_11.mp4,Town05_sideswipe,sideswipe,day,False,fully inside,rear-end,True,,113,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_12.mp4,Town05_sideswipe,sideswipe,day,False,fully inside,rear-end,True,,115,False,same,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_16.mp4,Town05_sideswipe,sideswipe,day,False,fully inside,rear-end,True,,159,False,unclear,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_20.mp4,Town05_sideswipe,sideswipe,day,True,fully inside,rear-end,True,,127,False,same,True,rear-end,rear-end,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_22.mp4,Town05_sideswipe,sideswipe,day,False,outside,rear-end,True,,108,False,opposite,True,sideswipe,sideswipe,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_25.mp4,Town05_sideswipe,sideswipe,day,False,fully inside,t-bone,True,,118,False,opposite,True,t-bone,t-bone,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_30.mp4,Town05_sideswipe,sideswipe,day,False,partly inside,rear-end,True,,121,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_clear_45.mp4,Town05_sideswipe,sideswipe,day,True,fully inside,t-bone,True,,76,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_night_02.mp4,Town05_sideswipe,sideswipe,night,True,outside,t-bone,True,,71,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_night_06.mp4,Town05_sideswipe,sideswipe,night,True,partly inside,rear-end,True,,105,False,same,True,sideswipe,rear-end,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_night_09.mp4,Town05_sideswipe,sideswipe,night,False,partly inside,rear-end,True,,156,False,opposite,True,sideswipe,sideswipe,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_night_27.mp4,Town05_sideswipe,sideswipe,night,False,fully inside,head-on,True,,184,False,opposite,True,rear-end,rear-end,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_night_30.mp4,Town05_sideswipe,sideswipe,night,True,partly inside,rear-end,True,,171,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_rain_21.mp4,Town05_sideswipe,sideswipe,day,True,fully inside,t-bone,True,,88,False,unclear,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_rain_33.mp4,Town05_sideswipe,sideswipe,day,False,partly inside,rear-end,True,,90,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_rain_36.mp4,Town05_sideswipe,sideswipe,day,False,partly inside,rear-end,True,,101,False,same,True,t-bone,t-bone,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_rain_42.mp4,Town05_sideswipe,sideswipe,day,False,fully inside,rear-end,True,,133,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_00.mp4,Town05_sideswipe,sideswipe,day,True,outside,rear-end,True,,83,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_01.mp4,Town05_sideswipe,sideswipe,day,True,fully inside,t-bone,True,,123,False,unclear,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_05.mp4,Town05_sideswipe,sideswipe,day,True,fully inside,rear-end,True,,94,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_10.mp4,Town05_sideswipe,sideswipe,day,False,partly inside,rear-end,True,,96,False,same,True,t-bone,t-bone,single,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_15.mp4,Town05_sideswipe,sideswipe,day,False,fully inside,rear-end,True,,97,False,same,True,rear-end,rear-end,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_16.mp4,Town05_sideswipe,sideswipe,day,False,outside,t-bone,True,,115,False,unclear,True,rear-end,rear-end,rear-end,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_21.mp4,Town05_sideswipe,sideswipe,day,False,partly inside,t-bone,True,,76,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_31.mp4,Town05_sideswipe,sideswipe,day,False,partly inside,rear-end,True,,104,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_33.mp4,Town05_sideswipe,sideswipe,day,False,partly inside,rear-end,True,,106,False,same,True,t-bone,t-bone,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_37.mp4,Town05_sideswipe,sideswipe,day,True,fully inside,rear-end,True,,75,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_41.mp4,Town05_sideswipe,sideswipe,day,False,outside,t-bone,True,,155,False,unclear,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_sunset_44.mp4,Town05_sideswipe,sideswipe,day,False,outside,rear-end,True,,65,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/sideswipe/Town05_sideswipe_wet_48.mp4,Town05_sideswipe,sideswipe,day,True,partly inside,t-bone,True,,76,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/single/Town07_single_clear_00.mp4,Town07_single,single,day,True,fully inside,t-bone,True,,74,False,opposite,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/single/Town07_single_clear_01.mp4,Town07_single,single,day,False,outside,single,True,,125,False,unclear,True,single,single,single,rear-end
+synthetic_videos/videos/single/Town07_single_clear_03.mp4,Town07_single,single,day,False,outside,t-bone,True,,75,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/single/Town07_single_clear_04.mp4,Town07_single,single,day,False,fully inside,head-on,True,,112,False,opposite,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/single/Town07_single_clear_06.mp4,Town07_single,single,day,False,partly inside,single,True,,104,False,unclear,True,single,single,single,rear-end
+synthetic_videos/videos/single/Town07_single_clear_07.mp4,Town07_single,single,day,True,outside,single,True,,100,False,unclear,True,single,single,single,rear-end
+synthetic_videos/videos/single/Town07_single_clear_09.mp4,Town07_single,single,day,False,outside,t-bone,True,,95,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/single/Town07_single_clear_12.mp4,Town07_single,single,day,True,fully inside,single,True,,102,False,unclear,True,single,single,single,rear-end
+synthetic_videos/videos/single/Town07_single_sunset_03.mp4,Town07_single,single,day,True,outside,t-bone,True,,108,False,opposite,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/single/Town07_single_sunset_15.mp4,Town07_single,single,day,True,fully inside,rear-end,True,,68,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/single/Town07_single_sunset_29.mp4,Town07_single,single,day,True,fully inside,sideswipe,True,,78,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/single/Town07_single_wet_00.mp4,Town07_single,single,day,True,fully inside,rear-end,True,,68,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/single/Town07_single_wet_14.mp4,Town07_single,single,day,False,partly inside,single,True,,143,False,crossing,True,single,single,single,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_clear_02.mp4,Town03_t-bone,t-bone,day,True,outside,t-bone,True,,68,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_clear_07.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,65,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_clear_08.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,83,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_clear_16.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,93,False,crossing,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_clear_18.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,72,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_clear_37.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,79,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_01.mp4,Town03_t-bone,t-bone,night,True,fully inside,sideswipe,True,,77,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_18.mp4,Town03_t-bone,t-bone,night,True,fully inside,t-bone,True,,88,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_23.mp4,Town03_t-bone,t-bone,night,True,fully inside,t-bone,True,,85,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_33.mp4,Town03_t-bone,t-bone,night,False,outside,rear-end,True,,128,False,same,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_40.mp4,Town03_t-bone,t-bone,night,True,fully inside,t-bone,True,,79,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_42.mp4,Town03_t-bone,t-bone,night,True,fully inside,t-bone,True,,65,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_45.mp4,Town03_t-bone,t-bone,night,False,fully inside,t-bone,True,,77,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_47.mp4,Town03_t-bone,t-bone,night,False,outside,t-bone,True,,124,False,opposite,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_50.mp4,Town03_t-bone,t-bone,night,True,fully inside,rear-end,True,,79,False,same,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_night_51.mp4,Town03_t-bone,t-bone,night,True,fully inside,t-bone,True,,76,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_rain_02.mp4,Town03_t-bone,t-bone,day,False,outside,t-bone,True,,106,False,unclear,True,sideswipe,sideswipe,sideswipe,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_rain_14.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,74,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_rain_22.mp4,Town03_t-bone,t-bone,day,True,outside,t-bone,True,,96,False,unclear,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_rain_24.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,68,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_rain_27.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,71,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_rain_32.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,96,False,opposite,True,t-bone,t-bone,head-on,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_rain_35.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,80,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_sunset_07.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,71,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_sunset_30.mp4,Town03_t-bone,t-bone,day,True,outside,t-bone,True,,93,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_sunset_44.mp4,Town03_t-bone,t-bone,day,True,partly inside,t-bone,True,,96,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_sunset_50.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,95,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_wet_08.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,112,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_wet_14.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,74,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_wet_22.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,68,False,crossing,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_wet_28.mp4,Town03_t-bone,t-bone,day,True,fully inside,rear-end,True,,98,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_wet_34.mp4,Town03_t-bone,t-bone,day,True,fully inside,rear-end,True,,70,False,same,True,t-bone,t-bone,t-bone,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_wet_41.mp4,Town03_t-bone,t-bone,day,True,outside,rear-end,True,,98,False,same,True,t-bone,t-bone,sideswipe,rear-end
+synthetic_videos/videos/t-bone/Town03_t-bone_wet_51.mp4,Town03_t-bone,t-bone,day,True,fully inside,t-bone,True,,67,False,crossing,True,t-bone,t-bone,t-bone,rear-end

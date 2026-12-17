@@ -1,0 +1,45 @@
+STAGE 4 NOTE: OUT OF MEMORY IN THE 4b SMOKE TEST (attempt 1) AND THE CHANGES FOR THE RETRY
+Written 2026-11-27T21:37Z (2026-11-28 00:37 local, UTC+3), before the retry. STAGE4_PLAN.txt, PROMPT_COT.txt and
+STAGE4_SHA256.txt are not changed. No stage-4 answer exists yet. The changes below do not change any computation
+(prompt, view, frames, model, loading, decoding and parsing are as STAGE4_PLAN.txt).
+
+== Attempt 1 (kept as the record: stage4b_smoke.jsonl, 0 bytes; run_log_stage4b_smoke.txt) ==
+- 2026-11-27T21:30:06Z, python type_vlm8b_stage4b_run.py --smoke (.venv-vlm, HF_HUB_OFFLINE=1), the 5 stage-1 clips.
+- The model loaded normally: 6.0 s, GPU allocated 4.41 GB, 4-bit modules 0 vision / 252 language.
+- On the first clip, in the prefill of generate, accelerate's offload hook copied lm_head (stored on the CPU by
+  AMENDMENT_2 step 2; [151936, 4096] bf16 = 1.16 GiB) to the GPU and failed:
+    torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 7.96 GiB
+    of which 799.00 MiB is free. Of the allocated memory 4.78 GiB is allocated by PyTorch, and 1.29 GiB is reserved
+    by PyTorch but unallocated.
+  Memory at the failure: 4.78 GiB allocated + 1.29 GiB reserved but unallocated = 6.07 GiB reserved by PyTorch;
+  799 MiB free on the card; the rest used outside this PyTorch process (Windows / other programs). No clip finished,
+  so no peak for a completed clip exists. The run stopped (exit 1); 0 clips were written.
+- Cause (diagnosis, not measured further): the CoT prompt is longer than PROMPT.txt, so the prefill activations
+  are larger than in stage 2, whose peak was already 5.93 GB allocated / 7.20 GB reserved on this 8 GB card. The
+  free reserved memory (1.29 GiB) was fragmented, and the 1.16 GiB copy did not fit in it or in the 799 MiB free.
+  Programs outside PyTorch also held GPU memory (SHAREit service PID 6080 was found on the GPU).
+
+== Changes for the retry (and for run_stage4.ps1) ==
+1. Other GPU programs closed by the user (SHAREit, browsers). nvidia-smi at 2026-11-27T21:37Z: "No running
+   processes found", 0 MiB / 8151 MiB used (WDDM mode, so per-process use may not be reported).
+2. PYTORCH_ALLOC_CONF=expandable_segments:True set for the retry and in run_stage4.ps1, as decided by the user.
+   CHECKED: this PyTorch build (2.10.0+cu128, Windows) does NOT support it: it prints "UserWarning:
+   expandable_segments not supported on this platform", and torch.cuda.memory_snapshot() shows is_expandable False
+   for the segments. The setting therefore has no effect here; it is kept only as decided and recorded.
+3. torch.cuda.empty_cache() once after the model is loaded (new), and before each clip (already in the stage-4
+   driver, as in stages 2 and 3), in both 4a and 4b. This frees cached unused blocks; it does not change any
+   computation.
+4. The retry writes to new files: stage4b_smoke_retry1.jsonl and run_log_stage4b_smoke_retry1.txt (option
+   --smoke-out added to the run scripts). Attempt 1's files are not deleted or changed.
+Gate for the retry (unchanged): peak GPU memory allocated at most 7.5 GB and at least 4 of the 5 answers parse. If it
+fails again, no other fix is tried: run_stage4.ps1 runs 4a only (then its scoring) and 4b is postponed.
+
+== Retry 1 result (added 2026-11-27T21:38Z) ==
+- 2026-11-27T21:37:57Z, python type_vlm8b_stage4b_run.py --smoke --smoke-out stage4b_smoke_retry1.jsonl, with
+  PYTORCH_ALLOC_CONF=expandable_segments:True (warning "expandable_segments not supported on this platform" in the
+  log) and empty_cache after loading. Loaded in 6.1 s, 4.41 GB, 0 vision / 252 language 4-bit modules.
+- Failed identically on the first clip: "Tried to allocate 1.16 GiB ... 799.00 MiB is free ... 4.78 GiB is allocated
+  by PyTorch, and 1.29 GiB is reserved by PyTorch but unallocated." exit 1; stage4b_smoke_retry1.jsonl 0 bytes;
+  log run_log_stage4b_smoke_retry1.txt.
+- 4b gate FAILED again. As decided by the user, no other fix is tried: 4b is POSTPONED. run_stage4.ps1 runs 4a only,
+  then its scoring, then writes STAGE4_DONE.txt.

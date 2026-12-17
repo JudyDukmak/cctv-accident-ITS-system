@@ -1,0 +1,64 @@
+command: .venv-vlm\Scripts\python.exe type_vlm8b_stage4b_amend4.py --smoke (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system; HF_HUB_OFFLINE=1)
+start: 2026-11-29T08:09:01Z
+W1129 11:09:04.993000 30576 .venv-vlm\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+2026-11-29T08:09:05Z 4b: 0 clips already done, 5 to do
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   3%|▎         | 21/750 [00:00<00:03, 191.53it/s]Loading weights:   5%|▌         | 41/750 [00:00<00:03, 186.50it/s]Loading weights:   8%|▊         | 60/750 [00:00<00:04, 157.16it/s]Loading weights:  10%|█         | 77/750 [00:00<00:04, 148.61it/s]Loading weights:  13%|█▎        | 94/750 [00:00<00:04, 140.03it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:04, 154.85it/s]Loading weights:  18%|█▊        | 134/750 [00:00<00:03, 158.37it/s]Loading weights:  20%|██        | 151/750 [00:00<00:03, 159.22it/s]Loading weights:  23%|██▎       | 170/750 [00:01<00:03, 165.57it/s]Loading weights:  25%|██▍       | 187/750 [00:01<00:03, 166.50it/s]Loading weights:  28%|██▊       | 207/750 [00:01<00:03, 167.81it/s]Loading weights:  30%|██▉       | 224/750 [00:01<00:03, 159.75it/s]Loading weights:  32%|███▏      | 241/750 [00:01<00:03, 155.28it/s]Loading weights:  35%|███▍      | 262/750 [00:01<00:02, 169.14it/s]Loading weights:  37%|███▋      | 280/750 [00:01<00:02, 167.69it/s]Loading weights:  40%|███▉      | 297/750 [00:01<00:02, 162.38it/s]Loading weights:  42%|████▏     | 316/750 [00:01<00:02, 168.50it/s]Loading weights:  44%|████▍     | 333/750 [00:02<00:02, 163.61it/s]Loading weights:  47%|████▋     | 350/750 [00:02<00:02, 158.94it/s]Loading weights:  49%|████▉     | 367/750 [00:02<00:02, 159.12it/s]Loading weights:  51%|█████     | 384/750 [00:02<00:02, 159.74it/s]Loading weights:  58%|█████▊    | 435/750 [00:02<00:01, 257.47it/s]Loading weights:  66%|██████▌   | 494/750 [00:02<00:00, 350.64it/s]Loading weights:  74%|███████▍  | 555/750 [00:02<00:00, 419.57it/s]Loading weights:  82%|████████▏ | 614/750 [00:02<00:00, 465.22it/s]Loading weights:  91%|█████████ | 679/750 [00:02<00:00, 515.14it/s]Loading weights:  97%|█████████▋| 731/750 [00:03<00:00, 454.84it/s]Loading weights: 100%|██████████| 750/750 [00:03<00:00, 238.00it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+step 2: loaded in 6.0 s; GPU allocated 4.41 GB (reserved 4.41 GB); 4-bit modules {'visual': 0, 'language_model': 252, 'other': 0}; on CPU {}
+2026-11-29T08:09:11Z AMENDMENT_3 + 4: lm_head and embed_tokens on the CPU ({'module': 'model.language_model.embed_tokens', 'stored_key': 'model.language_model.embed_tokens.weight', 'shape': [151936, 4096], 'dtype': 'torch.bfloat16', 'device': 'cpu', 'padding_idx': None, 'hook_removed': 'AlignDevicesHook'}); offloaded modules left []; GPU allocated 4.41 GB
+2026-11-29T08:09:11Z loaded in 6.0 s; GPU 4.41 GB; 4-bit {'visual': 0, 'language_model': 252, 'other': 0}; PYTORCH_ALLOC_CONF=None
+2026-11-29T08:09:25Z clip #26 of 755: parse_ok True (ok); parsed t-bone; new tokens 110 (EOS True, hit limit False); generate 12.9 s (0.117 s/token); input tokens 1927
+----- full answer -----
+Step 1: The yellow taxi is moving right to left across the intersection, approaching the red fire truck which is stationary or moving very slowly in the same direction (left to right along the road). The gray sedan is moving left to right in the intersecting lane, approaching the yellow taxi.
+
+Step 2: The two vehicles (yellow taxi and gray sedan) were moving in crossing paths at about 90 degrees. The front of the gray sedan made contact with the side of the yellow taxi.
+
+{"type": "t-bone"}
+-----------------------; 13.60 s; peak allocated 6.02 GB (reserved 6.09 GB)
+2026-11-29T08:09:39Z clip #355 of 755: parse_ok True (ok); parsed head-on; new tokens 122 (EOS True, hit limit False); generate 13.6 s (0.111 s/token); input tokens 1932
+----- full answer -----
+Step 1: The two vehicles involved are the dark gray sedan (in the right lane) and the white van (also in the right lane). Just before contact, the dark gray sedan is moving right to left (toward the camera), and the white van is moving left to right (away from the camera). The sedan is approaching the intersection, and the van is entering from the right side of the frame.
+
+Step 2: The two vehicles were moving in opposite directions. The front of the dark gray sedan made contact with the rear of the white van.
+
+{"type": "head-on"}
+-----------------------; 14.26 s; peak allocated 6.02 GB (reserved 6.19 GB)
+2026-11-29T08:09:49Z clip #384 of 755: parse_ok True (ok); parsed t-bone; new tokens 75 (EOS True, hit limit False); generate 9.5 s (0.127 s/token); input tokens 1927
+----- full answer -----
+Step 1:
+- The gray SUV: moving from left to right, entering the intersection.
+- The dark sedan: moving from right to left, crossing into the intersection.
+Step 2:
+- Directions: crossing at about 90 degrees.
+- Contact: front of the dark sedan hits the side of the gray SUV.
+
+{"type": "t-bone"}
+-----------------------; 9.95 s; peak allocated 6.02 GB (reserved 6.19 GB)
+2026-11-29T08:10:00Z clip #568 of 755: parse_ok True (ok); parsed sideswipe; new tokens 78 (EOS True, hit limit False); generate 10.0 s (0.128 s/token); input tokens 1927
+----- full answer -----
+Step 1:
+- White SUV: moving left to right, approaching the green object.
+- Red car: moving left to right, behind the SUV, approaching the green object.
+
+Step 2:
+- Same direction (both left to right).
+- Contact: front of the white SUV hits the side of the green object (which is stationary).
+
+{"type": "sideswipe"}
+-----------------------; 10.67 s; peak allocated 6.02 GB (reserved 6.19 GB)
+2026-11-29T08:10:10Z clip #716 of 755: parse_ok True (ok); parsed t-bone; new tokens 74 (EOS True, hit limit False); generate 9.5 s (0.128 s/token); input tokens 1927
+----- full answer -----
+Step 1: 
+- The white van was moving left to right, approaching the intersection. 
+- The silver car was moving right to left, crossing the intersection path.
+
+Step 2:
+- The vehicles were moving in opposite directions.
+- The front of the silver car made contact with the side of the white van.
+
+{"type": "t-bone"}
+-----------------------; 9.96 s; peak allocated 6.02 GB (reserved 6.19 GB)
+2026-11-29T08:10:10Z session end: 5 clips this session; 5 in stage4b_smoke_amend4.jsonl; power BatteryStatus 2 (2 = on AC mains), charge 80%
+2026-11-29T08:10:10Z 4b SMOKE GATE PASSED: 5 clips; peak GPU allocated 6.02 GB (limit 7.5); 5/5 answers parse (need 4); seconds per clip [13.6, 14.3, 9.9, 10.7, 10.0]; new tokens [110, 122, 75, 78, 74]
+exit 0
+end: 2026-11-29T08:10:11Z
