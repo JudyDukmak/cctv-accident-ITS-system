@@ -1,0 +1,4 @@
+command: .venv-ml\Scripts\python.exe type_vlm8b_stage4b_amend4.py --sample (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-11-29T08:07:24Z
+2026-11-29T08:07:24Z wrote stage4b_sample150.json: 150 clips; quota {'head-on': 35, 'rear-end': 34, 't-bone': 34, 'sideswipe': 34, 'single': 13}; sha256 c1423a78021f7f6ab4572b4a48a14ea336dc6bd0c6201170e4b13fbb7a35d098
+exit 0

@@ -1,0 +1,9 @@
+STAGE 4b DONE ON THE 150-CLIP SAMPLE (AMENDMENT_4; run_type_cot_150.ps1)
+start: 2026-11-29T08:11:57Z
+end: 2026-11-29T08:40:57Z
+equivalence check (AMENDMENT_4): results\type_vlm8b\stage4b_amend4_equiv.json; 4b smoke gate: results\type_vlm8b\stage4b_amend4_smoke_gate.json (both passed before launch)
+exit code full: 0
+exit code score: 0
+answers in stage4b_answers_150.jsonl: 150 / 150
+result: exit 0
+report: results\type_vlm8b\stage4b_report.txt (exists: True)

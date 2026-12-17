@@ -1,0 +1,345 @@
+{
+ "start": "2026-11-29T08:04:17Z",
+ "torch": "2.10.0+cu128",
+ "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+ "clip_index": 26,
+ "offloaded_after_amendment_2": [
+  "model.language_model.embed_tokens",
+  "lm_head"
+ ],
+ "lm_head_amendment_3": {
+  "stored_key": "lm_head.weight",
+  "shape": [
+   151936,
+   4096
+  ],
+  "dtype": "torch.bfloat16",
+  "device": "cpu",
+  "hook_removed": "AlignDevicesHook"
+ },
+ "offloaded_after_amendment_3": [
+  "model.language_model.embed_tokens"
+ ],
+ "alloc_after_load_gb": 4.411757469177246,
+ "tests": [
+  {
+   "test": "A3 generate as stage 2",
+   "input_tokens": 1821,
+   "min_new_tokens": 0,
+   "max_new_tokens": 64,
+   "oom": false,
+   "new_tokens": 9,
+   "answer": "{\"type\": \"t-bone\"}",
+   "answer_equal_stage2": true,
+   "gen_s": 5.017839500098489,
+   "peak_alloc_gb": 5.912438869476318,
+   "probe": {
+    "embed": {
+     "calls": 9,
+     "positions_per_call_first10": [
+      1821,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "positions_per_call_set": [
+      1,
+      1821
+     ],
+     "max_transient_alloc_gb": 1.1740493774414062,
+     "min_largest_free_reserved_gb": 0.109375,
+     "min_free_on_card_gb": 0.0,
+     "last_call": {
+      "kind": "embed",
+      "positions": 1,
+      "alloc_before_gb": 4.752274990081787,
+      "reserved_before_gb": 7.107421875,
+      "largest_free_reserved_gb": 1.16015625,
+      "free_on_card_gb": 0.0,
+      "transient_alloc_gb": 1.1601638793945312,
+      "done": true
+     }
+    },
+    "lm_head": {
+     "calls": 9,
+     "positions_per_call_first10": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "positions_per_call_set": [
+      1
+     ],
+     "max_transient_alloc_gb": 0.00028324127197265625,
+     "min_largest_free_reserved_gb": 1.0941638946533203,
+     "min_free_on_card_gb": 0.0,
+     "last_call": {
+      "kind": "lm_head",
+      "positions": 1,
+      "alloc_before_gb": 4.752419948577881,
+      "reserved_before_gb": 7.107421875,
+      "largest_free_reserved_gb": 1.16015625,
+      "free_on_card_gb": 0.0,
+      "transient_alloc_gb": 0.00028324127197265625,
+      "done": true
+     }
+    }
+   }
+  },
+  {
+   "test": "A3 forced 384-token decode",
+   "input_tokens": 1821,
+   "min_new_tokens": 384,
+   "max_new_tokens": 384,
+   "oom": false,
+   "new_tokens": 384,
+   "gen_s": 106.81278460007161,
+   "peak_alloc_gb": 5.96567440032959,
+   "probe": {
+    "embed": {
+     "calls": 384,
+     "positions_per_call_first10": [
+      1821,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "positions_per_call_set": [
+      1,
+      1821
+     ],
+     "max_transient_alloc_gb": 1.1740493774414062,
+     "min_largest_free_reserved_gb": 0.109375,
+     "min_free_on_card_gb": 0.0,
+     "last_call": {
+      "kind": "embed",
+      "positions": 1,
+      "alloc_before_gb": 4.805510520935059,
+      "reserved_before_gb": 7.095703125,
+      "largest_free_reserved_gb": 1.16015625,
+      "free_on_card_gb": 0.0,
+      "transient_alloc_gb": 1.1601638793945312,
+      "done": true
+     }
+    },
+    "lm_head": {
+     "calls": 384,
+     "positions_per_call_first10": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "positions_per_call_set": [
+      1
+     ],
+     "max_transient_alloc_gb": 0.00028324127197265625,
+     "min_largest_free_reserved_gb": 1.061361312866211,
+     "min_free_on_card_gb": 0.0,
+     "last_call": {
+      "kind": "lm_head",
+      "positions": 1,
+      "alloc_before_gb": 4.805636405944824,
+      "reserved_before_gb": 7.095703125,
+      "largest_free_reserved_gb": 1.16015625,
+      "free_on_card_gb": 0.0,
+      "transient_alloc_gb": 0.00028324127197265625,
+      "done": true
+     }
+    }
+   }
+  },
+  {
+   "test": "A4 generate as stage 2",
+   "input_tokens": 1821,
+   "min_new_tokens": 0,
+   "max_new_tokens": 64,
+   "oom": false,
+   "new_tokens": 9,
+   "answer": "{\"type\": \"t-bone\"}",
+   "answer_equal_stage2": true,
+   "gen_s": 3.016654000035487,
+   "peak_alloc_gb": 5.883581161499023,
+   "probe": {
+    "embed": {
+     "calls": 9,
+     "positions_per_call_first10": [
+      1821,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "positions_per_call_set": [
+      1,
+      1821
+     ],
+     "max_transient_alloc_gb": 0.01389312744140625,
+     "min_largest_free_reserved_gb": 0.109375,
+     "min_free_on_card_gb": 0.8017578125,
+     "last_call": {
+      "kind": "embed",
+      "positions": 1,
+      "alloc_before_gb": 4.752274990081787,
+      "reserved_before_gb": 6.044921875,
+      "largest_free_reserved_gb": 0.396484375,
+      "free_on_card_gb": 0.8017578125,
+      "transient_alloc_gb": 7.62939453125e-06,
+      "done": true
+     }
+    },
+    "lm_head": {
+     "calls": 9,
+     "positions_per_call_first10": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "positions_per_call_set": [
+      1
+     ],
+     "max_transient_alloc_gb": 0.00028324127197265625,
+     "min_largest_free_reserved_gb": 0.396484375,
+     "min_free_on_card_gb": 0.8017578125,
+     "last_call": {
+      "kind": "lm_head",
+      "positions": 1,
+      "alloc_before_gb": 4.752419948577881,
+      "reserved_before_gb": 6.044921875,
+      "largest_free_reserved_gb": 0.396484375,
+      "free_on_card_gb": 0.8017578125,
+      "transient_alloc_gb": 0.00028324127197265625,
+      "done": true
+     }
+    }
+   }
+  },
+  {
+   "test": "A4 forced 384-token decode",
+   "input_tokens": 1821,
+   "min_new_tokens": 384,
+   "max_new_tokens": 384,
+   "oom": false,
+   "new_tokens": 384,
+   "gen_s": 39.303035099990666,
+   "peak_alloc_gb": 5.883581161499023,
+   "probe": {
+    "embed": {
+     "calls": 384,
+     "positions_per_call_first10": [
+      1821,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "positions_per_call_set": [
+      1,
+      1821
+     ],
+     "max_transient_alloc_gb": 0.01389312744140625,
+     "min_largest_free_reserved_gb": 0.109375,
+     "min_free_on_card_gb": 0.8017578125,
+     "last_call": {
+      "kind": "embed",
+      "positions": 1,
+      "alloc_before_gb": 4.805594444274902,
+      "reserved_before_gb": 6.044921875,
+      "largest_free_reserved_gb": 0.396484375,
+      "free_on_card_gb": 0.8017578125,
+      "transient_alloc_gb": 7.62939453125e-06,
+      "done": true
+     }
+    },
+    "lm_head": {
+     "calls": 384,
+     "positions_per_call_first10": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "positions_per_call_set": [
+      1
+     ],
+     "max_transient_alloc_gb": 0.00028324127197265625,
+     "min_largest_free_reserved_gb": 0.396484375,
+     "min_free_on_card_gb": 0.8017578125,
+     "last_call": {
+      "kind": "lm_head",
+      "positions": 1,
+      "alloc_before_gb": 4.805691719055176,
+      "reserved_before_gb": 6.044921875,
+      "largest_free_reserved_gb": 0.396484375,
+      "free_on_card_gb": 0.8017578125,
+      "transient_alloc_gb": 0.00028324127197265625,
+      "done": true
+     }
+    }
+   }
+  }
+ ],
+ "embed_amendment_4": {
+  "module": "model.language_model.embed_tokens",
+  "stored_key": "model.language_model.embed_tokens.weight",
+  "shape": [
+   151936,
+   4096
+  ],
+  "dtype": "torch.bfloat16",
+  "device": "cpu",
+  "padding_idx": null,
+  "hook_removed": "AlignDevicesHook"
+ },
+ "offloaded_after_amendment_4": [],
+ "embedding_equal_hook_vs_cpu": true,
+ "embedding_dtype": [
+  "torch.bfloat16",
+  "torch.bfloat16"
+ ],
+ "end": "2026-11-29T08:07:00Z"
+}

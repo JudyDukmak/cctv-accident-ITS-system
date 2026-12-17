@@ -1,0 +1,40 @@
+command: HF_HUB_OFFLINE=1 .venv-vlm/Scripts/python.exe type_vlm8b_stage3_run.py
+start: 2026-11-27T15:04:27Z
+W1127 18:04:31.499000 10764 .venv-vlm\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+2026-11-27T15:04:31Z 0 clips already done, 755 to do
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   3%|▎         | 21/750 [00:00<00:04, 178.11it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:03, 187.66it/s]Loading weights:   8%|▊         | 62/750 [00:00<00:03, 180.98it/s]Loading weights:  11%|█         | 81/750 [00:00<00:03, 173.58it/s]Loading weights:  13%|█▎        | 101/750 [00:00<00:04, 161.29it/s]Loading weights:  16%|█▋        | 122/750 [00:00<00:03, 160.67it/s]Loading weights:  19%|█▉        | 145/750 [00:00<00:03, 173.51it/s]Loading weights:  22%|██▏       | 164/750 [00:00<00:03, 171.98it/s]Loading weights:  24%|██▍       | 182/750 [00:01<00:03, 168.95it/s]Loading weights:  27%|██▋       | 200/750 [00:01<00:03, 163.30it/s]Loading weights:  29%|██▉       | 219/750 [00:01<00:03, 169.76it/s]Loading weights:  32%|███▏      | 237/750 [00:01<00:03, 157.14it/s]Loading weights:  34%|███▍      | 254/750 [00:01<00:03, 160.15it/s]Loading weights:  37%|███▋      | 277/750 [00:01<00:02, 174.23it/s]Loading weights:  39%|███▉      | 295/750 [00:01<00:02, 172.33it/s]Loading weights:  42%|████▏     | 313/750 [00:01<00:02, 169.45it/s]Loading weights:  44%|████▍     | 332/750 [00:01<00:02, 168.83it/s]Loading weights:  47%|████▋     | 350/750 [00:02<00:02, 170.13it/s]Loading weights:  49%|████▉     | 368/750 [00:02<00:02, 162.21it/s]Loading weights:  52%|█████▏    | 387/750 [00:02<00:02, 162.43it/s]Loading weights:  59%|█████▉    | 441/750 [00:02<00:01, 264.18it/s]Loading weights:  66%|██████▋   | 497/750 [00:02<00:00, 340.51it/s]Loading weights:  76%|███████▌  | 567/750 [00:02<00:00, 430.51it/s]Loading weights:  85%|████████▍ | 637/750 [00:02<00:00, 500.07it/s]Loading weights:  94%|█████████▎| 703/750 [00:02<00:00, 539.65it/s]Loading weights: 100%|██████████| 750/750 [00:03<00:00, 245.95it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+step 2: loaded in 5.8 s; GPU allocated 4.41 GB (reserved 4.41 GB); 4-bit modules {'visual': 0, 'language_model': 252, 'other': 0}; on CPU {}
+2026-11-27T15:04:37Z loaded in 5.8 s; GPU 4.41 GB; 4-bit {'visual': 0, 'language_model': 252, 'other': 0}
+2026-11-27T15:06:43Z 25/755 done; this session 25 in 2.1 min (5.02 s/clip); last peak 5.89 GB
+2026-11-27T15:08:50Z 50/755 done; this session 50 in 4.2 min (5.05 s/clip); last peak 5.89 GB
+2026-11-27T15:10:56Z 75/755 done; this session 75 in 6.3 min (5.04 s/clip); last peak 5.89 GB
+2026-11-27T15:12:59Z 100/755 done; this session 100 in 8.4 min (5.02 s/clip); last peak 5.89 GB
+2026-11-27T15:14:59Z 125/755 done; this session 125 in 10.4 min (4.97 s/clip); last peak 5.89 GB
+2026-11-27T15:16:55Z 150/755 done; this session 150 in 12.3 min (4.92 s/clip); last peak 5.89 GB
+2026-11-27T15:18:52Z 175/755 done; this session 175 in 14.2 min (4.88 s/clip); last peak 5.89 GB
+2026-11-27T15:20:49Z 200/755 done; this session 200 in 16.2 min (4.86 s/clip); last peak 5.90 GB
+2026-11-27T15:22:50Z 225/755 done; this session 225 in 18.2 min (4.86 s/clip); last peak 5.89 GB
+2026-11-27T15:24:56Z 250/755 done; this session 250 in 20.3 min (4.87 s/clip); last peak 5.89 GB
+2026-11-27T15:27:01Z 275/755 done; this session 275 in 22.4 min (4.89 s/clip); last peak 5.89 GB
+2026-11-27T15:29:06Z 300/755 done; this session 300 in 24.5 min (4.90 s/clip); last peak 5.89 GB
+2026-11-27T15:31:10Z 325/755 done; this session 325 in 26.5 min (4.90 s/clip); last peak 5.89 GB
+2026-11-27T15:33:10Z 350/755 done; this session 350 in 28.5 min (4.89 s/clip); last peak 5.89 GB
+2026-11-27T15:35:08Z 375/755 done; this session 375 in 30.5 min (4.88 s/clip); last peak 5.89 GB
+2026-11-27T15:37:04Z 400/755 done; this session 400 in 32.4 min (4.87 s/clip); last peak 5.89 GB
+2026-11-27T15:39:02Z 425/755 done; this session 425 in 34.4 min (4.86 s/clip); last peak 5.89 GB
+2026-11-27T15:41:00Z 450/755 done; this session 450 in 36.4 min (4.85 s/clip); last peak 5.89 GB
+2026-11-27T15:42:54Z 475/755 done; this session 475 in 38.3 min (4.84 s/clip); last peak 5.90 GB
+2026-11-27T15:44:57Z 500/755 done; this session 500 in 40.3 min (4.84 s/clip); last peak 5.89 GB
+2026-11-27T15:46:57Z 525/755 done; this session 525 in 42.3 min (4.84 s/clip); last peak 5.89 GB
+2026-11-27T15:48:57Z 550/755 done; this session 550 in 44.3 min (4.84 s/clip); last peak 5.89 GB
+2026-11-27T15:51:06Z 575/755 done; this session 575 in 46.5 min (4.85 s/clip); last peak 5.89 GB
+2026-11-27T15:53:14Z 600/755 done; this session 600 in 48.6 min (4.86 s/clip); last peak 5.89 GB
+2026-11-27T15:55:24Z 625/755 done; this session 625 in 50.8 min (4.87 s/clip); last peak 5.89 GB
+2026-11-27T15:58:12Z 650/755 done; this session 650 in 53.6 min (4.95 s/clip); last peak 5.89 GB
+2026-11-27T16:02:17Z 675/755 done; this session 675 in 57.7 min (5.13 s/clip); last peak 5.89 GB
+2026-11-27T16:06:17Z 700/755 done; this session 700 in 61.7 min (5.29 s/clip); last peak 5.89 GB
+2026-11-27T16:10:03Z 725/755 done; this session 725 in 65.4 min (5.41 s/clip); last peak 5.89 GB
+2026-11-27T16:13:56Z 750/755 done; this session 750 in 69.3 min (5.54 s/clip); last peak 5.89 GB
+2026-11-27T16:14:43Z session end: 755 clips this session; 755/755 in the scores file
+exit 0

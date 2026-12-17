@@ -1,0 +1,2253 @@
+{
+ "n": 150,
+ "sample": {
+  "rule": "stratified by true type: all single clips; the rest split as evenly as possible over head-on, rear-end, t-bone, sideswipe (remainder to the earliest of these in that order); within a type, numpy default_rng(0).choice(indices of that type in the 755 sorted by rgb_path, size, replace=False), types drawn in the order head-on, rear-end, t-bone, sideswipe from one generator",
+  "seed": 0,
+  "quota_per_type": {
+   "head-on": 35,
+   "rear-end": 34,
+   "t-bone": 34,
+   "sideswipe": 34,
+   "single": 13
+  },
+  "n_per_type_in_fold1": {
+   "head-on": 174,
+   "rear-end": 277,
+   "t-bone": 184,
+   "sideswipe": 107,
+   "single": 13
+  }
+ },
+ "sample_sha256": "c1423a78021f7f6ab4572b4a48a14ea336dc6bd0c6201170e4b13fbb7a35d098",
+ "models": {
+  "stage4b_cot": {
+   "n": 150,
+   "accuracy": 0.3333333333333333,
+   "macro_accuracy": 0.34146089204912733,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.02857142857142857,
+    "rear-end": 0.47058823529411764,
+    "t-bone": 0.8235294117647058,
+    "sideswipe": 0.0,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 35,
+    "rear-end": 34,
+    "t-bone": 34,
+    "sideswipe": 34,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     1,
+     2,
+     31,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     16,
+     14,
+     1,
+     2,
+     0
+    ],
+    [
+     0,
+     5,
+     28,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     23,
+     10,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     4,
+     1,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.13772893772893774,
+     0.6040723981900452
+    ],
+    "mean": 0.34664619047619044
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 150,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.27220377029016735,
+     0.40865990388784507
+    ],
+    "mean": 0.34021959046378336
+   },
+   "success": false
+  },
+  "stage2_greedy": {
+   "n": 150,
+   "accuracy": 0.3333333333333333,
+   "macro_accuracy": 0.3416289592760181,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.0,
+    "rear-end": 0.058823529411764705,
+    "t-bone": 0.8823529411764706,
+    "sideswipe": 0.38235294117647056,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 35,
+    "rear-end": 34,
+    "t-bone": 34,
+    "sideswipe": 34,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     0,
+     1,
+     29,
+     4,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     15,
+     14,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     30,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     17,
+     13,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     6,
+     2,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.14705882352941177,
+     0.6323529411764706
+    ],
+    "mean": 0.3459338235294117
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 150,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2746033191020186,
+     0.4123636665192393
+    ],
+    "mean": 0.34124146887542633
+   },
+   "success": false
+  },
+  "stage3_uncalibrated": {
+   "n": 150,
+   "accuracy": 0.3333333333333333,
+   "macro_accuracy": 0.3416289592760181,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.0,
+    "rear-end": 0.08823529411764706,
+    "t-bone": 0.8823529411764706,
+    "sideswipe": 0.35294117647058826,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 35,
+    "rear-end": 34,
+    "t-bone": 34,
+    "sideswipe": 34,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     0,
+     1,
+     29,
+     4,
+     1,
+     0
+    ],
+    [
+     0,
+     3,
+     15,
+     13,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     30,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     17,
+     12,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     6,
+     2,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.14705882352941177,
+     0.6176470588235294
+    ],
+    "mean": 0.3460343137254902
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 150,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2720456575543626,
+     0.41195934131228246
+    ],
+    "mean": 0.34147363777238443
+   },
+   "success": false
+  },
+  "stage3_calibrated": {
+   "n": 150,
+   "accuracy": 0.37333333333333335,
+   "macro_accuracy": 0.3755785391079508,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.22857142857142856,
+    "rear-end": 0.14705882352941177,
+    "t-bone": 0.7941176470588235,
+    "sideswipe": 0.3235294117647059,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 35,
+    "rear-end": 34,
+    "t-bone": 34,
+    "sideswipe": 34,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     8,
+     0,
+     24,
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     5,
+     12,
+     11,
+     4,
+     0
+    ],
+    [
+     2,
+     0,
+     27,
+     5,
+     0,
+     0
+    ],
+    [
+     1,
+     9,
+     12,
+     11,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     6,
+     2,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.23305322128851538,
+     0.5588235294117647
+    ],
+    "mean": 0.3785111904761905
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 150,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2966603844869216,
+     0.45358124149097107
+    ],
+    "mean": 0.3762689889789996
+   },
+   "success": true
+  },
+  "majority_scenario_folds": {
+   "n": 150,
+   "accuracy": 0.22666666666666666,
+   "macro_accuracy": 0.2,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.0,
+    "rear-end": 1.0,
+    "t-bone": 0.0,
+    "sideswipe": 0.0,
+    "single": 0.0
+   },
+   "n_per_type": {
+    "head-on": 35,
+    "rear-end": 34,
+    "t-bone": 34,
+    "sideswipe": 34,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     0,
+     35,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     34,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     34,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     34,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     13,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "mean": 0.20028333333333334
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 150,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2,
+     0.2
+    ],
+    "mean": 0.20000000000000004
+   },
+   "success": false
+  }
+ },
+ "splits": {
+  "true_box_vs_crop": {
+   "fully inside": {
+    "stage4b_cot": {
+     "n": 90,
+     "accuracy": 0.37777777777777777,
+     "macro_accuracy": 0.3025641025641026,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 0.5,
+      "t-bone": 0.8461538461538461,
+      "sideswipe": 0.0,
+      "single": 0.16666666666666666
+     },
+     "n_per_type": {
+      "head-on": 21,
+      "rear-end": 22,
+      "t-bone": 26,
+      "sideswipe": 15,
+      "single": 6
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       1,
+       20,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       11,
+       10,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       3,
+       22,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       10,
+       4,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       2,
+       1,
+       1,
+       1,
+       0
+      ]
+     ]
+    },
+    "stage2_greedy": {
+     "n": 90,
+     "accuracy": 0.3333333333333333,
+     "macro_accuracy": 0.2817715617715618,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 0.09090909090909091,
+      "t-bone": 0.8846153846153846,
+      "sideswipe": 0.26666666666666666,
+      "single": 0.16666666666666666
+     },
+     "n_per_type": {
+      "head-on": 21,
+      "rear-end": 22,
+      "t-bone": 26,
+      "sideswipe": 15,
+      "single": 6
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       0,
+       21,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       13,
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       23,
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       3,
+       8,
+       4,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       2,
+       1,
+       0
+      ]
+     ]
+    },
+    "stage3_uncalibrated": {
+     "n": 90,
+     "accuracy": 0.3333333333333333,
+     "macro_accuracy": 0.2817715617715618,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 0.09090909090909091,
+      "t-bone": 0.8846153846153846,
+      "sideswipe": 0.26666666666666666,
+      "single": 0.16666666666666666
+     },
+     "n_per_type": {
+      "head-on": 21,
+      "rear-end": 22,
+      "t-bone": 26,
+      "sideswipe": 15,
+      "single": 6
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       0,
+       21,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       13,
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       23,
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       3,
+       8,
+       4,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       2,
+       1,
+       0
+      ]
+     ]
+    },
+    "stage3_calibrated": {
+     "n": 90,
+     "accuracy": 0.34444444444444444,
+     "macro_accuracy": 0.2926939726939727,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.047619047619047616,
+      "rear-end": 0.13636363636363635,
+      "t-bone": 0.8461538461538461,
+      "sideswipe": 0.26666666666666666,
+      "single": 0.16666666666666666
+     },
+     "n_per_type": {
+      "head-on": 21,
+      "rear-end": 22,
+      "t-bone": 26,
+      "sideswipe": 15,
+      "single": 6
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       1,
+       0,
+       20,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       3,
+       11,
+       7,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       22,
+       3,
+       0,
+       0
+      ],
+      [
+       1,
+       4,
+       6,
+       4,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       2,
+       1,
+       0
+      ]
+     ]
+    },
+    "majority_scenario_folds": {
+     "n": 90,
+     "accuracy": 0.24444444444444444,
+     "macro_accuracy": 0.2,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 1.0,
+      "t-bone": 0.0,
+      "sideswipe": 0.0,
+      "single": 0.0
+     },
+     "n_per_type": {
+      "head-on": 21,
+      "rear-end": 22,
+      "t-bone": 26,
+      "sideswipe": 15,
+      "single": 6
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       21,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       22,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       26,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       15,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "outside": {
+    "stage4b_cot": {
+     "n": 28,
+     "accuracy": 0.2857142857142857,
+     "macro_accuracy": 0.27285714285714285,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 0.25,
+      "t-bone": 0.7142857142857143,
+      "sideswipe": 0.0,
+      "single": 0.4
+     },
+     "n_per_type": {
+      "head-on": 5,
+      "rear-end": 4,
+      "t-bone": 7,
+      "sideswipe": 7,
+      "single": 5
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       1,
+       3,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       2,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       5,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       3,
+       4,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "stage2_greedy": {
+     "n": 28,
+     "accuracy": 0.39285714285714285,
+     "macro_accuracy": 0.3371428571428571,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 0.0,
+      "t-bone": 0.8571428571428571,
+      "sideswipe": 0.42857142857142855,
+      "single": 0.4
+     },
+     "n_per_type": {
+      "head-on": 5,
+      "rear-end": 4,
+      "t-bone": 7,
+      "sideswipe": 7,
+      "single": 5
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       0,
+       3,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       6,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "stage3_uncalibrated": {
+     "n": 28,
+     "accuracy": 0.42857142857142855,
+     "macro_accuracy": 0.3871428571428572,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 0.25,
+      "t-bone": 0.8571428571428571,
+      "sideswipe": 0.42857142857142855,
+      "single": 0.4
+     },
+     "n_per_type": {
+      "head-on": 5,
+      "rear-end": 4,
+      "t-bone": 7,
+      "sideswipe": 7,
+      "single": 5
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       0,
+       3,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       6,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "stage3_calibrated": {
+     "n": 28,
+     "accuracy": 0.35714285714285715,
+     "macro_accuracy": 0.34142857142857136,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.2,
+      "rear-end": 0.25,
+      "t-bone": 0.5714285714285714,
+      "sideswipe": 0.2857142857142857,
+      "single": 0.4
+     },
+     "n_per_type": {
+      "head-on": 5,
+      "rear-end": 4,
+      "t-bone": 7,
+      "sideswipe": 7,
+      "single": 5
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       1,
+       0,
+       2,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       1,
+       0,
+       4,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       3,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       3,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "majority_scenario_folds": {
+     "n": 28,
+     "accuracy": 0.14285714285714285,
+     "macro_accuracy": 0.2,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 1.0,
+      "t-bone": 0.0,
+      "sideswipe": 0.0,
+      "single": 0.0
+     },
+     "n_per_type": {
+      "head-on": 5,
+      "rear-end": 4,
+      "t-bone": 7,
+      "sideswipe": 7,
+      "single": 5
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       5,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       5,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "partly inside": {
+    "stage4b_cot": {
+     "n": 32,
+     "accuracy": 0.25,
+     "macro_accuracy": 0.5222222222222223,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.1111111111111111,
+      "rear-end": 0.5,
+      "t-bone": 1.0,
+      "sideswipe": 0.0,
+      "single": 1.0
+     },
+     "n_per_type": {
+      "head-on": 9,
+      "rear-end": 8,
+      "t-bone": 1,
+      "sideswipe": 12,
+      "single": 2
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       1,
+       0,
+       8,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       4,
+       2,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       10,
+       2,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "stage2_greedy": {
+     "n": 32,
+     "accuracy": 0.28125,
+     "macro_accuracy": 0.5,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 0.0,
+      "t-bone": 1.0,
+      "sideswipe": 0.5,
+      "single": 1.0
+     },
+     "n_per_type": {
+      "head-on": 9,
+      "rear-end": 8,
+      "t-bone": 1,
+      "sideswipe": 12,
+      "single": 2
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       1,
+       5,
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       5,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       6,
+       6,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "stage3_uncalibrated": {
+     "n": 32,
+     "accuracy": 0.25,
+     "macro_accuracy": 0.4833333333333334,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 0.0,
+      "t-bone": 1.0,
+      "sideswipe": 0.4166666666666667,
+      "single": 1.0
+     },
+     "n_per_type": {
+      "head-on": 9,
+      "rear-end": 8,
+      "t-bone": 1,
+      "sideswipe": 12,
+      "single": 2
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       1,
+       5,
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       5,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       6,
+       5,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "stage3_calibrated": {
+     "n": 32,
+     "accuracy": 0.46875,
+     "macro_accuracy": 0.6416666666666666,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.6666666666666666,
+      "rear-end": 0.125,
+      "t-bone": 1.0,
+      "sideswipe": 0.4166666666666667,
+      "single": 1.0
+     },
+     "n_per_type": {
+      "head-on": 9,
+      "rear-end": 8,
+      "t-bone": 1,
+      "sideswipe": 12,
+      "single": 2
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       6,
+       0,
+       2,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       3,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       3,
+       3,
+       5,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    "majority_scenario_folds": {
+     "n": 32,
+     "accuracy": 0.25,
+     "macro_accuracy": 0.2,
+     "n_types_in_macro": 5,
+     "recall": {
+      "head-on": 0.0,
+      "rear-end": 1.0,
+      "t-bone": 0.0,
+      "sideswipe": 0.0,
+      "single": 0.0
+     },
+     "n_per_type": {
+      "head-on": 9,
+      "rear-end": 8,
+      "t-bone": 1,
+      "sideswipe": 12,
+      "single": 2
+     },
+     "n_invalid": 0,
+     "confusion": [
+      [
+       0,
+       9,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       8,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "reference_all_755": {
+  "stage2_greedy": {
+   "n": 755,
+   "accuracy": 0.3072847682119205,
+   "macro_accuracy": 0.343949923161215,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.0,
+    "rear-end": 0.10108303249097472,
+    "t-bone": 0.8695652173913043,
+    "sideswipe": 0.3644859813084112,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     0,
+     2,
+     151,
+     14,
+     7,
+     0
+    ],
+    [
+     0,
+     28,
+     125,
+     107,
+     17,
+     0
+    ],
+    [
+     0,
+     1,
+     160,
+     21,
+     2,
+     0
+    ],
+    [
+     0,
+     6,
+     60,
+     39,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     6,
+     2,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.15518967126646196,
+     0.6170255993498578
+    ],
+    "mean": 0.34825944484866445
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2855360355789097,
+     0.40392657094660034
+    ],
+    "mean": 0.34407848108241545
+   },
+   "success": false
+  },
+  "stage3_uncalibrated": {
+   "n": 755,
+   "accuracy": 0.3033112582781457,
+   "macro_accuracy": 0.3371953093078461,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.0,
+    "rear-end": 0.10469314079422383,
+    "t-bone": 0.8695652173913043,
+    "sideswipe": 0.32710280373831774,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     0,
+     2,
+     151,
+     14,
+     7,
+     0
+    ],
+    [
+     0,
+     29,
+     126,
+     105,
+     17,
+     0
+    ],
+    [
+     0,
+     1,
+     160,
+     20,
+     3,
+     0
+    ],
+    [
+     0,
+     8,
+     62,
+     35,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     6,
+     2,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.14393198151084718,
+     0.5983340105648111
+    ],
+    "mean": 0.3416229878157011
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2792376342028406,
+     0.3961943468547347
+    ],
+    "mean": 0.33736706857115983
+   },
+   "success": false
+  },
+  "stage3_calibrated": {
+   "n": 755,
+   "accuracy": 0.32980132450331123,
+   "macro_accuracy": 0.3494639784416823,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.12643678160919541,
+    "rear-end": 0.17328519855595667,
+    "t-bone": 0.782608695652174,
+    "sideswipe": 0.2803738317757009,
+    "single": 0.38461538461538464
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     22,
+     2,
+     127,
+     9,
+     14,
+     0
+    ],
+    [
+     22,
+     48,
+     95,
+     91,
+     21,
+     0
+    ],
+    [
+     10,
+     2,
+     144,
+     22,
+     6,
+     0
+    ],
+    [
+     2,
+     25,
+     43,
+     30,
+     7,
+     0
+    ],
+    [
+     0,
+     0,
+     6,
+     2,
+     5,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.193365270646951,
+     0.5314912637139374
+    ],
+    "mean": 0.3529938364808846
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.29055187628818,
+     0.41020023577051423
+    ],
+    "mean": 0.3498854142305663
+   },
+   "success": false
+  },
+  "majority_scenario_folds": {
+   "n": 755,
+   "accuracy": 0.36688741721854307,
+   "macro_accuracy": 0.2,
+   "n_types_in_macro": 5,
+   "recall": {
+    "head-on": 0.0,
+    "rear-end": 1.0,
+    "t-bone": 0.0,
+    "sideswipe": 0.0,
+    "single": 0.0
+   },
+   "n_per_type": {
+    "head-on": 174,
+    "rear-end": 277,
+    "t-bone": 184,
+    "sideswipe": 107,
+    "single": 13
+   },
+   "n_invalid": 0,
+   "confusion": [
+    [
+     0,
+     174,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     277,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     184,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     107,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     13,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "bootstrap_scenario": {
+    "unit": "scenario",
+    "n_units": 5,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "mean": 0.20028333333333334
+   },
+   "bootstrap_clip": {
+    "unit": "clip",
+    "n_units": 755,
+    "n": 2000,
+    "seed": 0,
+    "ci95": [
+     0.2,
+     0.2
+    ],
+    "mean": 0.20000000000000004
+   },
+   "success": false
+  }
+ },
+ "stage3_q_all_755": {
+  "head-on": 4.2715837020400426e-05,
+  "rear-end": 0.06639612318519529,
+  "t-bone": 0.6548068044068331,
+  "sideswipe": 0.23046673078297777,
+  "single": 0.04828762578797313
+ },
+ "answer_distribution": {
+  "stage4b_cot": {
+   "head-on": 4,
+   "rear-end": 48,
+   "t-bone": 87,
+   "sideswipe": 3,
+   "single": 8,
+   "invalid": 0
+  },
+  "stage2_greedy": {
+   "head-on": 0,
+   "rear-end": 7,
+   "t-bone": 97,
+   "sideswipe": 37,
+   "single": 9,
+   "invalid": 0
+  },
+  "stage3_uncalibrated": {
+   "head-on": 0,
+   "rear-end": 9,
+   "t-bone": 97,
+   "sideswipe": 35,
+   "single": 9,
+   "invalid": 0
+  },
+  "stage3_calibrated": {
+   "head-on": 13,
+   "rear-end": 14,
+   "t-bone": 81,
+   "sideswipe": 30,
+   "single": 12,
+   "invalid": 0
+  }
+ },
+ "invalid": {
+  "count": 0,
+  "by_reason": {},
+  "hit_token_limit": 0,
+  "examples": []
+ },
+ "generation": {
+  "new_tokens_mean": 94.42,
+  "new_tokens_median": 88.0,
+  "new_tokens_max": 184,
+  "hit_token_limit": 0,
+  "stopped_at_eos": 150,
+  "gen_s_mean": 10.788866831334309,
+  "gen_s_max": 18.955623700050637,
+  "s_per_token_mean": 0.11587117707705817,
+  "clip_s_mean": 11.478894658088684,
+  "total_h": 0.4782872774203618,
+  "peak_alloc_gb_max": 6.027644157409668,
+  "peak_reserved_gb_max": 6.205078125
+ },
+ "same_prediction_4b_vs": {
+  "stage2_greedy": 88,
+  "stage3_uncalibrated": 89,
+  "stage3_calibrated": 84
+ },
+ "perception": {
+  "table": {
+   "head-on": {
+    "same": 2,
+    "opposite": 4,
+    "crossing": 25,
+    "unclear": 4
+   },
+   "rear-end": {
+    "same": 16,
+    "opposite": 3,
+    "crossing": 8,
+    "unclear": 7
+   },
+   "t-bone": {
+    "same": 6,
+    "opposite": 2,
+    "crossing": 24,
+    "unclear": 2
+   },
+   "sideswipe": {
+    "same": 20,
+    "opposite": 5,
+    "crossing": 4,
+    "unclear": 5
+   },
+   "single": {
+    "same": 3,
+    "opposite": 3,
+    "crossing": 3,
+    "unclear": 4
+   }
+  },
+  "share_matching_expected": {
+   "head-on": 0.11428571428571428,
+   "rear-end": 0.47058823529411764,
+   "t-bone": 0.7058823529411765,
+   "sideswipe": 0.7352941176470589,
+   "single": null
+  },
+  "step2_marker_missing": 0,
+  "relation_vs_answer": {
+   "same": {
+    "head-on": 0,
+    "rear-end": 44,
+    "t-bone": 0,
+    "sideswipe": 3,
+    "single": 0
+   },
+   "opposite": {
+    "head-on": 4,
+    "rear-end": 3,
+    "t-bone": 10,
+    "sideswipe": 0,
+    "single": 0
+   },
+   "crossing": {
+    "head-on": 0,
+    "rear-end": 0,
+    "t-bone": 63,
+    "sideswipe": 0,
+    "single": 1
+   },
+   "unclear": {
+    "head-on": 0,
+    "rear-end": 1,
+    "t-bone": 14,
+    "sideswipe": 0,
+    "single": 7
+   }
+  }
+ },
+ "random_20": [
+  {
+   "index": 2,
+   "clip": "Town05_head-on_clear_04",
+   "true_type": "head-on",
+   "parsed": "t-bone",
+   "relation": "unclear",
+   "answer": "Step 1:\n- Blue car: moving left to right, then turns sharply downward (toward bottom of frame).\n- Red car: moving left to right, then stops near bottom.\n- White car: moving left to right, then turns sharply upward (toward top of frame).\n\nStep 2:\n- Directions: The blue car and red car were moving in the same direction (left to right) before the collision. The white car was moving in the same direction but was not involved in the collision with the blue or red car. The collision occurred between the blue car and the red car, which were crossing paths at about 90 degrees as the blue car turned downward and the red car was stationary. The front of the blue car made contact with the rear of the red car.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 5,
+   "clip": "Town05_head-on_clear_26",
+   "true_type": "head-on",
+   "parsed": "rear-end",
+   "relation": "same",
+   "answer": "Step 1:\n- Red car (with gray roof): moving left to right, approaching the intersection.\n- Yellow car: moving left to right, approaching the intersection.\n- Red pickup truck (appears at 0:04): moving left to right, entering the intersection from below.\n\nStep 2:\n- The two vehicles (red car and yellow car) were moving in the same direction (left to right), but the red pickup truck entered the intersection from below and collided with the rear of the red car. The red pickup truck\u2019s rear made contact with the red car\u2019s rear.\n\n{\"type\": \"rear-end\"}"
+  },
+  {
+   "index": 10,
+   "clip": "Town05_head-on_night_39",
+   "true_type": "head-on",
+   "parsed": "t-bone",
+   "relation": "crossing",
+   "answer": "Step 1: \n- The white SUV is moving toward the camera, then turns right and drives away.\n- The dark vehicle is moving from left to right, crossing the frame, and appears to be turning or changing lanes.\n\nStep 2:\n- The vehicles were moving in crossing paths at about 90 degrees.\n- The front of the white SUV made contact with the side of the dark vehicle.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 24,
+   "clip": "Town05_head-on_sunset_30",
+   "true_type": "head-on",
+   "parsed": "t-bone",
+   "relation": "crossing",
+   "answer": "Step 1:\n- The white bus was moving right to left, turning into the intersection.\n- The gray van was moving left to right, crossing the intersection.\n- The red car was stationary or moving slowly in the same direction as the van, but not directly involved in the collision.\n\nStep 2:\n- The two vehicles (bus and van) were crossing at about 90 degrees.\n- The front of the bus made contact with the side of the van.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 36,
+   "clip": "Town05_rear-end_clear_212",
+   "true_type": "rear-end",
+   "parsed": "rear-end",
+   "relation": "opposite",
+   "answer": "Step 1: The silver car is moving toward the camera, slowing down. The red car is partially visible on the right, moving away from the camera.\n\nStep 2: The two vehicles were moving in opposite directions. The front of the silver car made contact with the rear of the red car.\n\n{\"type\": \"rear-end\"}"
+  },
+  {
+   "index": 41,
+   "clip": "Town05_rear-end_night_209",
+   "true_type": "rear-end",
+   "parsed": "head-on",
+   "relation": "opposite",
+   "answer": "Step 1: The red car is moving right to left in its lane, and the white van is moving left to right in its lane. The red car\u2019s front bumper makes contact with the white van\u2019s rear bumper.\n\nStep 2: The two vehicles were moving in opposite directions. The front of the red car hit the rear of the white van.\n\n{\"type\": \"head-on\"}"
+  },
+  {
+   "index": 67,
+   "clip": "Town05_rear-end_wet_145",
+   "true_type": "rear-end",
+   "parsed": "t-bone",
+   "relation": "crossing",
+   "answer": "Step 1:\n- Fire truck: moving left to right, approaching the intersection.\n- Car: moving right to left, entering the intersection from the top-left.\n\nStep 2:\n- Directions: crossing at about 90 degrees.\n- Contact: front of the car hits the side of the fire truck.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 72,
+   "clip": "Town05_sideswipe_clear_08",
+   "true_type": "sideswipe",
+   "parsed": "rear-end",
+   "relation": "same",
+   "answer": "Step 1:\n- Red car: moving toward the camera (down the road), in the right lane.\n- Black truck: moving toward the camera (down the road), in the left lane, overtaking or approaching from behind.\n\nStep 2:\n- Same direction (both moving toward the camera).\n- Contact: front of the red car hits the rear of the black truck.\n\n{\"type\": \"rear-end\"}"
+  },
+  {
+   "index": 80,
+   "clip": "Town05_sideswipe_clear_45",
+   "true_type": "sideswipe",
+   "parsed": "t-bone",
+   "relation": "crossing",
+   "answer": "Step 1:\n- Red car: moving away from the camera, in the same lane.\n- Fire truck: moving toward the camera, crossing into the red car\u2019s lane from the right.\n\nStep 2:\n- Directions: crossing at about 90 degrees.\n- Contact: front of fire truck hits side of red car.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 83,
+   "clip": "Town05_sideswipe_night_09",
+   "true_type": "sideswipe",
+   "parsed": "rear-end",
+   "relation": "opposite",
+   "answer": "Step 1: The blue vehicle is moving toward the camera (up the frame), and the yellow vehicle is moving away from the camera (down the frame). The black pickup truck is moving toward the camera (up the frame), and the red vehicle is moving away from the camera (down the frame). The collision appears to involve the blue vehicle and the black pickup truck, with the blue vehicle approaching from behind the black pickup truck.\n\nStep 2: The two vehicles were moving in opposite directions \u2014 the blue vehicle was approaching the black pickup truck from behind, and the black pickup truck was moving toward the camera while the blue vehicle was moving toward it. The front of the blue vehicle made contact with the rear of the black pickup truck.\n\n{\"type\": \"rear-end\"}"
+  },
+  {
+   "index": 84,
+   "clip": "Town05_sideswipe_night_27",
+   "true_type": "sideswipe",
+   "parsed": "head-on",
+   "relation": "opposite",
+   "answer": "Step 1:\n- The dark-colored pickup truck is moving from right to left across the frame, approaching the center of the frame.\n- The red vehicle enters from the right side of the frame and is moving left to right, crossing paths with the pickup truck.\n\nStep 2:\n- The vehicles were moving in opposite directions (pickup truck left to right? No, it's moving right to left \u2014 correction: pickup truck is moving left to right? Wait, re-examining: in frame 0:00, pickup is on the left side of the frame, and by 0:05 it has moved toward the center, so it\u2019s moving right to left. The red car enters from the right and moves left to right. So they are moving in opposite directions.\n- The front of the pickup truck makes contact with the rear of the red vehicle.\n\n{\"type\": \"head-on\"}"
+  },
+  {
+   "index": 87,
+   "clip": "Town05_sideswipe_rain_33",
+   "true_type": "sideswipe",
+   "parsed": "rear-end",
+   "relation": "same",
+   "answer": "Step 1: \n- The white van was moving left to right, slightly ahead of the silver sedan. \n- The silver sedan was moving left to right, in the same lane as the van, but slightly behind it.\n\nStep 2:\n- The two vehicles were moving in the same direction (left to right).\n- The front of the silver sedan made contact with the rear of the white van.\n\n{\"type\": \"rear-end\"}"
+  },
+  {
+   "index": 91,
+   "clip": "Town05_sideswipe_sunset_01",
+   "true_type": "sideswipe",
+   "parsed": "t-bone",
+   "relation": "unclear",
+   "answer": "Step 1:\n- The red car was moving forward in its lane, away from the camera.\n- The gray car was moving forward in its lane, away from the camera, and slightly to the left relative to the red car\u2019s path before impact.\n- The red car veered left into the gray car\u2019s lane.\n\nStep 2:\n- The two vehicles were moving in the same direction (away from the camera), but the red car crossed into the gray car\u2019s path.\n- The front of the red car made contact with the side of the gray car.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 92,
+   "clip": "Town05_sideswipe_sunset_05",
+   "true_type": "sideswipe",
+   "parsed": "rear-end",
+   "relation": "same",
+   "answer": "Step 1:\n- The white van: moving right to left, in the same lane as the black car, and approaching the black car from behind.\n- The black car: moving right to left, in the same lane, and being approached from behind by the white van.\n\nStep 2:\n- Same direction (both moving right to left).\n- Contact: front of the white van hits the rear of the black car.\n\n{\"type\": \"rear-end\"}"
+  },
+  {
+   "index": 106,
+   "clip": "Town07_single_clear_04",
+   "true_type": "single",
+   "parsed": "head-on",
+   "relation": "opposite",
+   "answer": "Step 1:\n- The white truck was moving downward (toward the bottom of the frame) along the road, turning slightly right as it approaches the intersection.\n- The white SUV was moving upward (toward the top of the frame) along the road, entering the intersection from the top-right, heading toward the center.\n\nStep 2:\n- The vehicles were moving in opposite directions (the truck going down, the SUV going up).\n- The front of the SUV made contact with the rear of the truck.\n\n{\"type\": \"head-on\"}"
+  },
+  {
+   "index": 111,
+   "clip": "Town07_single_sunset_03",
+   "true_type": "single",
+   "parsed": "t-bone",
+   "relation": "opposite",
+   "answer": "Step 1:\n- White van: moving right to left along the curve.\n- Silver sedan: moving left to right, entering the curve from the right, and appears to be turning into the path of the van.\n- Red car: not involved in collision; moving away from the scene after passing.\n\nStep 2:\n- The two vehicles were moving in opposite directions relative to each other along the curve.\n- The front of the silver sedan made contact with the rear of the white van.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 113,
+   "clip": "Town07_single_sunset_29",
+   "true_type": "single",
+   "parsed": "sideswipe",
+   "relation": "same",
+   "answer": "Step 1:\n- White SUV: moving left to right, approaching the green object.\n- Red car: moving left to right, behind the SUV, approaching the green object.\n\nStep 2:\n- Same direction (both left to right).\n- Contact: front of the white SUV hits the side of the green object (which is stationary).\n\n{\"type\": \"sideswipe\"}"
+  },
+  {
+   "index": 129,
+   "clip": "Town03_t-bone_night_47",
+   "true_type": "t-bone",
+   "parsed": "t-bone",
+   "relation": "opposite",
+   "answer": "Step 1: The yellow taxi is moving left to right across the frame, approaching the intersection. The red car is moving right to left, entering the frame from the bottom right, heading toward the center. The fire truck is partially visible, moving right to left behind the red car, but not yet in contact.\n\nStep 2: The two vehicles (yellow taxi and red car) were moving in opposite directions \u2014 the taxi from left to right, the red car from right to left. The front of the red car made contact with the rear of the yellow taxi.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 140,
+   "clip": "Town03_t-bone_sunset_30",
+   "true_type": "t-bone",
+   "parsed": "t-bone",
+   "relation": "crossing",
+   "answer": "Step 1: \n- The white and red vehicle was moving toward the bottom-left of the frame, likely turning or entering the intersection. \n- The black vehicle was moving toward the bottom-right of the frame, entering or navigating the intersection.\n\nStep 2:\n- The vehicles were crossing at about 90 degrees.\n- The front of the black vehicle made contact with the side of the white and red vehicle.\n\n{\"type\": \"t-bone\"}"
+  },
+  {
+   "index": 149,
+   "clip": "Town03_t-bone_wet_51",
+   "true_type": "t-bone",
+   "parsed": "t-bone",
+   "relation": "crossing",
+   "answer": "Step 1:\n- Red car: moving left to right, entering intersection.\n- Gray SUV: moving right to left, turning into the intersection.\n\nStep 2:\n- Directions: crossing at about 90 degrees.\n- Contact: front of red car hit side of gray SUV.\n\n{\"type\": \"t-bone\"}"
+  }
+ ],
+ "sessions": [
+  {
+   "start": "2026-11-29T08:12:02Z",
+   "run": "4b (AMENDMENT_4, 150-clip sample)",
+   "done_before": 0,
+   "todo": 150,
+   "stage4_plan_sha256": "d27e75056819bae4576b223d4c6cf6efeeecda539d18c964da5ee5fc0d3f3807",
+   "prompt_cot_sha256": "85f87cfea6c1aee22b3eabf6373255ae114e8b27173eb7632e288de333b3af5d",
+   "amendment_3_sha256": "a14e8dd6d72706eadbe7ad1ee020c19da2f2d15dfba6aa37d0092411ec6b2aea",
+   "amendment_4_sha256": "37002037105d20885cba970cef242b2fd6b1101d07e1a8fbbf256e54eb24523d",
+   "sample_sha256": "c1423a78021f7f6ab4572b4a48a14ea336dc6bd0c6201170e4b13fbb7a35d098",
+   "hf_hub_offline": "1",
+   "step": {
+    "step": 2,
+    "cpu": [
+     "embed_tokens",
+     "lm_head"
+    ],
+    "size": 448
+   },
+   "max_new_tokens": 384,
+   "power_start": "BatteryStatus 2 (2 = on AC mains), charge 80%",
+   "load_s": 6.115656852722168,
+   "mem_after_load_alloc_gb": 4.411757469177246,
+   "linear4bit_modules": {
+    "visual": 0,
+    "language_model": 252,
+    "other": 0
+   },
+   "device_map": {
+    "model.visual": 0,
+    "model.language_model.embed_tokens": "cpu",
+    "model.language_model.layers": 0,
+    "model.language_model.norm": 0,
+    "model.language_model.rotary_emb": 0,
+    "lm_head": "cpu"
+   },
+   "fields_differing_from_saved_except_skip_list": {
+    "llm_int8_enable_fp32_cpu_offload": [
+     false,
+     true
+    ]
+   },
+   "lm_head_amendment_3": {
+    "stored_key": "lm_head.weight",
+    "shape": [
+     151936,
+     4096
+    ],
+    "dtype": "torch.bfloat16",
+    "device": "cpu",
+    "hook_removed": "AlignDevicesHook"
+   },
+   "embed_amendment_4": {
+    "module": "model.language_model.embed_tokens",
+    "stored_key": "model.language_model.embed_tokens.weight",
+    "shape": [
+     151936,
+     4096
+    ],
+    "dtype": "torch.bfloat16",
+    "device": "cpu",
+    "padding_idx": null,
+    "hook_removed": "AlignDevicesHook"
+   },
+   "lm_head": "computed on the CPU (AMENDMENT_3)",
+   "embed_tokens": "looked up on the CPU (AMENDMENT_4)",
+   "offloaded_after": [],
+   "mem_after_cpu_modules_alloc_gb": 4.411757469177246,
+   "end": "2026-11-29T08:40:53Z",
+   "done_this_session": 150,
+   "seconds_this_session": 1725.1084849834442,
+   "done_total": 150,
+   "power_end": "BatteryStatus 2 (2 = on AC mains), charge 80%"
+  }
+ ],
+ "equivalence_check": {
+  "start": "2026-11-29T08:08:20Z",
+  "amendment_3_sha256": "a14e8dd6d72706eadbe7ad1ee020c19da2f2d15dfba6aa37d0092411ec6b2aea",
+  "amendment_4_sha256": "37002037105d20885cba970cef242b2fd6b1101d07e1a8fbbf256e54eb24523d",
+  "tolerance": 0.05,
+  "pass": true,
+  "reason": "answers equal to stage 2 on 5/5 clips; scores within 0.05 of stage 3 on 5/5 clips (max difference 0.0000)",
+  "clips": [
+   {
+    "clip_index": 26,
+    "answer_equal": true,
+    "max_abs_diff": 0.0,
+    "scores_within_tol": true,
+    "peak_alloc_gb": 5.886228561401367,
+    "gen_s": 3.327715800027363
+   },
+   {
+    "clip_index": 355,
+    "answer_equal": true,
+    "max_abs_diff": 0.0,
+    "scores_within_tol": true,
+    "peak_alloc_gb": 5.8923821449279785,
+    "gen_s": 3.0883710000198334
+   },
+   {
+    "clip_index": 384,
+    "answer_equal": true,
+    "max_abs_diff": 0.0,
+    "scores_within_tol": true,
+    "peak_alloc_gb": 5.886228561401367,
+    "gen_s": 2.9856075000716373
+   },
+   {
+    "clip_index": 568,
+    "answer_equal": true,
+    "max_abs_diff": 0.0,
+    "scores_within_tol": true,
+    "peak_alloc_gb": 5.886228561401367,
+    "gen_s": 2.9399954000255093
+   },
+   {
+    "clip_index": 716,
+    "answer_equal": true,
+    "max_abs_diff": 0.0,
+    "scores_within_tol": true,
+    "peak_alloc_gb": 5.886228561401367,
+    "gen_s": 3.149373499909416
+   }
+  ],
+  "power_start": "BatteryStatus 2 (2 = on AC mains), charge 80%",
+  "load_s": 6.062497615814209,
+  "mem_after_load_alloc_gb": 4.411757469177246,
+  "linear4bit_modules": {
+   "visual": 0,
+   "language_model": 252,
+   "other": 0
+  },
+  "mem_after_cpu_modules_alloc_gb": 4.411757469177246,
+  "lm_head_amendment_3": {
+   "stored_key": "lm_head.weight",
+   "shape": [
+    151936,
+    4096
+   ],
+   "dtype": "torch.bfloat16",
+   "device": "cpu",
+   "hook_removed": "AlignDevicesHook"
+  },
+  "embed_amendment_4": {
+   "module": "model.language_model.embed_tokens",
+   "stored_key": "model.language_model.embed_tokens.weight",
+   "shape": [
+    151936,
+    4096
+   ],
+   "dtype": "torch.bfloat16",
+   "device": "cpu",
+   "padding_idx": null,
+   "hook_removed": "AlignDevicesHook"
+  },
+  "offloaded_after": [],
+  "cpu_calls": {
+   "lm_head_calls": 75,
+   "lm_head_positions": 125,
+   "embed_calls": 75,
+   "embed_positions": 18335
+  },
+  "end": "2026-11-29T08:09:00Z"
+ },
+ "smoke_gate": {
+  "start": "2026-11-29T08:09:02Z",
+  "amendment_4_sha256": "37002037105d20885cba970cef242b2fd6b1101d07e1a8fbbf256e54eb24523d",
+  "peak_max_gb": 7.5,
+  "min_parse": 4,
+  "pass": true,
+  "reason": "5 clips; peak GPU allocated 6.02 GB (limit 7.5); 5/5 answers parse (need 4)",
+  "n_clips": 5,
+  "n_parse_ok": 5,
+  "peak_alloc_gb_max": 6.0235371589660645,
+  "clip_s": [
+   13.6,
+   14.3,
+   9.9,
+   10.7,
+   10.0
+  ],
+  "new_tokens": [
+   110,
+   122,
+   75,
+   78,
+   74
+  ],
+  "s_per_new_token": [
+   0.1175,
+   0.1114,
+   0.1267,
+   0.1283,
+   0.1278
+  ],
+  "end": "2026-11-29T08:10:10Z"
+ }
+}

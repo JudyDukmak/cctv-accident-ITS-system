@@ -1,0 +1,67 @@
+command: HF_HUB_OFFLINE=1 .venv-vlm/Scripts/python.exe type_vlm8b_stage4b_run.py --smoke
+start: 2026-11-27T21:30:06Z
+W1128 00:30:10.378000 27020 .venv-vlm\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+2026-11-27T21:30:10Z 4b: 0 clips already done, 5 to do
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   3%|▎         | 23/750 [00:00<00:04, 170.12it/s]Loading weights:   5%|▌         | 41/750 [00:00<00:04, 174.10it/s]Loading weights:   8%|▊         | 59/750 [00:00<00:04, 165.83it/s]Loading weights:  10%|█         | 76/750 [00:00<00:04, 152.61it/s]Loading weights:  12%|█▏        | 93/750 [00:00<00:04, 158.14it/s]Loading weights:  15%|█▍        | 112/750 [00:00<00:03, 164.36it/s]Loading weights:  17%|█▋        | 130/750 [00:00<00:03, 165.00it/s]Loading weights:  20%|█▉        | 147/750 [00:00<00:03, 164.89it/s]Loading weights:  22%|██▏       | 166/750 [00:01<00:03, 162.52it/s]Loading weights:  25%|██▍       | 186/750 [00:01<00:03, 172.98it/s]Loading weights:  27%|██▋       | 204/750 [00:01<00:03, 166.41it/s]Loading weights:  29%|██▉       | 221/750 [00:01<00:03, 165.55it/s]Loading weights:  32%|███▏      | 238/750 [00:01<00:03, 166.34it/s]Loading weights:  34%|███▍      | 257/750 [00:01<00:02, 166.31it/s]Loading weights:  37%|███▋      | 277/750 [00:01<00:02, 161.02it/s]Loading weights:  40%|███▉      | 298/750 [00:01<00:02, 165.44it/s]Loading weights:  42%|████▏     | 318/750 [00:01<00:02, 173.88it/s]Loading weights:  45%|████▍     | 336/750 [00:02<00:02, 163.12it/s]Loading weights:  47%|████▋     | 353/750 [00:02<00:02, 163.60it/s]Loading weights:  50%|████▉     | 372/750 [00:02<00:02, 170.65it/s]Loading weights:  52%|█████▏    | 390/750 [00:02<00:02, 159.22it/s]Loading weights:  60%|█████▉    | 448/750 [00:02<00:01, 269.89it/s]Loading weights:  68%|██████▊   | 508/750 [00:02<00:00, 356.37it/s]Loading weights:  76%|███████▌  | 571/750 [00:02<00:00, 427.61it/s]Loading weights:  84%|████████▍ | 630/750 [00:02<00:00, 468.85it/s]Loading weights:  92%|█████████▏| 693/750 [00:02<00:00, 514.95it/s]Loading weights:  99%|█████████▉| 746/750 [00:03<00:00, 369.81it/s]Loading weights: 100%|██████████| 750/750 [00:03<00:00, 239.66it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+step 2: loaded in 6.0 s; GPU allocated 4.41 GB (reserved 4.41 GB); 4-bit modules {'visual': 0, 'language_model': 252, 'other': 0}; on CPU {}
+2026-11-27T21:30:17Z loaded in 6.0 s; GPU 4.41 GB; 4-bit {'visual': 0, 'language_model': 252, 'other': 0}
+2026-11-27T21:30:21Z session end: 0 clips this session; 0 in stage4b_smoke.jsonl; power BatteryStatus 2 (2 = on AC mains), charge 80%
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\type_vlm8b_stage4b_run.py", line 97, in <module>
+    A.drive("4b", FILES_B, setup_b, process_b, describe_b, "--smoke" in sys.argv[1:])
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\type_vlm8b_stage4a_run.py", line 134, in drive
+    row = process(model, proc, ctx, p, man, meta, e1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\type_vlm8b_stage4b_run.py", line 69, in process_b
+    out = model.generate(**x, max_new_tokens=MAX_NEW_COT, do_sample=False, use_cache=True,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\generation\utils.py", line 3000, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\generation\utils.py", line 3200, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\generation\utils.py", line 4312, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\nn\modules\module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\utils\generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\transformers\models\qwen3_vl\modeling_qwen3_vl.py", line 1382, in forward
+    logits = self.lm_head(hidden_states)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\nn\modules\module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\hooks.py", line 187, in new_forward
+    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\hooks.py", line 50, in wrapper
+    return wrapper._compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\hooks.py", line 388, in pre_forward
+    set_module_tensor_to_device(
+  File "C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-vlm\Lib\site-packages\accelerate\utils\modeling.py", line 353, in set_module_tensor_to_device
+    new_value = value.to(device, non_blocking=non_blocking)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 7.96 GiB of which 799.00 MiB is free. Of the allocated memory 4.78 GiB is allocated by PyTorch, and 1.29 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+exit 1
