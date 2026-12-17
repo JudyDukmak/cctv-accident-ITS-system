@@ -1,0 +1,44 @@
+TYPE FALLBACK REASON IN THE STORED EVENTS (Week 12 step 2) - 2026-12-07T10:17:21Z
+evidence.type_fallback_reason = the motion v1 fallback_reason when the type is a fallback, null when the type was
+observed. Week 1 schema fields unchanged (the key lives inside evidence); no status, no other column changed.
+
+1. SOURCE COUNTS (read-only)
+  results/real_cascade/run/type_motion_v1.csv  sha256 1057f885972f1a34c7d7b3b3ac85df5c68c5f91604a102663c8cecfe41cd7906
+    rows 400; fallbacks 155: no track at contact 78, too few frames 41, both stationary 36; observed 245   (expected 155: 78 / 41 / 36 -> MATCH)
+  results/event_service/replay_evt_000001/cascade/type_motion_v1.csv  sha256 e560c77ce54ff26b6e197e6be07547d2873beb035aa5a29d26ddefd7b9895271
+    rows 1: real_videos/-i9bRJWMtTo_00.mp4 type rear-end, fallback True, reason 'too few frames'
+
+2. MIGRATION (scripts/add_type_fallback_reason.py, one transaction, LOCK TABLE events)
+  COMMITTED 2026-12-07T10:16:28+00:00: evidence.type_fallback_reason set on 401 events (400 from the real run, 1 replay)
+  values: null (observed) 245, no track at contact 78, too few frames 42, both stationary 36
+  13 schema fields and all 17 columns (evidence without the new key) unchanged on 401/401 events
+  second run: REFUSED: results\event_service\fallback_reason_hashes.csv exists (already applied); nothing written (exit: 2)
+  running again with the hash file moved away is refused by the database check too (test_running_twice_is_refused_by_the_database_check)
+
+3. STORED EVENTS NOW (PostgreSQL)
+  events with the key: 401 of 401
+  evt_000001..evt_000400: null (observed) 245, no track at contact 78, too few frames 41, both stationary 36
+  other (replay)       : too few frames 1
+  non-null among evt_000001..evt_000400: 155
+  evt_000401: 'too few frames' (run replay, replay_of evt_000001, clip real_videos/-i9bRJWMtTo_00.mp4)
+  status: unverified 401; event_status_changes rows 0; updated_at set on 0 rows
+
+4. UNCHANGED-FIELDS CHECK (results/event_service/fallback_reason_hashes.csv, one row per event)
+  sha256 of the 13 schema fields (evidence without the new key): before == after on 401/401
+  sha256 of all 17 database columns incl. created_at, updated_at (same evidence rule): before == after on 401/401
+  tests: the 400 real-run events read back equal events_real_run.jsonl on all 13 fields apart from the one new key;
+  the current rows still hash to the 'after' values; scripts/check_events_in_database.py: SUMMARY: 7/7 checks passed -> ALL PASS
+  events_real_run.jsonl sha256 dbdc8cca07f5404a64975b0d5136d313260a8e786e21c8e244e1ee87dbb72e01 (unchanged: True)
+  results/real_cascade/: newest file mtime 2026-11-30T20:00:18 (DONE.txt 2026-11-30T20:00:18): not modified
+
+5. PYTEST (.venv-event-service)
+  before the migration (new test file left out): 92 passed in 1.78s
+  after:                                          ============================= 101 passed in 2.11s =============================
+
+6. FILES
+  new: scripts/add_type_fallback_reason.py, tests/test_fallback_reason.py, results/event_service/fallback_reason_hashes.csv
+  changed: scripts/build_events_from_real_run.py (type_fallback_reason(); raw_event adds evidence.type_fallback_reason),
+           tests/test_event_mapping.py (new key checked against the csv, rest still equal to the jsonl),
+           scripts/check_events_in_database.py (check 2 ignores only the new evidence key)
+  logs: run_log_pytest_week12_step2_before.txt, run_log_add_type_fallback_reason.txt, run_log_add_type_fallback_reason_again.txt,
+        run_log_pytest_week12_step2.txt, run_log_db_check_events_week12_step2.txt

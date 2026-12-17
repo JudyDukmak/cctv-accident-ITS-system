@@ -4,7 +4,8 @@
   other rows (replay events, evt_000401, ...) are counted but never scored.
   1. row count (expect 400) and counts by zone, camera_id, collision_type, status; event_status_changes count
   2. every row read back through row_to_event and compared with its events_real_run.jsonl line field by field
-     (floats compared with ==, i.e. exactly)
+     (floats compared with ==, i.e. exactly); evidence.type_fallback_reason (added in Week 12 step 2, not in the
+     jsonl) is left out of the comparison and checked by tests/test_fallback_reason.py
   3. type agreement recomputed from the database rows vs ACCIDENT/dataset/metadata-real.csv (expect 0.2500)
   4. constraint test: an insert with location_x = 1.2 and one with status 'approved', each in a savepoint inside a
      transaction that is rolled back at the end; both must be rejected by PostgreSQL
@@ -29,6 +30,7 @@ from event_service.event_schema import Event  # noqa: E402
 JSONL = REPO / "results" / "event_service" / "events_real_run.jsonl"
 META = REPO / "ACCIDENT" / "dataset" / "metadata-real.csv"
 EXPECTED_N, EXPECTED_C = 400, 0.25
+NEW_EVIDENCE_KEY = "type_fallback_reason"  # added by scripts/add_type_fallback_reason.py; ignored in check 2
 ok_all = []
 
 
@@ -75,6 +77,8 @@ def main():
             continue
         for field in Event.model_fields:
             a, b = getattr(fe, field), getattr(de, field)
+            if field == "evidence":  # Week 12 step 2 added this one key in the database; the jsonl predates it
+                b = {k: v for k, v in b.items() if k != NEW_EVIDENCE_KEY}
             if a != b or type(a) is not type(b) and not (a is None and b is None):
                 mism.append((eid, field, a, b))
     extra = sorted(set(db_events) - set(file_events))

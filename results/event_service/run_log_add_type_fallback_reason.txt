@@ -1,0 +1,9 @@
+﻿command: .venv-event-service\Scripts\python.exe scripts\add_type_fallback_reason.py
+started: 2026-12-07T13:16:27.9738512+03:00
+results\real_cascade\run\type_motion_v1.csv: 400 rows; fallbacks 155 (no track at contact 78, too few frames 41, both stationary 36); observed 245
+COMMITTED 2026-12-07T10:16:28+00:00: evidence.type_fallback_reason set on 401 events (400 from the real run, 1 replay)
+  values: null (observed) 245, no track at contact 78, too few frames 42, both stationary 36
+  13 schema fields and all 17 columns (evidence without the new key) unchanged on 401/401 events
+  evt_000401 (results\event_service\replay_evt_000001\cascade\type_motion_v1.csv): 'too few frames'
+  hashes: results\event_service\fallback_reason_hashes.csv
+exit: 0

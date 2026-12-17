@@ -76,9 +76,28 @@ def parse_bbox(v):
     return None
 
 
+FALLBACK_REASONS = ("no track at contact", "too few frames", "both stationary")  # motion v1 fallback reasons
+
+
+def type_fallback_reason(t):
+    """Why motion v1 fell back to its default type, from a type_motion_v1.csv row: the fallback_reason string when
+    fallback is True, None when the type was observed. Raises ValueError if the row is inconsistent."""
+    fb = t["fallback"]
+    fb = bool(fb) if isinstance(fb, (bool, np.bool_)) else str(fb).strip() == "True"
+    r = t["fallback_reason"]
+    r = None if r is None or (isinstance(r, float) and math.isnan(r)) or str(r).strip() == "" else str(r)
+    if fb and r not in FALLBACK_REASONS:
+        raise ValueError(f"fallback row with reason {r!r} (expected one of {FALLBACK_REASONS})")
+    if not fb and r is not None:
+        raise ValueError(f"observed (not fallback) row with a fallback_reason {r!r}")
+    return r
+
+
 def raw_event(event_id: str, clip: str, p, t, confidence: float, camera_id: str, zone: str) -> dict:
     """THE event mapping (shared with scripts/replay_one_clip.py): p = the clip's place row (predictions.csv format),
-    t = its motion_v1 row (type_motion_v1.csv format), confidence = the Classifier's peak margin."""
+    t = its motion_v1 row (type_motion_v1.csv format), confidence = the Classifier's peak margin.
+    evidence.type_fallback_reason was added in Week 12 step 2; events_real_run.jsonl (Week 11) was built before it
+    and is kept as built; the stored events got the key from scripts/add_type_fallback_reason.py."""
     return {
         "event_id": event_id,
         "type": "incident.collision",
@@ -92,7 +111,7 @@ def raw_event(event_id: str, clip: str, p, t, confidence: float, camera_id: str,
         "source": "cascade.vlm",
         "evidence": {"clip_id": clip, "frames": [int(p["frame_first"]), int(p["frame_last"])],
                      "time_source": p["t_source"], "qlora_bbox_0_1000": parse_bbox(p["bbox"]),
-                     "stages": dict(STAGES)},
+                     "stages": dict(STAGES), "type_fallback_reason": type_fallback_reason(t)},
         "rollover": None,
         "status": "unverified",
     }
@@ -206,7 +225,8 @@ def main():
           "  event_id evt_000001.. in real_test_set.csv order; type incident.collision; collision_type = type_motion_v1.csv"
           " type; accident_time_s = t_hat; time_window = (win_start_s, win_end_s); location_xy = (x, y); confidence ="
           " clip_predictions.csv confidence (Classifier seed-0 peak margin, the routing value); source cascade.vlm;"
-          " evidence {clip_id, frames [frame_first, frame_last], time_source t_source, qlora_bbox_0_1000 bbox, stages};"
+          " evidence {clip_id, frames [frame_first, frame_last], time_source t_source, qlora_bbox_0_1000 bbox, stages,"
+          " type_fallback_reason (motion v1 fallback reason, None if the type was observed)};"
           " rollover None; status unverified (the predictions.csv status column is a processing flag, ignored).",
           f"  camera / zone: {REGISTRY.relative_to(REPO)} (fictional replay registry; SHA-256 of the clip path).",
           "",
