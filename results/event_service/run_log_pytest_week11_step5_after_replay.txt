@@ -1,0 +1,13 @@
+﻿command: .venv-event-service\Scripts\python.exe -m pytest tests -p no:cacheprovider -q   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T13:45:38Z
+........................................................................ [ 78%]
+....................                                                     [100%]
+============================== warnings summary ===============================
+.venv-event-service\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-event-service\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+92 passed, 1 warning in 1.70s
+exit 0
+end: 2026-12-02T13:45:41Z

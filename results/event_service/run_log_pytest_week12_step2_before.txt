@@ -1,0 +1,6 @@
+﻿command: .venv-event-service\Scripts\python.exe -m pytest -q tests --ignore=tests/test_fallback_reason.py -p no:cacheprovider (baseline before the migration)
+started: 2026-12-07T13:16:13.6926743+03:00
+........................................................................ [ 78%]
+....................                                                     [100%]
+92 passed in 1.78s
+exit: 0

@@ -1,0 +1,96 @@
+﻿command: .venv-event-service\Scripts\python.exe -m pytest tests -v -p no:cacheprovider   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T13:26:59Z
+============================= test session starts =============================
+platform win32 -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-event-service\Scripts\python.exe
+rootdir: C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system
+plugins: anyio-4.16.0
+collecting ... collected 78 items
+
+tests/test_event_api.py::test_health PASSED                              [  1%]
+tests/test_event_api.py::test_list_default PASSED                        [  2%]
+tests/test_event_api.py::test_list_each_equality_filter[zone-zone_B] PASSED [  3%]
+tests/test_event_api.py::test_list_each_equality_filter[camera_id-camera_07] PASSED [  5%]
+tests/test_event_api.py::test_list_each_equality_filter[status-unverified] PASSED [  6%]
+tests/test_event_api.py::test_list_each_equality_filter[collision_type-t-bone] PASSED [  7%]
+tests/test_event_api.py::test_list_time_filters PASSED                   [  8%]
+tests/test_event_api.py::test_list_filters_combined PASSED               [ 10%]
+tests/test_event_api.py::test_list_invalid_filter_values_422 PASSED      [ 11%]
+tests/test_event_api.py::test_limit_and_offset PASSED                    [ 12%]
+tests/test_event_api.py::test_get_one PASSED                             [ 14%]
+tests/test_event_api.py::test_404s[get-/events/evt_999999] PASSED        [ 15%]
+tests/test_event_api.py::test_404s[get-/zones/zone_Z/summary] PASSED     [ 16%]
+tests/test_event_api.py::test_404s[get-/events/evt_999999/status-history] PASSED [ 17%]
+tests/test_event_api.py::test_404s[patch-/events/evt_999999/status] PASSED [ 19%]
+tests/test_event_api.py::test_zone_summary_equals_direct_sql[zone_A] PASSED [ 20%]
+tests/test_event_api.py::test_zone_summary_equals_direct_sql[zone_B] PASSED [ 21%]
+tests/test_event_api.py::test_zone_summary_equals_direct_sql[zone_C] PASSED [ 23%]
+tests/test_event_api.py::test_zone_summary_equals_direct_sql[zone_D] PASSED [ 24%]
+tests/test_event_api.py::test_zone_summary_equals_direct_sql[zone_E] PASSED [ 25%]
+tests/test_event_api.py::test_patch_confirm_then_history_has_one_row PASSED [ 26%]
+tests/test_event_api.py::test_patch_history_oldest_first PASSED          [ 28%]
+tests/test_event_api.py::test_patch_to_unverified_409 PASSED             [ 29%]
+tests/test_event_api.py::test_patch_invalid_status_422 PASSED            [ 30%]
+tests/test_event_database.py::test_insert_read_round_trip PASSED         [ 32%]
+tests/test_event_database.py::test_round_trip_without_time_window PASSED [ 33%]
+tests/test_event_database.py::test_duplicate_event_id_rejected PASSED    [ 34%]
+tests/test_event_database.py::test_duplicate_of_a_stored_real_event_rejected PASSED [ 35%]
+tests/test_event_database.py::test_bad_collision_type_rejected_by_check[rear_end] PASSED [ 37%]
+tests/test_event_database.py::test_bad_collision_type_rejected_by_check[Rear-End] PASSED [ 38%]
+tests/test_event_database.py::test_bad_collision_type_rejected_by_check[rollover] PASSED [ 39%]
+tests/test_event_database.py::test_bad_collision_type_rejected_by_check[] PASSED [ 41%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change0-ck_events_location_x] PASSED [ 42%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change1-ck_events_location_y] PASSED [ 43%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change2-ck_events_confidence] PASSED [ 44%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change3-ck_events_accident_time] PASSED [ 46%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change4-ck_events_status] PASSED [ 47%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change5-ck_events_window_order] PASSED [ 48%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change6-ck_events_window_pair] PASSED [ 50%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change7-ck_events_time_in_window] PASSED [ 51%]
+tests/test_event_database.py::test_status_change_writes_one_history_row PASSED [ 52%]
+tests/test_event_database.py::test_status_change_to_invalid_status_rejected PASSED [ 53%]
+tests/test_event_database.py::test_history_row_with_old_equal_new_rejected_by_check PASSED [ 55%]
+tests/test_event_database.py::test_allowed_transitions[path0] PASSED     [ 56%]
+tests/test_event_database.py::test_allowed_transitions[path1] PASSED     [ 57%]
+tests/test_event_database.py::test_allowed_transitions[path2] PASSED     [ 58%]
+tests/test_event_database.py::test_allowed_transitions[path3] PASSED     [ 60%]
+tests/test_event_database.py::test_allowed_transitions[path4] PASSED     [ 61%]
+tests/test_event_database.py::test_forbidden_transitions_rejected_before_any_write[before0-unverified] PASSED [ 62%]
+tests/test_event_database.py::test_forbidden_transitions_rejected_before_any_write[before1-confirmed] PASSED [ 64%]
+tests/test_event_database.py::test_forbidden_transitions_rejected_before_any_write[before2-dismissed] PASSED [ 65%]
+tests/test_event_database.py::test_forbidden_transitions_rejected_before_any_write[before3-unverified] PASSED [ 66%]
+tests/test_event_database.py::test_forbidden_transitions_rejected_before_any_write[before4-unverified] PASSED [ 67%]
+tests/test_event_database.py::test_forbidden_transitions_rejected_before_any_write[before5-unverified] PASSED [ 69%]
+tests/test_event_database.py::test_invalid_status_and_missing_event_errors PASSED [ 70%]
+tests/test_event_schema.py::test_valid_event_passes PASSED               [ 71%]
+tests/test_event_schema.py::test_status_defaults_to_unverified PASSED    [ 73%]
+tests/test_event_schema.py::test_rear_end_with_underscore_fails_and_hyphen_passes PASSED [ 74%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[head-on] PASSED [ 75%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[rear-end] PASSED [ 76%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[t-bone] PASSED [ 78%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[sideswipe] PASSED [ 79%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[single] PASSED [ 80%]
+tests/test_event_schema.py::test_location_outside_unit_square_fails[xy0] PASSED [ 82%]
+tests/test_event_schema.py::test_location_outside_unit_square_fails[xy1] PASSED [ 83%]
+tests/test_event_schema.py::test_location_outside_unit_square_fails[xy2] PASSED [ 84%]
+tests/test_event_schema.py::test_location_outside_unit_square_fails[xy3] PASSED [ 85%]
+tests/test_event_schema.py::test_location_on_the_border_passes PASSED    [ 87%]
+tests/test_event_schema.py::test_confidence_outside_unit_interval_fails[-0.1] PASSED [ 88%]
+tests/test_event_schema.py::test_confidence_outside_unit_interval_fails[1.01] PASSED [ 89%]
+tests/test_event_schema.py::test_confidence_outside_unit_interval_fails[nan] PASSED [ 91%]
+tests/test_event_schema.py::test_negative_accident_time_fails PASSED     [ 92%]
+tests/test_event_schema.py::test_time_window_start_not_before_end_fails[win0] PASSED [ 93%]
+tests/test_event_schema.py::test_time_window_start_not_before_end_fails[win1] PASSED [ 94%]
+tests/test_event_schema.py::test_accident_time_outside_time_window_fails PASSED [ 96%]
+tests/test_event_schema.py::test_time_window_is_optional PASSED          [ 97%]
+tests/test_event_schema.py::test_bad_status_fails_and_allowed_status_passes PASSED [ 98%]
+tests/test_event_schema.py::test_camera_registry_is_deterministic_and_zone_follows_camera PASSED [100%]
+
+============================== warnings summary ===============================
+.venv-event-service\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-event-service\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 78 passed, 1 warning in 1.43s ========================
+exit 0
+end: 2026-12-02T13:27:01Z

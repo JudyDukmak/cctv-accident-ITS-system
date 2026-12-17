@@ -1,0 +1,35 @@
+﻿command: .venv-event-service\Scripts\python.exe scripts\replay_one_clip.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T13:42:53Z
+2026-12-02T13:42:59Z replay of evt_000001 (real_videos/-i9bRJWMtTo_00.mp4) -> results\event_service\replay_evt_000001; API {'api': 'ok', 'database': 'ok', 'events': 400}
+2026-12-02T13:43:55Z stage 1_time_classifier: exit 0, 55.8 s (log results\event_service\replay_evt_000001\log_stage1_time_classifier.txt)
+2026-12-02T13:44:32Z stage 2_location_qlora: exit 0, 37.2 s (log results\event_service\replay_evt_000001\log_stage2_location_qlora.txt)
+2026-12-02T13:44:40Z stage 3_type_motion_v1: exit 0, 7.2 s (log results\event_service\replay_evt_000001\log_stage3_type_motion_v1.txt)
+
+stored as evt_000401; clip arrival -> event stored 103.2 s
+  1_time_classifier       55.8 s; torch peak allocated 1.23 GB (reserved 1.42); device in use 0 -> peak 1581 -> 0 MiB
+  2_location_qlora        37.2 s; torch peak allocated 3.68 GB (reserved 3.90); device in use 0 -> peak 4117 -> 0 MiB
+  3_type_motion_v1         7.2 s; torch peak allocated 2.69 GB (reserved 3.99); device in use 0 -> peak 4211 -> 0 MiB
+  POST /events           2.238 s
+
+replay vs stored evt_000001:
+  X event_id                     stored 'evt_000001'                             replay 'evt_000401'
+  = type                         stored 'incident.collision'                     replay 'incident.collision'
+  = collision_type               stored 'rear-end'                               replay 'rear-end'
+  = camera_id                    stored 'camera_12'                              replay 'camera_12'
+  = zone                         stored 'zone_C'                                 replay 'zone_C'
+  = accident_time_s              stored 11.68170805568165                        replay 11.68170805568165  |diff| 0.0
+  = time_window                  stored [9.790966386554622, 13.55672268907563]   replay [9.790966386554622, 13.55672268907563]  |diff| [0.0, 0.0]
+  = location_xy                  stored [0.319, 0.519]                           replay [0.319, 0.519]  |diff| [0.0, 0.0]
+  = confidence                   stored 0.07860481739044195                      replay 0.07860481739044195  |diff| 0.0
+  = source                       stored 'cascade.vlm'                            replay 'cascade.vlm'
+  = evidence.clip_id             stored 'real_videos/-i9bRJWMtTo_00.mp4'         replay 'real_videos/-i9bRJWMtTo_00.mp4'
+  = evidence.frames              stored [39, 54]                                 replay [39, 54]
+  = evidence.qlora_bbox_0_1000   stored [221, 369, 417, 669]                     replay [221, 369, 417, 669]
+  X evidence.replay_of           stored None                                     replay 'evt_000001'
+  X evidence.run                 stored None                                     replay 'replay'
+  = evidence.stages              stored {'time': 'classifier_seed0', 'type': 'mo replay {'time': 'classifier_seed0', 'type': 'mo
+  = evidence.time_source         stored 'classifier'                             replay 'classifier'
+  = rollover                     stored None                                     replay None
+  = status                       stored 'unverified'                             replay 'unverified'
+exit 0
+end: 2026-12-02T13:44:44Z
