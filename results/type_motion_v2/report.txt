@@ -1,0 +1,106 @@
+TYPE OPTION 4, v2 RULES: CLEAN TEST ON FOLDS 0 AND 2 (YOLO11x + ByteTrack, window A, t-hat)
+Written 2026-11-29T00:31:04Z by type_motion_v2.py. v2 PLAN.txt sha256 b0b169df88253789ec256f5b741c870dccd6381eb4bbfe344f8f623c39729133 (checked).
+SYNTHETIC ONLY: no real clip, label or metadata file was opened. No earlier file or result was changed.
+
+Inputs: tracks_f02.jsonl (1456 clips; type_motion_v2_track.py), the manifest (true type, scenario, fold, t_star_inside), the v1 oracle predictions, the scenario-fold majority answer.
+Folds 0 and 2 were never used for any motion-rule design (v1 or v2). Fold 1 is only a reference (fold1_reference.txt).
+
+== FOLDS 0 + 2 (CLEAN TEST, PRIMARY): 1456 clips, 9 scenarios ==
+  model                         n     acc  macro  scenario 95%     clip 95%         recall head-on / rear-end / t-bone / sideswipe / single
+  motion_v2                  1456   0.401  0.305  [0.181, 0.451]   [0.283, 0.326]   0.121 / 0.768 / 0.385 / 0.232 / 0.019
+  motion_v1_oracle           1456   0.722  0.758  [0.566, 0.943]   [0.741, 0.776]   0.469 / 0.998 / 0.856 / 0.466 / 1.000
+  majority_scenario_folds    1456   0.355  0.200  [0.000, 0.333]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+  motion_v2 macro over the 4 two-vehicle types (secondary): 0.376
+  success rule (macro > 0.20 and scenario 95% lower end > 0.20):
+  motion_v2: macro 0.305; scenario 95% [0.181, 0.451] (9 scenarios); clip 95% [0.283, 0.326]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  motion_v1_oracle: macro 0.758; scenario 95% [0.566, 0.943] (9 scenarios); clip 95% [0.741, 0.776]; RESULT: SUCCESS (macro above 0.20; scenario interval excludes 0.20)
+  majority_scenario_folds: macro 0.200; scenario 95% [0.000, 0.333] (9 scenarios); clip 95% [0.200, 0.200]; RESULT: NOT MET (macro not above 0.20; scenario interval does not exclude 0.20)
+  answer distribution: motion_v2: head-on 65, rear-end 967, t-bone 202, sideswipe 182, single 40; motion_v1_oracle: head-on 202, rear-end 848, t-bone 204, sideswipe 149, single 53
+  confusion (motion_v2; rows true, columns predicted):
+    true \ pred       head-on   rear-end     t-bone  sideswipe     single      n
+    head-on                50        276         41         45          2    414
+    rear-end                5        397         51         46         18    517
+    t-bone                 10         77         67         17          3    174
+    sideswipe               0        175         38         69         16    298
+    single                  0         42          5          5          1     53
+  case by true type (single / two moving / one stationary / failure):
+    head-on    n   414:  2 / 81 / 268 / 63
+    rear-end   n   517:  18 / 48 / 345 / 106
+    t-bone     n   174:  3 / 51 / 88 / 32
+    sideswipe  n   298:  16 / 75 / 135 / 72
+    single     n    53:  1 / 3 / 29 / 20
+  failures (fallback rear-end, counted as failures): 293 = too few frames 214, no close pair 64, both stationary 15
+  pair members by heading source: moving at contact 1442, parked 944, too few frames 239, moved earlier 51, moved only after contact 28
+  clips with a 'moved earlier' member: 49 (members: 51); clips with one stationary member: 865; both stationary: 15
+  chosen pair gap: median 0.000; 0 (overlap) in 1304; above 0.5 in 46; no pair at all in 58
+  t_c - f-hat (frames, 20 fps): median -1, 10% -11, 90% 4
+  tracks per clip median 26; moving tracks per clip median 11
+  theta (two moving) median by true type: head-on 166.4, rear-end 2.2, t-bone 101.0, sideswipe 2.4, single 7.6
+  split by t* inside window A (accuracy / macro):
+    t_star_inside False (n 280): motion_v2 0.368 / 0.226; motion_v1_oracle 0.854 / 0.772; majority_scenario_folds 0.525 / 0.200
+    t_star_inside True (n 1176): motion_v2 0.409 / 0.325; motion_v1_oracle 0.690 / 0.747; majority_scenario_folds 0.315 / 0.200
+
+== FOLD 0 ALONE (secondary): 770 clips, 5 scenarios ==
+  model                         n     acc  macro  scenario 95%     clip 95%         recall head-on / rear-end / t-bone / sideswipe / single
+  motion_v2                   770   0.370  0.293  [0.135, 0.457]   [0.266, 0.321]   0.178 / 0.706 / 0.351 / 0.209 / 0.019
+  motion_v1_oracle            770   0.848  0.836  [0.691, 0.979]   [0.815, 0.858]   0.936 / 1.000 / 0.863 / 0.381 / 1.000
+  majority_scenario_folds     770   0.318  0.200  [0.000, 0.500]   [0.200, 0.200]   0.000 / 1.000 / 0.000 / 0.000 / 0.000
+  motion_v2 macro over the 4 two-vehicle types (secondary): 0.361
+  success rule (macro > 0.20 and scenario 95% lower end > 0.20):
+  motion_v2: macro 0.293; scenario 95% [0.135, 0.457] (5 scenarios); clip 95% [0.266, 0.321]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  motion_v1_oracle: macro 0.836; scenario 95% [0.691, 0.979] (5 scenarios); clip 95% [0.815, 0.858]; RESULT: SUCCESS (macro above 0.20; scenario interval excludes 0.20)
+  majority_scenario_folds: macro 0.200; scenario 95% [0.000, 0.500] (5 scenarios); clip 95% [0.200, 0.200]; RESULT: NOT MET (macro not above 0.20; scenario interval does not exclude 0.20)
+  answer distribution: motion_v2: head-on 45, rear-end 487, t-bone 125, sideswipe 103, single 10; motion_v1_oracle: head-on 190, rear-end 305, t-bone 159, sideswipe 63, single 53
+  confusion (motion_v2; rows true, columns predicted):
+    true \ pred       head-on   rear-end     t-bone  sideswipe     single      n
+    head-on                36        120         21         23          2    202
+    rear-end                2        173         36         32          2    245
+    t-bone                  7         61         46         14          3    131
+    sideswipe               0         91         17         29          2    139
+    single                  0         42          5          5          1     53
+  case by true type (single / two moving / one stationary / failure):
+    head-on    n   202:  2 / 57 / 105 / 38
+    rear-end   n   245:  2 / 44 / 138 / 61
+    t-bone     n   131:  3 / 34 / 66 / 28
+    sideswipe  n   139:  2 / 26 / 72 / 39
+    single     n    53:  1 / 3 / 29 / 20
+  failures (fallback rear-end, counted as failures): 186 = too few frames 157, no close pair 20, both stationary 9
+  pair members by heading source: moving at contact 797, parked 463, too few frames 174, moved earlier 29, moved only after contact 17
+  clips with a 'moved earlier' member: 28 (members: 29); clips with one stationary member: 410; both stationary: 9
+  chosen pair gap: median 0.000; 0 (overlap) in 718; above 0.5 in 18; no pair at all in 12
+  t_c - f-hat (frames, 20 fps): median -1, 10% -8, 90% 5
+  tracks per clip median 34; moving tracks per clip median 17
+  theta (two moving) median by true type: head-on 174.4, rear-end 2.0, t-bone 88.0, sideswipe 4.5, single 7.6
+
+== FOLD 2 ALONE (secondary): 686 clips, 4 scenarios ==
+  model                         n     acc  macro  scenario 95%     clip 95%         recall head-on / rear-end / t-bone / sideswipe / single
+  motion_v2                   686   0.436  0.407  [0.159, 0.656]   [0.362, 0.451]   0.066 / 0.824 / 0.488 / 0.252 / n/a
+  motion_v1_oracle            686   0.580  0.599  [0.282, 0.917]   [0.564, 0.632]   0.024 / 0.996 / 0.837 / 0.541 / n/a
+  majority_scenario_folds     686   0.397  0.250  [0.000, 0.500]   [0.250, 0.250]   0.000 / 1.000 / 0.000 / 0.000 / n/a
+  motion_v2 macro over the 4 two-vehicle types (secondary): 0.407
+  success rule (macro > 0.20 and scenario 95% lower end > 0.20):
+  motion_v2: macro 0.407; scenario 95% [0.159, 0.656] (4 scenarios); clip 95% [0.362, 0.451]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  motion_v1_oracle: macro 0.599; scenario 95% [0.282, 0.917] (4 scenarios); clip 95% [0.564, 0.632]; RESULT: SUCCESS (macro above 0.20; scenario interval excludes 0.20)
+  majority_scenario_folds: macro 0.250; scenario 95% [0.000, 0.500] (4 scenarios); clip 95% [0.250, 0.250]; RESULT: NOT MET (macro above 0.20; scenario interval does not exclude 0.20)
+  answer distribution: motion_v2: head-on 20, rear-end 480, t-bone 77, sideswipe 79, single 30; motion_v1_oracle: head-on 12, rear-end 543, t-bone 45, sideswipe 86, single 0
+  confusion (motion_v2; rows true, columns predicted):
+    true \ pred       head-on   rear-end     t-bone  sideswipe     single      n
+    head-on                14        156         20         22          0    212
+    rear-end                3        224         15         14         16    272
+    t-bone                  3         16         21          3          0     43
+    sideswipe               0         84         21         40         14    159
+  case by true type (single / two moving / one stationary / failure):
+    head-on    n   212:  0 / 24 / 163 / 25
+    rear-end   n   272:  16 / 4 / 207 / 45
+    t-bone     n    43:  0 / 17 / 22 / 4
+    sideswipe  n   159:  14 / 49 / 63 / 33
+  failures (fallback rear-end, counted as failures): 107 = too few frames 57, no close pair 44, both stationary 6
+  pair members by heading source: moving at contact 645, parked 481, too few frames 65, moved earlier 22, moved only after contact 11
+  clips with a 'moved earlier' member: 21 (members: 22); clips with one stationary member: 455; both stationary: 6
+  chosen pair gap: median 0.000; 0 (overlap) in 586; above 0.5 in 28; no pair at all in 46
+  t_c - f-hat (frames, 20 fps): median -2, 10% -13, 90% 3
+  tracks per clip median 15; moving tracks per clip median 5
+  theta (two moving) median by true type: head-on 160.1, rear-end 177.0, t-bone 108.1, sideswipe 1.7
+
+Files: predictions_f02.csv, metrics_f02.json, confusion_{f02,f0,f2}_{counts,rownorm}.csv, confusion_f02.png, theta_hist_f02.png.
+Caveats (PLAN.txt): synthetic only; image-plane angles depend on the camera view; t-hat can be far from t*; folds 0 + 2 have 9 scenarios, each one type, so the scenario interval is wide.

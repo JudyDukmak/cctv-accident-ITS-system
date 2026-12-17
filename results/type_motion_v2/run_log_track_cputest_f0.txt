@@ -1,0 +1,9 @@
+command: C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-ml\Scripts\python.exe type_motion_v2_track.py --cputest   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system; .venv-ml; CPU only, code test, not speed)
+start: 2026-11-28T22:04:56Z
+2026-11-28T22:05:06Z v2 tracks folds 0+2 (cputest, cpu): 0 clips already done, 3 to do; torch 2.10.0+cu128, GPU None; ultralytics 8.4.220
+2026-11-28T22:06:04Z fold-0 clip #393 of 770: frames 73..153 (81), f-hat 113; 31 tracks, 81 frames with tracks; decode 0.7 s, track 56.8 s
+2026-11-28T22:06:54Z fold-0 clip #489 of 770: frames 167..247 (81), f-hat 207; 42 tracks, 81 frames with tracks; decode 0.7 s, track 48.8 s
+2026-11-28T22:07:45Z fold-0 clip #653 of 770: frames 108..188 (81), f-hat 148; 18 tracks, 81 frames with tracks; decode 0.6 s, track 50.7 s
+2026-11-28T22:07:45Z session end: 3 clips this session into track_cputest_f0.jsonl; power BatteryStatus 2 (2 = on AC mains), charge 38%
+exit 0
+end: 2026-11-28T22:07:46Z

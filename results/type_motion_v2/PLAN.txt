@@ -1,0 +1,91 @@
+TYPE MODEL, OPTION 4, VERSION 2: MOTION RULES v2 ON YOLO11x + BYTETRACK TRACKS. PRE-REGISTERED PLAN.
+Written 2026-11-28T22:02Z (2026-11-29 01:02 local, UTC+3), before any v2 result exists. No training. SYNTHETIC ONLY:
+no real clip, real label or real metadata file is opened. No earlier file or result is changed. Nothing is committed.
+The sha256 of this file is given in every v2 report; the v2 scripts refuse to run if it changes.
+
+== Honest status of the folds ==
+v2 was designed AFTER seeing the fold-1 errors of v1 Part B (results/type_motion/track_report.txt: many failures from
+"both stationary" and "too few frames", wrong pair choice near the QLoRA box, contact at t-hat not at the real contact).
+So fold 1 is ONLY A REFERENCE (results/type_motion_v2/fold1_reference.txt). The clean test is folds 0 and 2: the 1,456
+window-A clips of results/qlora_data/manifest.csv with fold 0 (770) or fold 2 (686). No fold-0 or fold-2 track, answer
+or label was used for any motion-rule design, v1 or v2. The details below that the user's request left open were also
+fixed by me after seeing the v1 fold-1 report, before v2 was applied to any clip.
+
+== Same as v1 (results/type_motion/PLAN.txt, sha256 5e780e0982b2815d078e60e9b81d8ccaebaab021dc9309cb5545e4145dcfb99a) ==
+Detector, tracker and settings exactly as v1: YOLO11x models/yolo11x.pt (sha256
+7bc158aa95c0ebfdd87f70f01653c1131b93e92522dbe15c228bcd742e773a24), conf 0.15, NMS IoU 0.7, input 1280 px (all clips
+1920 x 1080), classes car 2, motorcycle 3, bus 5, truck 7; ByteTrack with results/type_motion/bytetrack_paper.yaml
+(match_thresh 0.7, track_buffer 30; sha256 35754eaba135191cb03bbaa61c33a10117bd23765cc13cdb148e796bb99331b5); tracker
+reset per clip; batches of 8 frames; fp32; frames decoded sequentially from frame 0 with OpenCV at full resolution;
+the tracking code is the v1 code (type_motion_track.py functions window, decode, track_clip, imported unchanged).
+Window = window A: frames ceil(win_start_s x fps) .. floor(win_end_s x fps) = t-hat +/- 2 s (81 frames at 20 fps).
+Contact-time source: t-hat = manifest centre_s, the Classifier's out-of-fold t-hat ("t_hat C_cctv seed 0 out-of-fold"
+for all 2,211 window-A rows), as in window A. f-hat = round(t-hat x fps). v2 does NOT use the QLoRA box.
+
+== v2 rules (image plane; point = bottom-centre of the box ((x1 + x2) / 2, y2); fps = 20; fixed now, not tuned) ==
+Constants: MOVE_FRAC 0.25, MOVE_SPAN 1.0 s (20 frames), PAIR_RANGE +/- 1.0 s (20 frames), GAP_MAX 0.5, HEADING span
+from t_c - 1.5 s to t_c - 0.25 s (frames t_c - 30 .. t_c - 5), MIN_FRAMES 5, COS_REAR 0.7, theta bands 45 / 135,
+phi bands 25 / 45 / 135 / 155.
+1. Moving track: there are two of its frames at most 20 frames (1.0 s) apart, both inside the window, whose points
+   are at least 0.25 x the track's median box diagonal apart (median over all its boxes in the window). Every other
+   track is parked.
+2. Pair choice: frames f-hat - 20 .. f-hat + 20 (clipped to the window). For each pair of tracks with at least one
+   moving track and for each of those frames where both have a box: normalised gap = Euclidean distance between the
+   two axis-aligned boxes' edges (closest points; 0 if they overlap or touch) / mean of the two boxes' diagonals at
+   that frame. A pair's gap = its smallest gap over those frames; its contact frame t_c = the EARLIEST frame where it
+   reaches that smallest gap. The pair with the smallest gap is chosen; ties: t_c nearest f-hat, then earlier t_c,
+   then lower track ids (my tie rule).
+   If the chosen gap is above 0.5 (or no pair exists): single if exactly one moving track has a box in f-hat +/- 1.0 s;
+   else fallback rear-end, counted as a FAILURE ("no close pair").
+3. Heading of a pair member (my reading of "parked partner that moved earlier", since a track that moved is by rule 1
+   not parked over the whole window; "parked" here = parked at contact):
+   - A member that is parked (rule 1: never moved in the window) is STATIONARY.
+   - A moving member needs at least 5 of its frames in the heading span (t_c - 30 .. t_c - 5, clipped to the window
+     start); else FAILURE ("too few frames"), fallback rear-end. Its span heading h = point at its last frame in the span
+     - point at its first frame in the span. If |h| >= 0.25 x its median diagonal, h is its heading ("moving at
+     contact").
+   - Otherwise it is parked at contact. If it moved earlier (a rule-1 movement whose later frame b is at or before t_c),
+     its heading = point at the latest such b - point at its first frame at or after b - 20 ("its last 1.0 s of
+     movement"); counted as "moved earlier". If its movement is only after t_c, it is STATIONARY.
+4. Two headings: theta = angle between them (0..180). theta >= 135 -> head-on; 45 <= theta < 135 -> t-bone;
+   theta < 45 -> d = point2 - point1 at t_c, m = h1/|h1| + h2/|h2|; |cos(d, m)| >= 0.7 -> rear-end, else sideswipe.
+5. One stationary partner: phi = angle between the mover's heading and (partner's point - mover's point) at t_c:
+   phi < 25 or phi > 155 -> rear-end; 45 <= phi <= 135 -> t-bone; otherwise (25..45 or 135..155) -> sideswipe.
+6. Gaps filled as in v1: both members stationary -> FAILURE ("both stationary"), fallback rear-end; a zero-length
+   vector where a direction is needed -> FAILURE ("degenerate"), fallback rear-end.
+Both members have a box at t_c by construction of rule 2 (the points at t_c are their boxes there).
+Heading spans that start before the window start are clipped (the window is t-hat +/- 2 s and t_c >= f-hat - 20, so
+at least 15 frames of the span are always inside the window).
+
+== Sets and steps ==
+1. Fold 1 reference (CPU, now): v2 on the saved v1 tracks results/type_motion/tracks.jsonl (755 clips; same window,
+   detector and tracker as v2). These tracks hold all tracked boxes of the 4 classes in t-hat +/- 2 s, which is all v2
+   needs, so no fold-1 tracker rerun is needed. Written to results/type_motion_v2/fold1_reference.txt with v1 Part B,
+   v2, the v1 oracle and the majority side by side.
+2. Code test: 3 fold-0 clips on the CPU (numpy default_rng(0), rng.choice(n, 3, replace=False) over the 770 fold-0
+   window-A clips sorted by rgb_path) -> results/type_motion_v2/track_cputest_f0.jsonl; checks the code, not the speed;
+   no true type printed.
+3. GPU: tracks for the 1,456 fold-0 and fold-2 window-A clips -> results/type_motion_v2/tracks_f02.jsonl (resumable,
+   one JSON line per clip, all tracks saved; after 20 clips the log gives seconds per clip and the expected end); power
+   checked at the start and every 50 clips (paused on battery). Then v2 is applied and scored: report.txt.
+
+== Metrics (as results/type_vlm8b/PLAN.txt and type_vlm8b_stage2_score.py) ==
+For each set (folds 0+2 together = the clean test, primary; fold 0 and fold 2 alone, secondary; fold 1 reference):
+accuracy, macro accuracy (mean recall over the true types present), per-type recall, confusion (CSV and PNG), answer
+distribution, failure counts by reason, stationary and "moved earlier" counts, case counts, theta histogram by true
+type (PNG, with phi of the one-stationary cases). Scenario bootstrap over the scenarios of that set (2,000 draws, numpy
+default_rng(0)); clip bootstrap (2,000, default_rng(0)). Success rule: macro > 0.20 and the scenario 95% lower end >
+0.20. On folds 0 and 2: compared with the majority answer (majority type of the training folds for each test fold,
+results/type_dinov2/predictions_checks.csv, split scenario_folds; rear-end for folds 0 and 2) and with the v1 oracle on
+the same clips (results/type_motion/oracle_predictions.csv), and split by t* inside / outside window A.
+
+== Outputs (results/type_motion_v2/; nothing overwritten) ==
+PLAN.txt; fold1_reference.txt, fold1_v2_predictions.csv, run_log_fold1_reference.txt; track_cputest_f0.jsonl,
+run_log_track_cputest_f0.txt; tracks_f02.jsonl, track_sessions_f02.jsonl, predictions_f02.csv, metrics_f02.json,
+confusion_{f02,f0,f2}_{counts,rownorm}.csv, confusion_f02.png, theta_hist_f02.png, report.txt, DONE.txt. Launcher logs:
+results/run_log_type_motion_v2_and_cot_*.txt. Scripts: type_motion_v2.py (rules, fold-1 reference, scoring),
+type_motion_v2_track.py (tracking of folds 0 and 2), run_type_motion_v2_and_cot.ps1.
+
+== Caveats ==
+Synthetic only; image-plane angles depend on the camera view; t-hat can be far from t* (a contact frame chosen near
+t-hat may miss the real contact); folds 0+2 have 9 scenarios, each one type, so the scenario interval is wide.
