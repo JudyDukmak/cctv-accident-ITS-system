@@ -1,0 +1,8 @@
+# archive of assistant v1.7 code before the v1.8 change, 2026-12-14T16:48:48+03:00; copied from src/assistant/, scripts/, tests/, prompts/; model qwen3:4b-instruct-2507-q4_K_M digest 0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0
+a7552adae7bbac6b20dfe71a8a0704cd4e12c28dd418ae1020aad6dd850e3557 *__init__.py
+ee022c543abce2c4cd72439f3c933c82e3f0d84d2e4d99ebe13c3df636d86d82 *graph.py
+b6f6fcdf586ab88275489540b4ee90f59808215619138be9e592bdc7a4bc8c0e *report.py
+4e6a60218071f6d9b1c836d0b5858d920fb9e937eb2a1ac33fa25e6c57c44ff9 *tools.py
+284d2200d452adfbd79a68be0b4305cbf1305b49672d4cc6c2fdb2324a116318 *run_assistant_dev.py
+ef6dacd624745a50f662a33bc8afa167437e4ce3c1de8fb1a7f1b73b3385e9cd *test_assistant_graph.py
+ea5b2e18beb4445ec0938efdd916ad70841c855b746cc9332f161d20f232b6e3 *assistant_system_v1_7.txt

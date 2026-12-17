@@ -1,0 +1,8 @@
+# archive of assistant v1.6 code before the v1.7 change, 2026-12-14T14:12:36+03:00; sources: src/assistant/{__init__,graph,report,tools}.py, scripts/run_assistant_dev.py, tests/test_assistant_graph.py, prompts/assistant_system_v1_6.txt; v1.6 model qwen3:4b digest 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7 (Qwen3-4B-Thinking-2507), set in run_assistant_dev.py MODEL, DIGEST
+a7552adae7bbac6b20dfe71a8a0704cd4e12c28dd418ae1020aad6dd850e3557 *__init__.py
+712366714ff13764a4901844a43c0b237701ba42bc800b01156f082e8c33a469 *graph.py
+b6f6fcdf586ab88275489540b4ee90f59808215619138be9e592bdc7a4bc8c0e *report.py
+4e6a60218071f6d9b1c836d0b5858d920fb9e937eb2a1ac33fa25e6c57c44ff9 *tools.py
+4f3d4bb7a413fac70108ab8606d00dc84942fb12fe998aa4a350ff9854579314 *run_assistant_dev.py
+5a4f73c0a8527bcbe52d7de83d46c49ff66f9be12026567c9d7dd90ef8f678d7 *test_assistant_graph.py
+0463dce42901375d8a84fb7d813c281bad8dfb672ee2cb8160c1614134bd6899 *assistant_system_v1_6.txt
