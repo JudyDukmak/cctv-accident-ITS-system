@@ -1,0 +1,9 @@
+command: uv pip install --python .venv-event-service pdfplumber beautifulsoup4 (attempt 2, Git Bash, stdin closed, timeout 300 s)
+started: 2026-12-07T14:55:37+03:00
+Using Python 3.12.2 environment at: .venv-event-service
+Resolved 11 packages in 2.79s
+Downloading pdfminer-six (6.3MiB)
+Downloading cryptography (3.8MiB)
+Downloading pypdfium2 (4.0MiB)
+exit: 124
+exit: 124 (timeout 300 s; downloads stalled while the 2.5 GB Ollama pull used the bandwidth)
