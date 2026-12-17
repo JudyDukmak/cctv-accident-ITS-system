@@ -1,0 +1,98 @@
+Contents / index pages removed (remove_list_pages: PDF, first/last 15% of the pages, anchor heading in the first 5 lines, >= 50% list lines, continued while the next page passes). Rotated (non-upright) characters dropped per document are also listed. Format: page | first two lines
+
+== TIM-HB-2010: pages removed none; rotated characters dropped 0
+
+== TIM-BP-2010: pages removed none; rotated characters dropped 0
+
+== TIM-PR-INFO-2008: pages removed none; rotated characters dropped 0
+
+== TIM-PR-TC-2008: pages removed none; rotated characters dropped 0
+
+== TIM-PR-HAZMAT-2008: pages removed none; rotated characters dropped 0
+
+== ICS-GUIDE-2006: pages removed none; rotated characters dropped 255
+
+== TIM-PM-WEB: pages removed none; rotated characters dropped 0
+
+== TIM-PM-2015: pages removed none; rotated characters dropped 0
+
+== CAD-TMC-2020: pages removed none; rotated characters dropped 0
+
+== VIDEO-SHARE-2021: pages removed none; rotated characters dropped 0
+
+== MUTCD-11-6O: pages removed none; rotated characters dropped 22
+
+== CEDR-TIM-2011: pages removed none; rotated characters dropped 125
+
+== SEC-CRASH-2023: pages removed none; rotated characters dropped 17
+
+== SSP-FOG-2010: pages removed none; rotated characters dropped 0
+
+== SSP-HB-2008: pages removed none; rotated characters dropped 0
+
+== QC-LAWS-2009: pages removed none; rotated characters dropped 0
+
+== TIM-PR-RES-2008: pages removed none; rotated characters dropped 0
+
+== TIM-INTRO-2022: pages removed none; rotated characters dropped 0
+
+== EDC6-CAD-2022: pages removed none; rotated characters dropped 0
+
+== TIM-FSI-2010: pages removed none; rotated characters dropped 0
+
+== TMC-OPS-HB: pages removed none; rotated characters dropped 3313
+
+== FMOH-CH10: pages removed none; rotated characters dropped 0
+
+== NUG-2007: pages removed none; rotated characters dropped 0
+
+== USFA-FA323: pages removed none; rotated characters dropped 0
+
+== TSM-CH8-2026: pages removed [5, 6, 7, 8, 9, 10, 11, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610]; rotated characters dropped 10774
+   p5    ['CONTENTS', '1 INTRODUCTION 10']
+   p6    ['4.9 Speed control/temporary speed limits on high-speed roads 75', '4.10 Identification of relevant reduced speed limits for other roads 79']
+   p7    ['5 SIGNING PRINCIPLES 152', '5.1 Introduction 152']
+   p8    ['7.9 Guide islands 265', '7.10 Hard shoulder working 265']
+   p9    ['10 MOBILE LANE CLOSURES 404', '10.1 General 404']
+   p10   ['12 OTHER TTM 452', '12.1 Single vehicle works 452']
+   p11   ['16 SOURCES OF FURTHER ADVICE 508', '16.1 General 508']
+   p588  ['LIST OF FIGURES', 'Figure 3.1 Diagram 7005 (S13-6-43) Information for drivers in respect of road works 39']
+   p589  ['LIST OF FIGURES', 'Figure 4.31 Diagram 2901 (S9-4-13) 72']
+   p590  ['LIST OF FIGURES', 'Figure 4.59 Working drawing 2703 (S13-9) Route for diverted traffic at junction']
+   p591  ['LIST OF FIGURES', 'Figure 4.86 Sign to working drawing 7017 (S13-9) Pedestrians look left, or right, or']
+   p592  ['LIST OF FIGURES', 'Figure 5.19 Example smaller light arrows 206']
+   p593  ['LIST OF FIGURES', 'a speed less than the mandatory speed limit in operation, two lanes']
+   p594  ['LIST OF FIGURES', 'Figure 7.35 Cross section of tidal flow layout for full contraflow on two-lane']
+   p595  ['LIST OF FIGURES', 'Figure 10.5 Diagram 7001 (S13-2-9) Road works ahead with supplementary plate']
+   p596  ['LIST OF FIGURES', 'Figure 14.5 Diagram 6008.2 (S15-2-6) Closure of one lane of a two-lane']
+   p597  ['LIST OF PLANS', 'Plan number Plan title Section']
+   p598  ['LIST OF PLANS', 'Plan number Plan title Section']
+   p599  ['LIST OF PLANS', 'Plan number Plan title Section']
+   p600  ['LIST OF PLANS', 'Plan number Plan title Section']
+   p601  ['INDEX', 'INDEX']
+   p602  ['INDEX', 'of a lane 5.11.16, 5.12, 5.14.5–23 crossing the carriageway on foot 3.7.5, 5.7.6, 12.9.8,']
+   p603  ['INDEX', 'edge of carriageway marking 4.15.8, 4.15.11, 4.21.2, gantry signing 4.12.3, 4.12.5, 5.4.3, 7.13.6–10, 11.7.13']
+   p604  ['INDEX', '“Ice” plate 5.11.25 legislation 1.1, B1']
+   p605  ['INDEX', 'mini-roundabout works 6.16.5 vehicles 10.6, 14.9']
+   p606  ['INDEX', '“NARROW LANES” 5.12, 7.17, 7.18, 7.26 “Sign erection” 5.11.4']
+   p607  ['INDEX', 'recovery vehicles 4.34, 5.12.21–4, 7.2.11 road works']
+   p608  ['INDEX', 'sign maintenance plate 5.11.4 site']
+   p609  ['INDEX', 'structure and scope of the Chapter 1.1, 1.2 “TEMPORARY ROAD SURFACE” sign 4.46.5,']
+   p610  ['INDEX', 'uneven road sign 4.46.10, A1 fitness for tasks 15.3']
+
+== EU-886-2013: pages removed none; rotated characters dropped 0
+
+== TIM-PR-WZ-2008: pages removed none; rotated characters dropped 0
+
+== WHO-GP-2021: pages removed none; rotated characters dropped 0
+
+== EUEIP-RH-2021: pages removed [13, 14, 15, 16, 17, 18, 19, 20]; rotated characters dropped 747
+   p13   ['13 Table of Contents', 'Table of Contents']
+   p14   ['14 Table of Contents', '3']
+   p15   ['15 Table of Contents', '4.4 TMS-03 Ramp Metering 179']
+   p16   ['16 Table of Contents', '7']
+   p17   ['17 List of figures', 'List of figures']
+   p18   ['18 List of figures', 'Figure 46: Organisational architecture 159']
+   p19   ['19 List of figures', 'Figure 92: Functional architecture: TMP elaboration phase 238']
+   p20   ['20 List of tables', 'Table 26: Level of Service recommendations for Dynamic Lane Management 164']
+

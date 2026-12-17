@@ -1,0 +1,52 @@
+Matrix-table prototype checks - TMC-OPS-HB, pages [113, 118]
+corpus vocabulary: 12,594 distinct words from corpus\chunks\library_v0.2.jsonl
+
+== p113: 8 headings, 10 rows, 26 marks, side heading ['Category']
+  heading words PASS: 'Concept of Operations & Requirements'
+  heading words PASS: 'Design'
+  heading words PASS: 'Implementation & Integration'
+  heading words PASS: 'Testing & Verification'
+  heading words PASS: 'Operations'
+  heading words PASS: 'Planning & Change Agent Roles'
+  heading words PASS: 'Cross-Cutting Roles'
+  heading words PASS: 'Design, Procurement, & Operations Roles'
+  heading words PASS: 'Category'
+  heading words PASS: 'Freeway System Operational Concepts'
+  heading words PASS: 'Freeway System Operational Procedures'
+  row marks PASS: 3 X = 3 headings | 5.4.1. Goals of the Traffic Management System
+  row marks PASS: 3 X = 3 headings | 5.4.2. Interagency and Interjurisdictional Coordination
+  row marks PASS: 3 X = 3 headings | 5.4.3. Malfunction Response
+  row marks PASS: 3 X = 3 headings | 5.4.4. Traffic Monitoring
+  row marks PASS: 3 X = 3 headings | 5.4.5. Traffic Response
+  row marks PASS: 3 X = 3 headings | 5.4.6. Field Devices – Freeway Systems
+  row marks PASS: 2 X = 2 headings | 5.5.1. System Start-Up Procedures
+  row marks PASS: 2 X = 2 headings | 5.5.2. System Shut Down Procedures
+  row marks PASS: 2 X = 2 headings | 5.5.3. Operator Interface
+  row marks PASS: 2 X = 2 headings | 5.5.4. Incident Management Procedures
+  unassigned marks PASS: []
+
+== p118: 8 headings, 10 rows, 26 marks, side heading ['Category']
+  heading words PASS: 'Concept of Operations & Requirements'
+  heading words PASS: 'Design'
+  heading words PASS: 'Implementation & Integration'
+  heading words PASS: 'Testing & Verification'
+  heading words PASS: 'Operations'
+  heading words PASS: 'Planning & Change Agent Roles'
+  heading words PASS: 'Cross-Cutting Roles'
+  heading words PASS: 'Design, Procurement, & Operations Roles'
+  heading words PASS: 'Category'
+  heading words PASS: 'Traffic Management System Operational Concepts'
+  heading words PASS: 'Traffic Management System Operational Procedures'
+  row marks PASS: 3 X = 3 headings | 5.6.1. Goals of the Traffic Signal Management System
+  row marks PASS: 3 X = 3 headings | 5.6.2. Interagency and Interjurisdictional Coordination
+  row marks PASS: 3 X = 3 headings | 5.6.3. Control Area
+  row marks PASS: 3 X = 3 headings | 5.6.4. Traffic Signal Operations
+  row marks PASS: 3 X = 3 headings | 5.6.5. Agency Responsibilities in Developing Signal Timing
+  row marks PASS: 3 X = 3 headings | 5.6.6. Field Devices Traffic Signal Systems
+  row marks PASS: 2 X = 2 headings | 5.7.1. System Start-Up Procedures
+  row marks PASS: 2 X = 2 headings | 5.7.2. System Shut Down Procedures
+  row marks PASS: 2 X = 2 headings | 5.7.3. Operator Interface
+  row marks PASS: 2 X = 2 headings | 5.7.4. Incident Management Procedures
+  unassigned marks PASS: []
+
+ALL CHECKS PASS

@@ -1,0 +1,16 @@
+3 sample queries - GET /procedures/search k=3 (live API, corpus v0.2)
+
+Q: unprotected accident area information content
+  1. EU-886-2013        EU-886-2013#p003#c00         score +0.969 | COMMISSION DELEGATED R
+  2. EU-886-2013        EU-886-2013#p003#c01         score +0.832 | COMMISSION DELEGATED R
+  3. TSM-CH8-2026       TSM-CH8-2026#p606#c01        score +0.065 | INDEX > “JOINING TRAFFIC NOT SIGNAL CONTROLLED” > INDEX
+
+Q: secondary crash prevention at the queue
+  1. SEC-CRASH-2023     SEC-CRASH-2023#p003#c00      score +0.895 | FHWA-HOP-23-043
+  2. SEC-CRASH-2023     SEC-CRASH-2023#p041#c00      score +0.891 | CLUSTER ANALYSIS FOR CRASH FACTORS > SUMMARY AND DISCUSSION > CHAPTER 4. SECONDA
+  3. SEC-CRASH-2023     SEC-CRASH-2023#p042#c00      score +0.880 | CLUSTER ANALYSIS FOR CRASH FACTORS > SUMMARY AND DISCUSSION > CHAPTER 4. SECONDA
+
+Q: incident warning and management phases
+  1. EUEIP-RH-2021      EUEIP-RH-2021#p218#c00       score +0.997 | 
+  2. EUEIP-RH-2021      EUEIP-RH-2021#p219#c00       score +0.993 | 4.7.1 ITS service at a glance > 4.7.2 ITS service profile > 4.7.2.1 General ITS 
+  3. EUEIP-RH-2021      EUEIP-RH-2021#p221#c00       score +0.989 | 4.7.3 Harmonization requirements and advice > 4.7.3.1 ITS service definition > 4

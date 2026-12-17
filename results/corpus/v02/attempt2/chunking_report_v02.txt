@@ -1,0 +1,17 @@
+CHUNKING REPORT (Week 12 P7) - 2026-12-09T14:20:55Z
+tokenizer: Qwen/Qwen3-4B tokenizer.json only, revision 1cfa9a7208912126459214e8b04321603b3df60c (tokens counted without special tokens)
+target 300-500 tokens, overlap 0; numbered steps/bullets, table rows and headings are not split unless longer than 500 tokens (then split like paragraphs: sentence ends, then lines/words); chunks < 300 merged with a neighbour when the result is <= 500
+dedup: exact sha256, then 5-word shingle Jaccard >= 0.9; keep higher tier, then newer year
+chunks before dedup 1,785; removed exact 0, near 0; kept 1,785
+tokens per kept chunk: min 8, median 431, max 500; < 300: 304, > 500: 0; total tokens 697,218
+output corpus\chunks\library_v0.2.jsonl sha256 03dce8e0cbc63e947a41d30347833ff946259846205ab311969a2a407206faa2
+manifest corpus\corpus_manifest_v0.2.csv; text corpus\text\v0.2; reused 1542 chunks of 24 documents from corpus/chunks/library_v0.1.jsonl (protected in dedup: a new chunk duplicating a reused one is removed)
+
+TIM-HB-2010        chunks  154 (removed by dedup 0), tokens  60,189, < 300: 30, > 500: 0 (steps/rows over 500 tokens split: 14)
+EU-886-2013        chunks   11 (removed by dedup 0), tokens   4,610, < 300: 2, > 500: 0 (steps/rows over 500 tokens split: 0)
+EUEIP-RH-2021      chunks   16 (removed by dedup 0), tokens   5,847, < 300: 3, > 500: 0 (steps/rows over 500 tokens split: 0)
+MUTCD-11-6O        chunks    7 (removed by dedup 0), tokens   2,571, < 300: 2, > 500: 0 (steps/rows over 500 tokens split: 0)
+USFA-FA323         chunks   55 (removed by dedup 0), tokens  22,291, < 300: 9, > 500: 0 (steps/rows over 500 tokens split: 2)
+
+A chunk below 300 tokens remains only where merging it with a neighbour would exceed 500 tokens, or in a very short document. A chunk can exceed MAX_TOK by a few tokens because parts are joined with line breaks (counted per part + 1).
+timeline_stage is the document's timeline_stages value from the manifest (document level).

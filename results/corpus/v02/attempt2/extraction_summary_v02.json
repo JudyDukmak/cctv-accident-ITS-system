@@ -1,0 +1,166 @@
+{
+ "TIM-HB-2010": {
+  "kind": "pdf",
+  "source_file": "TIMHandbook.pdf",
+  "pages_total": 116,
+  "pages_included": "1,3,5,7,9,11-29,31-49,51-114,116",
+  "n_pages_included": 108,
+  "rule": "all pages",
+  "pages_without_text_layer": "2,4,6,8,10,30,50,115",
+  "scanned_flag": false,
+  "chars": 288123,
+  "repeated_lines_removed": 3,
+  "top_removed": [
+   "<page number line>"
+  ],
+  "qc": [
+   {
+    "page": 63,
+    "notes": "ok (automatic)",
+    "excerpt": "TIM Tactical Program Elements January 2010 The State of Georgia Open Roads Policy contains similar language: Once the police investigator has completed taking photos of the deceased person(s) and the incident scene, the Office of Medical Examiner agrees to the movement of deceased person(s) from the"
+   },
+   {
+    "page": 76,
+    "notes": "ok (automatic)",
+    "excerpt": "TIM Tactical Program Elements January 2010 • Information presented at the National Conference on Traffic Incident Management indicated that secondary crashes account for more than 20 percent of all crashes. The U.S. Department of Transportation (USDOT) estimates that 18 percent of the fatalities occ"
+   },
+   {
+    "page": 98,
+    "notes": "ok (automatic)",
+    "excerpt": "TIM Program Support — Communications and Information Exchange January 2010 Following is a list of tools and ITS designed to manage the transportation system with the following application devices for incident management: • CCTV: When shared with public safety agencies, this device provides multiple "
+   }
+  ]
+ },
+ "MUTCD-11-6O": {
+  "kind": "pdf",
+  "source_file": "MUTCD-11-6O.pdf",
+  "pages_total": 204,
+  "pages_included": "90-93",
+  "n_pages_included": 4,
+  "rule": "Chapter 6O only: from the line starting 'CHAPTER 6O' (p90) up to the line starting 'CHAPTER 6P' (p93); text before/after those lines on the boundary pages is cut",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 12779,
+  "repeated_lines_removed": 856,
+  "top_removed": [
+   "guidance:",
+   "option:",
+   "standard:"
+  ],
+  "qc": [
+   {
+    "page": 90,
+    "notes": "ok (automatic)",
+    "excerpt": "CHAPTER 6O. CONTROL OF TRAFFIC THROUGH TRAFFIC INCIDENT MANAGEMENT AREAS Section 6O.01 General Support: 01 The National Incident Management System (NIMS) requires the use of the Incident Command System (ICS) at traffic incident management scenes. 02 A traffic incident is an emergency road user occur"
+   },
+   {
+    "page": 92,
+    "notes": "ok (automatic)",
+    "excerpt": "Page 856 MUTCD 11th Edition Support: 03 A road closure can be caused by a traffic incident such as a road user crash that blocks the traveled way. Road users are usually diverted through lane shifts or detoured around the traffic incident and back to the original roadway. A combination of traffic en"
+   },
+   {
+    "page": 93,
+    "notes": "short (<200 chars)",
+    "excerpt": "MUTCD 11th Edition Page 857 "
+   }
+  ]
+ },
+ "USFA-FA323": {
+  "kind": "pdf",
+  "source_file": "USFA-FA323.pdf",
+  "pages_total": 45,
+  "pages_included": "1-41",
+  "n_pages_included": 41,
+  "rule": "known_issues 'exclude Appendices B and C': cut at the last line starting 'Appendix B' (p42; other matches [5] = table of contents) to the end of the document",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 98812,
+  "repeated_lines_removed": 42,
+  "top_removed": [
+   ""
+  ],
+  "qc": [
+   {
+    "page": 21,
+    "notes": "ok (automatic)",
+    "excerpt": "Figure 12–Retroreflective striping on GSA-compliant ambulance. gency vehicle conspicuity using retroreflective materials or other passive treatments. Most of the current advances in this area are based on anecdote and extrapolation from studies in other venues that may or may not translate into mean"
+   },
+   {
+    "page": 26,
+    "notes": "ok (automatic)",
+    "excerpt": "Police Interceptor (CVPI). Loughborough University researchers, in a United Kingdom Department for Transport analysis, evaluated the cost of line and contour markings of HGVs and buses, relative to their safety benefits. This study demonstrated measurable benefits for both schemes, while acknowledgi"
+   },
+   {
+    "page": 37,
+    "notes": "ok (automatic)",
+    "excerpt": "Stutts, J.C., Reinfurt, D.W., Staplin, L., and Rodgman, E.A. (2001). The role of driver distraction in traffic crashes. AAA Foundation for Traffic Safety: Washington, DC. Sullivan, J.M. (2005). Further crash evidence on the nighttime visibility of trucks. University of Michigan Transportation Resear"
+   }
+  ]
+ },
+ "EU-886-2013": {
+  "kind": "pdf",
+  "source_file": "CELEX_32013R0886_EN_TXT.pdf",
+  "pages_total": 5,
+  "pages_included": "1-5",
+  "n_pages_included": 5,
+  "rule": "all pages",
+  "pages_without_text_layer": "",
+  "scanned_flag": false,
+  "chars": 20847,
+  "repeated_lines_removed": 14,
+  "top_removed": [
+   "article #",
+   "l #/# en official journal of the european union #.#.#"
+  ],
+  "qc": [
+   {
+    "page": 3,
+    "notes": "ok (automatic)",
+    "excerpt": "Definitions For the purposes of this Regulation, the following definitions shall apply: (a) ‘trans-European road network’ means the road network as defined in Section 2 of Annex I to Decision No 661/2010/EU of the European Parliament and of the Coun­ cil ( 1 ) with the exclusion of urban nodes; (b) "
+   },
+   {
+    "page": 4,
+    "notes": "ok (automatic)",
+    "excerpt": "18.9.2013 EN Official Journal of the European Union L 247/9 Provision of the information service 1. Member States shall designate sections of the trans- European road network where traffic and safety conditions require the deployment of the road safety-related minimum universal traffic information s"
+   },
+   {
+    "page": 5,
+    "notes": "ok (automatic)",
+    "excerpt": "Public and private road operators, service providers and broad­ casters dedicated to traffic information shall immediately update their declarations of compliance following any change in the provision of their service. 3. The designated national bodies shall randomly inspect the correctness of the d"
+   }
+  ]
+ },
+ "EUEIP-RH-2021": {
+  "kind": "pdf",
+  "source_file": "EUEIP-ReferenceHandbook_accessible.pdf",
+  "pages_total": 366,
+  "pages_included": "218-229",
+  "n_pages_included": 12,
+  "rule": "pages_included 218-229 from the manifest (cell: '218-229 (section 4.7 TMS-06); optional 327-332 (compliance checklist)')",
+  "pages_without_text_layer": "2,365-366",
+  "scanned_flag": false,
+  "chars": 26181,
+  "repeated_lines_removed": 564,
+  "top_removed": [
+   "reference handbook for harmonized its core service deployment in europe",
+   "<page number line>"
+  ],
+  "qc": [
+   {
+    "page": 220,
+    "notes": "ok (automatic)",
+    "excerpt": "220 4 TMS - Traffic Management services mobility of traffic flow. In this aspect, the goal of IM is to reduce delays and increase reliability for the road user. Control and repair of damage IM must consider the consequences, including the economic cost incurred, of damage to the vehicles and their l"
+   },
+   {
+    "page": 226,
+    "notes": "ok (automatic)",
+    "excerpt": "226 4 TMS - Traffic Management services 4.7.3.6 ICT Infrastructure requirements The basis for incident warning, and consequently for its management, is the monitoring of real-time traffic conditions (including weather and road conditions) and the detection of an incident. As stated in FR2, detection"
+   },
+   {
+    "page": 229,
+    "notes": "spaced-out letters",
+    "excerpt": "229 4 TMS - Traffic Management services 4.7.3.8.2 Level of Service Criteria related to Operating Environment — LoSR1: Given that pre-deployment surveys and evaluations provide the necessary evidence to proceed with deployment, the minimum and optimum LoS should respect the Level of Service to Operat"
+   }
+  ]
+ }
+}

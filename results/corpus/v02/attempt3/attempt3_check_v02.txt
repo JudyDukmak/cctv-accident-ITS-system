@@ -1,0 +1,89 @@
+CORPUS v0.2 ATTEMPT 3 CHECK (chunks before = corpus/chunks/v0.2_attempt2/library_v0.2.jsonl; after = corpus/chunks/library_v0.2.jsonl)
+
+doc_id                 nav title pgnum repeat  ch_bef  ch_aft  same newtxt  gone added dedup-
+TIM-HB-2010              0     0     0      0     154     154   152      2     0     0      0
+TIM-BP-2010            170     8     0     28     176     176    81     94     1     1      0
+TIM-PR-INFO-2008        20    15     0      0      55      55    47      8     0     0     25
+TIM-PR-TC-2008          12    11     0      0      43      43    40      3     0     0      1
+TIM-PR-HAZMAT-2008      14    11     0      0      58      57    48      8     2     1      0
+ICS-GUIDE-2006           0     0     4      0      76      76    76      0     0     0      0
+TIM-PM-WEB               0     0     0      0       2       2     0      2     0     0      0
+TIM-PM-2015             26    12     0      0      48      48    44      4     0     0      0
+CAD-TMC-2020            16     7     0      0      45      45    42      3     0     0      0
+VIDEO-SHARE-2021         0     0     0      0       3       3     3      0     0     0      0
+MUTCD-11-6O              0     0     5      0       7       7     7      0     0     0      0
+CEDR-TIM-2011            0     0    82     82      86      86    84      2     0     0      0
+SEC-CRASH-2023           0     0    49     54      56      56    54      2     0     0      0
+SSP-FOG-2010            18     8     0      0      46      47    40      6     0     1      0
+SSP-HB-2008            218     0     0     18     152     152   146      6     0     0      0
+QC-LAWS-2009            49     8     0     37      91      91    90      1     0     0      0
+TIM-PR-RES-2008        132    10     0      0     121     124    59     62     0     3     12
+TIM-INTRO-2022           0     0     0      0       4       4     4      0     0     0      0
+EDC6-CAD-2022            0     0     0      0       3       3     3      0     0     0      0
+TIM-FSI-2010            20     7     0      0      27      27    17      9     1     1      0
+TMC-OPS-HB               0     0     0      0     215     215   215      0     0     0      0
+FMOH-CH10                2     0     0      0      21      21    19      2     0     0      0
+NUG-2007                 0     0     0      0       4       4     4      0     0     0      0
+USFA-FA323               0     0     0      0      55      55    19     34     2     2      0
+TSM-CH8-2026             0     0   620      0     112     112   110      2     0     0      0
+EU-886-2013              0     0     0      0      11      11    11      0     0     0      0
+TIM-PR-WZ-2008          10     8     0      0      67      67    62      5     0     0      1
+WHO-GP-2021              0     0    32      0      31      31    31      0     0     0      0
+EUEIP-RH-2021            0     0    24    351      16      16    14      2     0     0      0
+TOTAL                                            1785    1788
+
+chunk IDs whose text changed / removed / added:
+TIM-HB-2010: changed text ['TIM-HB-2010#p009#c04', 'TIM-HB-2010#p019#c02']; removed ids []; added ids []
+TIM-BP-2010: changed text ['TIM-BP-2010#p001#c00', 'TIM-BP-2010#p001#c01', 'TIM-BP-2010#p001#c02', 'TIM-BP-2010#p001#c03', 'TIM-BP-2010#p001#c04', 'TIM-BP-2010#p001#c05', 'TIM-BP-2010#p001#c06', 'TIM-BP-2010#p001#c07', 'TIM-BP-2010#p001#c08', 'TIM-BP-2010#p001#c09', 'TIM-BP-2010#p002#c03', 'TIM-BP-2010#p003#c00', 'TIM-BP-2010#p003#c01', 'TIM-BP-2010#p003#c02', 'TIM-BP-2010#p003#c03', 'TIM-BP-2010#p003#c04', 'TIM-BP-2010#p003#c05', 'TIM-BP-2010#p003#c07', 'TIM-BP-2010#p003#c09', 'TIM-BP-2010#p003#c10', 'TIM-BP-2010#p003#c12', 'TIM-BP-2010#p003#c14', 'TIM-BP-2010#p003#c15', 'TIM-BP-2010#p003#c16', 'TIM-BP-2010#p003#c18', 'TIM-BP-2010#p003#c20', 'TIM-BP-2010#p003#c21', 'TIM-BP-2010#p003#c24', 'TIM-BP-2010#p003#c27', 'TIM-BP-2010#p003#c28', 'TIM-BP-2010#p003#c30', 'TIM-BP-2010#p003#c31', 'TIM-BP-2010#p003#c32', 'TIM-BP-2010#p003#c35', 'TIM-BP-2010#p003#c36', 'TIM-BP-2010#p003#c37', 'TIM-BP-2010#p003#c39', 'TIM-BP-2010#p003#c40', 'TIM-BP-2010#p003#c42', 'TIM-BP-2010#p003#c46', 'TIM-BP-2010#p003#c47', 'TIM-BP-2010#p003#c49', 'TIM-BP-2010#p003#c51', 'TIM-BP-2010#p003#c52', 'TIM-BP-2010#p003#c53', 'TIM-BP-2010#p003#c55', 'TIM-BP-2010#p003#c56', 'TIM-BP-2010#p003#c57', 'TIM-BP-2010#p003#c58', 'TIM-BP-2010#p004#c00', 'TIM-BP-2010#p004#c01', 'TIM-BP-2010#p004#c04', 'TIM-BP-2010#p004#c07', 'TIM-BP-2010#p004#c08', 'TIM-BP-2010#p004#c09', 'TIM-BP-2010#p004#c10', 'TIM-BP-2010#p004#c14', 'TIM-BP-2010#p004#c18', 'TIM-BP-2010#p004#c19', 'TIM-BP-2010#p004#c24', 'TIM-BP-2010#p004#c28', 'TIM-BP-2010#p004#c30', 'TIM-BP-2010#p004#c31', 'TIM-BP-2010#p004#c34', 'TIM-BP-2010#p004#c36', 'TIM-BP-2010#p004#c38', 'TIM-BP-2010#p004#c39', 'TIM-BP-2010#p004#c40', 'TIM-BP-2010#p004#c41', 'TIM-BP-2010#p004#c43', 'TIM-BP-2010#p004#c45', 'TIM-BP-2010#p004#c46', 'TIM-BP-2010#p004#c47', 'TIM-BP-2010#p004#c48', 'TIM-BP-2010#p004#c49', 'TIM-BP-2010#p004#c50', 'TIM-BP-2010#p004#c52', 'TIM-BP-2010#p004#c53', 'TIM-BP-2010#p008#c00', 'TIM-BP-2010#p008#c02', 'TIM-BP-2010#p008#c03', 'TIM-BP-2010#p008#c04', 'TIM-BP-2010#p008#c05', 'TIM-BP-2010#p008#c06', 'TIM-BP-2010#p008#c07', 'TIM-BP-2010#p008#c08', 'TIM-BP-2010#p008#c09', 'TIM-BP-2010#p008#c10', 'TIM-BP-2010#p009#c00', 'TIM-BP-2010#p009#c02', 'TIM-BP-2010#p009#c03', 'TIM-BP-2010#p009#c05', 'TIM-BP-2010#p009#c07', 'TIM-BP-2010#p009#c09']; removed ids ['TIM-BP-2010#p008#c11']; added ids ['TIM-BP-2010#p001#c10']
+TIM-PR-INFO-2008: changed text ['TIM-PR-INFO-2008#p001#c00', 'TIM-PR-INFO-2008#p001#c01', 'TIM-PR-INFO-2008#p004#c00', 'TIM-PR-INFO-2008#p004#c02', 'TIM-PR-INFO-2008#p005#c00', 'TIM-PR-INFO-2008#p005#c11', 'TIM-PR-INFO-2008#p005#c12', 'TIM-PR-INFO-2008#p008#c01']; removed ids []; added ids []
+TIM-PR-TC-2008: changed text ['TIM-PR-TC-2008#p001#c00', 'TIM-PR-TC-2008#p002#c00', 'TIM-PR-TC-2008#p012#c04']; removed ids []; added ids []
+TIM-PR-HAZMAT-2008: changed text ['TIM-PR-HAZMAT-2008#p001#c00', 'TIM-PR-HAZMAT-2008#p002#c00', 'TIM-PR-HAZMAT-2008#p005#c02', 'TIM-PR-HAZMAT-2008#p005#c03', 'TIM-PR-HAZMAT-2008#p005#c04', 'TIM-PR-HAZMAT-2008#p006#c03', 'TIM-PR-HAZMAT-2008#p006#c04', 'TIM-PR-HAZMAT-2008#p012#c03']; removed ids ['TIM-PR-HAZMAT-2008#p003#c00', 'TIM-PR-HAZMAT-2008#p006#c05']; added ids ['TIM-PR-HAZMAT-2008#p002#c01']
+TIM-PM-WEB: changed text ['TIM-PM-WEB#p001#c00', 'TIM-PM-WEB#p001#c01']; removed ids []; added ids []
+TIM-PM-2015: changed text ['TIM-PM-2015#p001#c00', 'TIM-PM-2015#p001#c02', 'TIM-PM-2015#p003#c00', 'TIM-PM-2015#p012#c00']; removed ids []; added ids []
+CAD-TMC-2020: changed text ['CAD-TMC-2020#p001#c00', 'CAD-TMC-2020#p001#c01', 'CAD-TMC-2020#p008#c01']; removed ids []; added ids []
+CEDR-TIM-2011: changed text ['CEDR-TIM-2011#p067#c00', 'CEDR-TIM-2011#p081#c03']; removed ids []; added ids []
+SEC-CRASH-2023: changed text ['SEC-CRASH-2023#p056#c00', 'SEC-CRASH-2023#p056#c01']; removed ids []; added ids []
+SSP-FOG-2010: changed text ['SSP-FOG-2010#p001#c00', 'SSP-FOG-2010#p001#c02', 'SSP-FOG-2010#p003#c00', 'SSP-FOG-2010#p008#c05', 'SSP-FOG-2010#p008#c06', 'SSP-FOG-2010#p008#c07']; removed ids []; added ids ['SSP-FOG-2010#p008#c08']
+SSP-HB-2008: changed text ['SSP-HB-2008#p001#c00', 'SSP-HB-2008#p003#c01', 'SSP-HB-2008#p006#c12', 'SSP-HB-2008#p006#c13', 'SSP-HB-2008#p007#c09', 'SSP-HB-2008#p007#c10']; removed ids []; added ids []
+QC-LAWS-2009: changed text ['QC-LAWS-2009#p001#c00']; removed ids []; added ids []
+TIM-PR-RES-2008: changed text ['TIM-PR-RES-2008#p001#c00', 'TIM-PR-RES-2008#p002#c01', 'TIM-PR-RES-2008#p007#c04', 'TIM-PR-RES-2008#p007#c05', 'TIM-PR-RES-2008#p007#c06', 'TIM-PR-RES-2008#p008#c03', 'TIM-PR-RES-2008#p008#c04', 'TIM-PR-RES-2008#p008#c05', 'TIM-PR-RES-2008#p008#c06', 'TIM-PR-RES-2008#p008#c07', 'TIM-PR-RES-2008#p008#c08', 'TIM-PR-RES-2008#p008#c09', 'TIM-PR-RES-2008#p008#c10', 'TIM-PR-RES-2008#p008#c11', 'TIM-PR-RES-2008#p008#c12', 'TIM-PR-RES-2008#p008#c13', 'TIM-PR-RES-2008#p008#c14', 'TIM-PR-RES-2008#p008#c15', 'TIM-PR-RES-2008#p008#c16', 'TIM-PR-RES-2008#p008#c17', 'TIM-PR-RES-2008#p008#c18', 'TIM-PR-RES-2008#p008#c19', 'TIM-PR-RES-2008#p008#c20', 'TIM-PR-RES-2008#p008#c21', 'TIM-PR-RES-2008#p008#c22', 'TIM-PR-RES-2008#p008#c23', 'TIM-PR-RES-2008#p008#c24', 'TIM-PR-RES-2008#p008#c25', 'TIM-PR-RES-2008#p008#c26', 'TIM-PR-RES-2008#p008#c27', 'TIM-PR-RES-2008#p008#c28', 'TIM-PR-RES-2008#p008#c29', 'TIM-PR-RES-2008#p008#c30', 'TIM-PR-RES-2008#p008#c31', 'TIM-PR-RES-2008#p008#c32', 'TIM-PR-RES-2008#p008#c33', 'TIM-PR-RES-2008#p008#c34', 'TIM-PR-RES-2008#p008#c35', 'TIM-PR-RES-2008#p008#c36', 'TIM-PR-RES-2008#p008#c37', 'TIM-PR-RES-2008#p008#c38', 'TIM-PR-RES-2008#p008#c39', 'TIM-PR-RES-2008#p008#c40', 'TIM-PR-RES-2008#p008#c41', 'TIM-PR-RES-2008#p008#c42', 'TIM-PR-RES-2008#p008#c43', 'TIM-PR-RES-2008#p008#c44', 'TIM-PR-RES-2008#p008#c45', 'TIM-PR-RES-2008#p008#c46', 'TIM-PR-RES-2008#p008#c47', 'TIM-PR-RES-2008#p008#c48', 'TIM-PR-RES-2008#p008#c49', 'TIM-PR-RES-2008#p009#c04', 'TIM-PR-RES-2008#p012#c00', 'TIM-PR-RES-2008#p012#c01', 'TIM-PR-RES-2008#p012#c02', 'TIM-PR-RES-2008#p012#c03', 'TIM-PR-RES-2008#p012#c04', 'TIM-PR-RES-2008#p012#c05', 'TIM-PR-RES-2008#p012#c06', 'TIM-PR-RES-2008#p012#c07', 'TIM-PR-RES-2008#p012#c08']; removed ids []; added ids ['TIM-PR-RES-2008#p008#c50', 'TIM-PR-RES-2008#p008#c51', 'TIM-PR-RES-2008#p012#c09']
+TIM-FSI-2010: changed text ['TIM-FSI-2010#p001#c00', 'TIM-FSI-2010#p001#c01', 'TIM-FSI-2010#p002#c00', 'TIM-FSI-2010#p003#c00', 'TIM-FSI-2010#p003#c01', 'TIM-FSI-2010#p003#c02', 'TIM-FSI-2010#p004#c06', 'TIM-FSI-2010#p005#c02', 'TIM-FSI-2010#p006#c06']; removed ids ['TIM-FSI-2010#p003#c03']; added ids ['TIM-FSI-2010#p002#c01']
+FMOH-CH10: changed text ['FMOH-CH10#p001#c00', 'FMOH-CH10#p001#c20']; removed ids []; added ids []
+USFA-FA323: changed text ['USFA-FA323#p003#c00', 'USFA-FA323#p005#c01', 'USFA-FA323#p007#c00', 'USFA-FA323#p009#c01', 'USFA-FA323#p009#c03', 'USFA-FA323#p011#c00', 'USFA-FA323#p011#c01', 'USFA-FA323#p013#c01', 'USFA-FA323#p013#c02', 'USFA-FA323#p015#c00', 'USFA-FA323#p016#c00', 'USFA-FA323#p016#c01', 'USFA-FA323#p019#c00', 'USFA-FA323#p019#c02', 'USFA-FA323#p021#c01', 'USFA-FA323#p022#c01', 'USFA-FA323#p023#c01', 'USFA-FA323#p023#c02', 'USFA-FA323#p023#c03', 'USFA-FA323#p025#c00', 'USFA-FA323#p025#c01', 'USFA-FA323#p025#c02', 'USFA-FA323#p027#c00', 'USFA-FA323#p029#c01', 'USFA-FA323#p029#c02', 'USFA-FA323#p031#c01', 'USFA-FA323#p031#c02', 'USFA-FA323#p033#c01', 'USFA-FA323#p033#c02', 'USFA-FA323#p035#c01', 'USFA-FA323#p035#c02', 'USFA-FA323#p037#c01', 'USFA-FA323#p037#c02', 'USFA-FA323#p040#c01']; removed ids ['USFA-FA323#p011#c02', 'USFA-FA323#p028#c00']; added ids ['USFA-FA323#p010#c00', 'USFA-FA323#p027#c01']
+TSM-CH8-2026: changed text ['TSM-CH8-2026#p381#c00', 'TSM-CH8-2026#p450#c00']; removed ids []; added ids []
+TIM-PR-WZ-2008: changed text ['TIM-PR-WZ-2008#p001#c00', 'TIM-PR-WZ-2008#p002#c00', 'TIM-PR-WZ-2008#p006#c09', 'TIM-PR-WZ-2008#p006#c10', 'TIM-PR-WZ-2008#p010#c02']; removed ids []; added ids []
+EUEIP-RH-2021: changed text ['EUEIP-RH-2021#p218#c00', 'EUEIP-RH-2021#p221#c00']; removed ids []; added ids []
+
+NOISE CHECK: lines matching is_nav in chunks: 18; other lines matching the navigation patterns: 0
+   TIM-HB-2010#p009#c01: 'Table of Contents'
+   TIM-BP-2010#p001#c02: 'Table of Contents'
+   ICS-GUIDE-2006#p002#c01: 'Contents'
+   TIM-PM-WEB#p001#c01: 'Contact Us'
+   TIM-PM-2015#p001#c00: 'Table of Contents'
+   CAD-TMC-2020#p001#c00: 'Table of Contents'
+   SEC-CRASH-2023#p003#c01: 'TABLE OF CONTENTS'
+   SSP-FOG-2010#p001#c00: 'Table of Contents'
+   SSP-HB-2008#p001#c02: 'Table of Contents'
+   QC-LAWS-2009#p001#c03: 'Table of Contents'
+   TIM-FSI-2010#p001#c00: 'Table of Contents'
+   TMC-OPS-HB#p006#c00: 'Table of Contents'
+   TMC-OPS-HB#p008#c02: 'Table of Contents'
+   TMC-OPS-HB#p009#c01: 'Table of Contents'
+   TMC-OPS-HB#p010#c01: 'Table of Contents'
+   TMC-OPS-HB#p011#c03: 'Table of Contents'
+   USFA-FA323#p003#c00: 'TABLE OF CONTENTS'
+   TSM-CH8-2026#p005#c00: 'CONTENTS'
+
+TIM-PR-RES-2008 table rows containing 'Scene protection' and a number: 0
+   number-only lines kept in TIM-PR-RES-2008 chunks: 460
+TSM-CH8-2026: page-number lines removed 620; page-number-like lines left at page edges 0; number-only lines left in page bodies 5 (e.g. ['p381:610', 'p381:610', 'p450:3', 'p450:2', 'p450:2'])
+WHO-GP-2021: page-number lines removed 32; page-number-like lines left at page edges 0; number-only lines left in page bodies 0 (e.g. [])
+SEC-CRASH-2023: page-number lines removed 49; page-number-like lines left at page edges 0; number-only lines left in page bodies 2 (e.g. ['p56:3', 'p56:44'])
+   TSM-CH8-2026 removed lines (first 12): page number     11 x '7001' ; page number      7 x '7402' ; page number      2 x '8' ; page number      2 x '10' ; page number      2 x '83' ; page number      2 x '100' ; page number      2 x '150' ; page number      2 x '175' ; page number      2 x '220' ; page number      2 x '250' ; page number      2 x '375' ; page number      2 x '7403'
+   WHO-GP-2021 removed lines (first 12): page number      1 x '3' ; page number      1 x '4' ; page number      1 x '5' ; page number      1 x '6' ; page number      1 x '7' ; page number      1 x '8' ; page number      1 x '9' ; page number      1 x '10' ; page number      1 x '11' ; page number      1 x '12' ; page number      1 x '13' ; page number      1 x '14'
+   SEC-CRASH-2023 removed lines (first 12): page number      1 x '66' ; page number      1 x '1' ; page number      1 x '2' ; page number      1 x '3' ; page number      1 x '5' ; page number      1 x '6' ; page number      1 x '7' ; page number      1 x '8' ; page number      1 x '9' ; page number      1 x '11' ; page number      1 x '12' ; page number      1 x '13'
+
+EU-886-2013 Article 1..11 present in chunks: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True}
+MUTCD-11-6O labels in chunks: {'Standard': 0, 'Guidance': 4, 'Option': 0, 'Support': 6}
+example present: True 1
+in attempt2 library: False

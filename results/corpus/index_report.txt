@@ -1,0 +1,57 @@
+PROCEDURE INDEX REPORT (Week 12 P8) - 2026-12-07T12:45:07Z
+table procedure_chunks: created; loaded 1609 rows in one transaction (1.6 s); corpus_version v0.1
+input corpus\chunks\library_v0.1.jsonl sha256 87694c49cad314221be6968febf7d9565bd9519c132ed9843209abc3848af5d1 (1609 chunks)
+embedding BAAI/bge-small-en-v1.5 rev 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a (CPU, normalised, passages without instruction; query instruction 'Represent this sentence for searching relevant passages: '); 161.4 s
+reranker BAAI/bge-reranker-base rev 2cfc18c9415c912f9d8155881c133215df768a70 (cached)
+chunks with an empty tsvector: 0
+events tables before/after (events, status changes, unverified): (401, 0, 401) / (401, 0, 401) (unchanged)
+
+rows per document:
+  CAD-TMC-2020       45
+  CEDR-TIM-2011      86
+  EDC6-CAD-2022      3
+  FMOH-CH10          21
+  ICS-GUIDE-2006     76
+  MUTCD-11-6O        7
+  NUG-2007           4
+  QC-LAWS-2009       91
+  SEC-CRASH-2023     56
+  SSP-FOG-2010       46
+  SSP-HB-2008        152
+  TIM-BP-2010        176
+  TIM-FSI-2010       27
+  TIM-INTRO-2022     4
+  TIM-PM-2015        48
+  TIM-PM-WEB         2
+  TIM-PR-HAZMAT-2008 58
+  TIM-PR-INFO-2008   55
+  TIM-PR-RES-2008    121
+  TIM-PR-TC-2008     43
+  TIM-PR-WZ-2008     67
+  TMC-OPS-HB         215
+  TSM-CH8-2026       112
+  USFA-FA323         60
+  VIDEO-SHARE-2021   3
+  WHO-GP-2021        31
+
+TABLE procedure_chunks
+  columns (name | type | nullable | default):
+    chunk_id              | text                      | NOT NULL | 
+    doc_id                | text                      | NOT NULL | 
+    section_path          | text                      | NULL     | 
+    page_start            | integer                   | NOT NULL | 
+    page_end              | integer                   | NOT NULL | 
+    timeline_stage        | text                      | NULL     | 
+    n_tokens              | integer                   | NOT NULL | 
+    text                  | text                      | NOT NULL | 
+    tsv                   | tsvector                  | NULL     | 
+    embedding             | USER-DEFINED              | NOT NULL | 
+    corpus_version        | text                      | NOT NULL | 
+    sha256                | text                      | NOT NULL | 
+  constraints (name | definition):
+    procedure_chunks_pkey       | PRIMARY KEY (chunk_id)
+  indexes:
+    ix_procedure_chunks_doc_id  | CREATE INDEX ix_procedure_chunks_doc_id ON public.procedure_chunks USING btree (doc_id)
+    ix_procedure_chunks_embedding_hnsw| CREATE INDEX ix_procedure_chunks_embedding_hnsw ON public.procedure_chunks USING hnsw (embedding vector_cosine_ops)
+    ix_procedure_chunks_tsv     | CREATE INDEX ix_procedure_chunks_tsv ON public.procedure_chunks USING gin (tsv)
+    procedure_chunks_pkey       | CREATE UNIQUE INDEX procedure_chunks_pkey ON public.procedure_chunks USING btree (chunk_id)

@@ -1,0 +1,63 @@
+RETRIEVAL DEVELOPMENT CHECK (Week 12 P9) - 2026-12-10T12:30:14Z
+queries results/assistant/dev_retrieval_queries.json sha256 f66c687dc2dd2eed237fffae98de0f767c4ec016a1e8027b9d6363d5b8e897ea (matches the hash written before any search)
+search: FTS top 20 (ts_rank_cd, websearch_to_tsquery english) + vector top 20 (bge-small-en-v1.5, cosine) -> RRF k=60 -> bge-reranker-base on the fused top 20 -> top 5
+hit@5 = 8/8  (hit = a top-5 chunk from a relevant document whose text matches must_match)
+latency per query (warm): mean 3.43 s, max 3.47 s
+
+r1 HIT  (first hit rank 2) 3.47 s | How should a traffic management centre operator verify a reported incident using CCTV cameras?
+   1. TMC-OPS-HB#p114#c00          score +0.894 fts None vec 12 relevant_doc True match False | 5. TMC OPERATIONS MANUAL COMPONENTS > X X X X X > X X X X
+   2. TIM-BP-2010#p003#c02         score +0.886 fts None vec 1 relevant_doc True match True | Target Audience > TASK-SPECIFIC CHALLENGES AND STRATEGIES > Detection and Verification
+   3. TIM-PR-INFO-2008#p006#c00    score +0.875 fts None vec 20 relevant_doc True match True | SAFECOM 10, 11 > 3.0 INFORMATION COLLECTION AND DISTRIBUTION PRACTICES THAT MAXIMIZE SAFETY AND F > The Incident Timeline 16
+   4. FMOH-CH10#p001#c10           score +0.847 fts None vec 9 relevant_doc True match False | 10.2.3.1 Traffic Incident Management Program Framework > 10.2.3.2 Traffic Incident Management Self-Assessment > 10.2.4 Relati
+   5. TMC-OPS-HB#p116#c01          score +0.836 fts None vec 11 relevant_doc True match False | X X X X > • CCTV > • CCTV
+
+r2 HIT  (first hit rank 1) 3.42 s | advance warning signs and taper for a lane closure at a traffic incident scene
+   1. TIM-HB-2010#p081#c01         score +0.993 fts None vec 2 relevant_doc True match True | 3.3 Responder and Motorist Safety > 3.3.1 Move Over Laws > 3.3.2 Protective Apparel
+   2. SSP-HB-2008#p006#c18         score +0.993 fts None vec 20 relevant_doc False match True | 4.3.12 Automatic Vehicle Location > 4.3.13 Record Keeping > 4.3.14 Emergency Temporary Traffic Control
+   3. SSP-FOG-2010#p006#c04        score +0.988 fts None vec 1 relevant_doc False match True | Traffic Cone Placement for Lane-Blocking Incidents > Positive Traffic Control > Advance Warning and Queue Protection
+   4. SSP-FOG-2010#p006#c03        score +0.984 fts None vec 4 relevant_doc False match True | Traffic Cone Placement > Traffic Cone Placement for Lane-Blocking Incidents > Positive Traffic Control
+   5. SSP-HB-2008#p006#c20         score +0.979 fts 1 vec 8 relevant_doc False match True | 4.3.15 Suggested Emergency Traffic Control Procedures > 4.3.15.1 Vehicle Placement > 4.3.15.2 Emergency Lights, Arrow Boards, Co
+
+r3 HIT  (first hit rank 1) 3.42 s | definition of roadway clearance time and incident clearance time
+   1. TIM-PM-2015#p005#c00         score +0.992 fts 10 vec 2 relevant_doc True match True | Organization > Supporting Documentation > STEP 1: Review Traffic Incident Management Performance Measures, Definitions, an
+   2. TIM-HB-2010#p045#c00         score +0.991 fts None vec 1 relevant_doc True match False | 2.4.1 TIM PM FSI – Measures to Track > TIM PM FSI > TIM PM FSI
+   3. TIM-FSI-2010#p003#c02        score +0.981 fts 11 vec None relevant_doc True match True | List of Abbreviations > Technical Report Documentation Page > Introduction
+   4. TIM-BP-2010#p004#c40         score +0.980 fts 9 vec None relevant_doc False match True | Communications > Technology > Performance Measurement
+   5. TIM-BP-2010#p003#c35         score +0.977 fts None vec 4 relevant_doc False match False | Response > Scene Management and Traffic Control > Quick Clearance and Recovery
+
+r4 HIT  (first hit rank 1) 3.43 s | what is a secondary crash and how can responders prevent secondary crashes
+   1. SEC-CRASH-2023#p013#c00      score +0.985 fts None vec 2 relevant_doc True match True | LIST OF TABLES > LIST OF ABBREVIATIONS AND ACRONYMS > CHAPTER 1. INTRODUCTION
+   2. SEC-CRASH-2023#p041#c01      score +0.968 fts None vec 3 relevant_doc True match True | CLUSTER ANALYSIS FOR CRASH FACTORS > SUMMARY AND DISCUSSION > CHAPTER 4. SECONDARY CRASH CASE STUDIES
+   3. SEC-CRASH-2023#p042#c00      score +0.961 fts None vec 1 relevant_doc True match True | CLUSTER ANALYSIS FOR CRASH FACTORS > SUMMARY AND DISCUSSION > CHAPTER 4. SECONDARY CRASH CASE STUDIES
+   4. SSP-FOG-2010#p009#c03        score +0.945 fts 3 vec None relevant_doc False match True | Traffic Cone Placement Visor Card > Incident Classification Visor Card > Incident Priorities Visor Card
+   5. TIM-PR-TC-2008#p010#c00      score +0.939 fts 8 vec None relevant_doc False match False | Emergency Vehicles > 6.0 MONITORING AND ADJUSTING TRAFFIC CONTROL > 7.0 INCIDENT RECOVERY
+
+r5 HIT  (first hit rank 1) 3.40 s | quick clearance laws: driver removal and authority removal of vehicles from the travel lanes
+   1. QC-LAWS-2009#p003#c00        score +0.999 fts 3 vec 1 relevant_doc True match True | Driver Removal Laws > Authority Removal Laws > Introduction
+   2. QC-LAWS-2009#p004#c00        score +0.998 fts 1 vec 3 relevant_doc True match True | Report Content and Organization > Role and Relevance of Quick Clearance Laws > Overview of Quick Clearance Programs
+   3. TIM-HB-2010#p063#c00         score +0.997 fts 6 vec 13 relevant_doc True match True | 3.2.3 Resource Typing and Identification > 3.2.4 Fatal Incidents > 3.2.5 Safe, Quick Clearance Laws and Policies
+   4. TIM-HB-2010#p064#c01         score +0.996 fts 2 vec 11 relevant_doc True match True | 3.2.4 Fatal Incidents > 3.2.5 Safe, Quick Clearance Laws and Policies > 64 State of Georgia’s Open Roads Policy is available onl
+   5. QC-LAWS-2009#p002#c00        score +0.993 fts None vec 16 relevant_doc True match True | Executive Summary > Move Over Laws > Driver Removal Laws
+
+r6 HIT  (first hit rank 2) 3.43 s | hazardous materials spill on the highway: notification and identification of the material
+   1. SSP-FOG-2010#p007#c06        score +0.991 fts None vec 8 relevant_doc False match True | Vehicle Fires > Truck Crashes > Vehicle Fluid Spill Mitigation
+   2. TIM-PR-HAZMAT-2008#p004#c02  score +0.980 fts None vec 4 relevant_doc True match True | 1.0 INTRODUCTION > Purpose of This Document > Target Audience
+   3. TIM-PR-HAZMAT-2008#p002#c00  score +0.956 fts None vec 1 relevant_doc True match True | FHWA-HOP-08-058 > Quality Assurance Statement > Technical Report Documentation
+   4. TIM-PR-HAZMAT-2008#p006#c00  score +0.915 fts None vec 3 relevant_doc True match True | Understanding Hazardous Material Spills > DOT Hazard Classes (Categories Based On Physical and Chemical Properties) > 3.0 HAZA
+   5. TIM-PR-HAZMAT-2008#p004#c00  score +0.899 fts None vec 6 relevant_doc True match True | Quality Assurance Statement > Technical Report Documentation > 1.0 INTRODUCTION
+
+r7 HIT  (first hit rank 1) 3.45 s | unified command and the role of the incident commander at a highway incident
+   1. ICS-GUIDE-2006#p007#c00      score +0.998 fts 3 vec 14 relevant_doc True match True | AND MANUFACTURERS’ NAMES APPEAR IN THIS > REPORT ONLY BECAUSE THEY ARE CONSIDERED > CHAPTER
+   2. ICS-GUIDE-2006#p058#c00      score +0.992 fts 2 vec None relevant_doc True match True | CHAPTER 4 > CHAPTER > CHAPTER 6
+   3. ICS-GUIDE-2006#p011#c01      score +0.986 fts 4 vec 12 relevant_doc True match True | AND MANUFACTURERS’ NAMES APPEAR IN THIS > REPORT ONLY BECAUSE THEY ARE CONSIDERED > CHAPTER
+   4. TIM-PR-INFO-2008#p005#c03    score +0.985 fts None vec 7 relevant_doc False match True | The Incident Command System and Unified Command > Incident Command System > Unified Command
+   5. ICS-GUIDE-2006#p047#c00      score +0.981 fts 1 vec 19 relevant_doc True match True | CHAPTER > CHAPTER 4 > CHAPTER
+
+r8 HIT  (first hit rank 1) 3.44 s | where should a safety service patrol vehicle be positioned to protect the incident scene
+   1. TIM-HB-2010#p084#c01         score +0.902 fts None vec 2 relevant_doc True match True | 3.3 Responder and Motorist Safety > 3.3.1 Move Over Laws > 3.3.2 Protective Apparel
+   2. SEC-CRASH-2023#p043#c01      score +0.871 fts 1 vec None relevant_doc False match True | CHAPTER 4. SECONDARY CRASH CASE STUDIES > CASE STUDY INVOLVING SECONDARY CRASH TYPE 1: REAR-END IN SLOWING > TRAFFIC ADJACENT
+   3. TIM-BP-2010#p003#c25         score +0.790 fts None vec 4 relevant_doc False match True | Traveler Information > Response > Scene Management and Traffic Control
+   4. TIM-HB-2010#p084#c00         score +0.776 fts None vec 12 relevant_doc True match True | 3.3 Responder and Motorist Safety > 3.3.1 Move Over Laws > 3.3.2 Protective Apparel
+   5. TIM-HB-2010#p072#c01         score +0.761 fts None vec 9 relevant_doc True match False | 3.2.5 Safe, Quick Clearance Laws and Policies > 64 State of Georgia’s Open Roads Policy is available online: > 3.2.6 Full Fun
+
+Development only: 8 queries written by the builder; no tuning was done on them.

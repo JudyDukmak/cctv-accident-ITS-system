@@ -1,0 +1,16 @@
+3 sample queries - GET /procedures/search k=3 (live API, corpus v0.2 attempt 9)
+
+Q: unprotected accident area information content   (3.45 s)
+  1. EU-886-2013        EU-886-2013#p003#c00         score +0.969
+  2. EU-886-2013        EU-886-2013#p003#c01         score +0.832
+  3. EUEIP-RH-2021      EUEIP-RH-2021#p229#c00       score +0.016
+
+Q: secondary crash prevention at the queue   (3.45 s)
+  1. SEC-CRASH-2023     SEC-CRASH-2023#p013#c00      score +0.921
+  2. SEC-CRASH-2023     SEC-CRASH-2023#p003#c00      score +0.895
+  3. SEC-CRASH-2023     SEC-CRASH-2023#p041#c00      score +0.891
+
+Q: incident warning and management phases   (3.52 s)
+  1. EUEIP-RH-2021      EUEIP-RH-2021#p218#c00       score +0.997
+  2. EUEIP-RH-2021      EUEIP-RH-2021#p219#c00       score +0.993
+  3. EUEIP-RH-2021      EUEIP-RH-2021#p221#c00       score +0.982

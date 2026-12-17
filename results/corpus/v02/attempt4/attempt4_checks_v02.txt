@@ -1,0 +1,16 @@
+TSM number-only lines in chunks: {'7001': 0, '7402': 0, '7403': 0, '100': 0, '150': 0, '610': 2} | total number-only lines: 5
+TSM page-number removals: 581 examples: ["page number      1 x '3'", "page number      1 x '4'", "page number      1 x '5'", "page number      1 x '6'", "page number      1 x '7'", "page number      1 x '8'"]
+WHO-GP-2021 edge page numbers left: []
+SEC-CRASH-2023 edge page numbers left: []
+TIM-PR-RES rows with 'Scene protection | 15': ['Service Patrol Operator | | | | $20.00 | Scene protection | 45 | $29.00 | Scene protection | 15', 'Firefighter (3) | | Extrication | 15 | $35.00 | Scene protection | 15', 'Rescue Vehicle | $800,000 | 20 | Scene protection | 15 | | | |']
+literal 'Scene protection | 15 | Firefighter (4)': False
+context: 'Service Patrol Operator | | | | $20.00 | Scene protection | 45 | $29.00 | Scene protection | 15\nVehicle/debris removal | 15 | Traffic control\nTMC Operator | | | | | | | $30.00'
+MUTCD labels (anywhere, at line start): {'Standard': (0, 0), 'Guidance': (7, 7), 'Option': (4, 4), 'Support': (8, 8)}
+
+FAIL  TSM sign codes present
+PASS  WHO-GP-2021 edge page numbers absent
+PASS  SEC-CRASH-2023 edge page numbers absent
+FAIL  TIM-PR-RES row present (literal)
+PASS  EU Article 1-11
+PASS  MUTCD labels at line start
+PASS  manifest 40 rows x 33

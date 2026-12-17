@@ -1,0 +1,89 @@
+[
+ {
+  "query": "unprotected accident area information content",
+  "results": [
+   {
+    "chunk_id": "EU-886-2013#p003#c00",
+    "doc_id": "EU-886-2013",
+    "score": 0.9694694876670837,
+    "fts_rank": 2,
+    "vec_rank": 1,
+    "section_path": "COMMISSION DELEGATED R"
+   },
+   {
+    "chunk_id": "EU-886-2013#p003#c01",
+    "doc_id": "EU-886-2013",
+    "score": 0.8324361443519592,
+    "fts_rank": 1,
+    "vec_rank": 2,
+    "section_path": "COMMISSION DELEGATED R"
+   },
+   {
+    "chunk_id": "TSM-CH8-2026#p606#c01",
+    "doc_id": "TSM-CH8-2026",
+    "score": 0.06489992141723633,
+    "fts_rank": null,
+    "vec_rank": 4,
+    "section_path": "INDEX > \u201cJOINING TRAFFIC NOT SIGNAL CONTROLLED\u201d > INDEX"
+   }
+  ]
+ },
+ {
+  "query": "secondary crash prevention at the queue",
+  "results": [
+   {
+    "chunk_id": "SEC-CRASH-2023#p003#c00",
+    "doc_id": "SEC-CRASH-2023",
+    "score": 0.8953989744186401,
+    "fts_rank": null,
+    "vec_rank": 3,
+    "section_path": "FHWA-HOP-23-043"
+   },
+   {
+    "chunk_id": "SEC-CRASH-2023#p041#c00",
+    "doc_id": "SEC-CRASH-2023",
+    "score": 0.891233503818512,
+    "fts_rank": null,
+    "vec_rank": 4,
+    "section_path": "CLUSTER ANALYSIS FOR CRASH FACTORS > SUMMARY AND DISCUSSION > CHAPTER 4. SECONDARY CRASH CASE STUDIES"
+   },
+   {
+    "chunk_id": "SEC-CRASH-2023#p042#c00",
+    "doc_id": "SEC-CRASH-2023",
+    "score": 0.8797500133514404,
+    "fts_rank": null,
+    "vec_rank": 11,
+    "section_path": "CLUSTER ANALYSIS FOR CRASH FACTORS > SUMMARY AND DISCUSSION > CHAPTER 4. SECONDARY CRASH CASE STUDIES"
+   }
+  ]
+ },
+ {
+  "query": "incident warning and management phases",
+  "results": [
+   {
+    "chunk_id": "EUEIP-RH-2021#p218#c00",
+    "doc_id": "EUEIP-RH-2021",
+    "score": 0.9974392652511597,
+    "fts_rank": 1,
+    "vec_rank": 4,
+    "section_path": ""
+   },
+   {
+    "chunk_id": "EUEIP-RH-2021#p219#c00",
+    "doc_id": "EUEIP-RH-2021",
+    "score": 0.9928539395332336,
+    "fts_rank": 3,
+    "vec_rank": 1,
+    "section_path": "4.7.1 ITS service at a glance > 4.7.2 ITS service profile > 4.7.2.1 General ITS service description"
+   },
+   {
+    "chunk_id": "EUEIP-RH-2021#p221#c00",
+    "doc_id": "EUEIP-RH-2021",
+    "score": 0.9893159866333008,
+    "fts_rank": 4,
+    "vec_rank": null,
+    "section_path": "4.7.3 Harmonization requirements and advice > 4.7.3.1 ITS service definition > 4.7.3.2 Functional Requirements and devices"
+   }
+  ]
+ }
+]

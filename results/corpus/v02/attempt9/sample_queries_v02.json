@@ -1,0 +1,134 @@
+[
+ {
+  "query": "unprotected accident area information content",
+  "results": [
+   {
+    "chunk_id": "EU-886-2013#p003#c00",
+    "doc_id": "EU-886-2013",
+    "section_path": "COMMISSION DELEGATED R",
+    "page_start": 3,
+    "page_end": 3,
+    "timeline_stage": "T2-T7",
+    "score": 0.9694694876670837,
+    "rrf_score": 0.03252247488101534,
+    "fts_rank": 2,
+    "vec_rank": 1,
+    "text": "(d) \u2018unprotected accident area\u2019 means the area where an\naccident has occurred and which has not yet been\nsecured by the competent authority;\n(e) \u2018short-term road works\u2019 means any temporary road works\nthat are carried out on the road or on the side of the road\nand which are indicated only by minimum signing because\nof the short-term nature of these works;\n(f) \u2018reduced visibility\u2019 means visibility affected by any condition\nthat reduces the sight range of drivers and which might\naffect safe driving;\n(g) \u2018wrong-way driver\u2019 means a vehicle travelling on the wrong\nside of a divided carriageway against the oncoming traffic;\n(h) \u2018unmanaged blockage of a road\u2019 means any blockage of a\nroad, partial or total, which has not been adequately\nsecured and signposted;\n(i) \u2018exceptional weather conditions\u2019 means unusual, severe or\nunseasonal weather conditions which might affect safe\ndriving;\n(j) \u2018user of road safety-related minimum universal traffic\ninformation\u2019 means any legal or natural person partici\u00ad\npating in the provision of road safety-related minimum\nuniversal traffic information services, such as public and\nprivate road operators, traffic managers, service providers,\nand broadcasters dedicated to traffic information;\n(k) \u2018end user\u2019 means any driver benefiting from road safetyrelated minimum universal traffic information services;\n(l) \u2018road safety-related minimum universal traffic information\nservice\u2019 means a real-time traffic information service that\nprovides an agreed minimum road safety-related content\nand which can be accessed at minimum effort by a\nmaximum of end users;\n(m) \u2018road safety-related traffic data\u2019 means data necessary for\nproviding the road safety-related minimum universal\ntraffic information service and collected via any private or\npublic source;\n(n) \u2018road safety-related minimum universal traffic information\u2019\nmeans any extracted, aggregated and processed road safetyrelated traffic data, offered by public and/or private road\noperators and/or service providers to end users through any\ndelivery channels;\n(o) \u2018access point\u2019 means a digital point of access where the\nroad safety-related traffic data necessary for generating\nthe road safety-related minimum universal traffic\ninformation are collected, formatted, and made available\nfor exchange and reuse;"
+   },
+   {
+    "chunk_id": "EU-886-2013#p003#c01",
+    "doc_id": "EU-886-2013",
+    "section_path": "COMMISSION DELEGATED R",
+    "page_start": 3,
+    "page_end": 4,
+    "timeline_stage": "T2-T7",
+    "score": 0.8324361443519592,
+    "rrf_score": 0.03252247488101534,
+    "fts_rank": 1,
+    "vec_rank": 2,
+    "text": "(p) \u2018free of charge\u2019 means the provision of the road safetyrelated minimum universal traffic information service at\nno extra cost for the end users at the point of use.\nArticle 3\nList of road safety-related events or conditions\nThe events or conditions covered by the road safety-related\nminimum universal traffic information service shall consist of\nat least one of the following categories:\n(a) temporary slippery road;\n(b) animal, people, obstacles, debris on the road;\n(c) unprotected accident area;\n(d) short-term road works;\n(e) reduced visibility;\n(f) wrong-way driver;\n(g) unmanaged blockage of a road;\n(h) exceptional weather conditions.\nArticle 4\nInformation content\n1. The information provided on the road safety-related\nevents or conditions shall include the following items:\n(a) location of the event or the condition;\n(b) the category of event or condition as referred to in Article 3\nand, where appropriate, short description of it;\n(c) driving behaviour advice, where appropriate.\n2. The information shall be withdrawn if the event or\ncondition cease to subsist, or shall be modified if there is a\n( 1 ) OJ L 204, 5.8.2010, p. 1. change in the event or condition.\n18.9.2013 EN Official Journal of the European Union L 247/9\nArticle 5\nProvision of the information service\n1. Member States shall designate sections of the trans-\nEuropean road network where traffic and safety conditions\nrequire the deployment of the road safety-related minimum\nuniversal traffic information service.\nThey shall communicate these sections of roads to the\nCommission.\n2. The provision of the information service shall fulfil the\nrequirements set out in Articles 6 to 8.\nArticle 6\nDetection of events or conditions and collection of data\nFor the sole purposes of providing the information service,\npublic and private road operators and/or service providers\nshall set up or use the means to detect events or identify\nconditions, and shall collect the relevant road safety-related\ntraffic data.\nThe deployment of these means shall comply with the\nconditions and requirements set out in national law.\nArticle 7\nAvailability, exchange and reuse of data"
+   },
+   {
+    "chunk_id": "EUEIP-RH-2021#p229#c00",
+    "doc_id": "EUEIP-RH-2021",
+    "section_path": "4.7.3.7 Required standards and specifications > 4.7.3.8 Level of Service Definition > O O O O O",
+    "page_start": 229,
+    "page_end": 229,
+    "timeline_stage": "T1-T7",
+    "score": 0.01574731431901455,
+    "rrf_score": 0.013157894736842105,
+    "fts_rank": null,
+    "vec_rank": 16,
+    "text": "O O O O O\nquality every 5 minutes)\nFREQUENCY\nof infor- B Messages are updated every 30 minutes M O O O O O O O O M M M M O\nmation\nA Messages are updated every 3hour\nservice(with\nVMS, media, M M M M M M M M M\nnavigation\nsystems, etc.)\nC customized O O O O O\nCONTENT\nB kind of alert, the exact location of the event, the\nof the M O O O O O O O O M M M M O\npossible consequences\ninformation\nA kind of alert and location M M M M M M M M M\nInformation C Real time information (max. 5 minutes delay) O O O O O\nquality\nRELAY B Information within 30 minutes M O O O O O O O O M M M M O\nTIME of the\nA Information within 1 hour\nInformation\n(from the M M M M M M M M M\ndetection of\nthe incident)\nSafety of the C All equipment recognizable, all wear safety\nO O O O O\nroad user: jacket, IM scene is fully protected.\nrecognizability of the B All equipment recognizable, all wear safety M O O O O O O O O M M M M O\nincident jacket, IM scene is protected, but not fully\nscene and of\nA Recognizability not coordinate, all wear safety\nIM partner.\nProtection of jackets and IM scene is indicate, but open. M M M M M M M M M\nthe incident\nRecommendatons for LoS per OE: M Minimum LoS recommended O Optimum LoS recommended\nOM Minimum = Optimum NA Non relevant"
+   }
+  ]
+ },
+ {
+  "query": "secondary crash prevention at the queue",
+  "results": [
+   {
+    "chunk_id": "SEC-CRASH-2023#p013#c00",
+    "doc_id": "SEC-CRASH-2023",
+    "section_path": "LIST OF TABLES > LIST OF ABBREVIATIONS AND ACRONYMS > CHAPTER 1. INTRODUCTION",
+    "page_start": 13,
+    "page_end": 13,
+    "timeline_stage": "T2-T7",
+    "score": 0.9211215376853943,
+    "rrf_score": 0.016129032258064516,
+    "fts_rank": null,
+    "vec_rank": 2,
+    "text": "CHAPTER 1. INTRODUCTION\nTraffic incidents can lead to driver distractions and traffic queues that can then result in\nsubsequent or secondary crashes. The Federal Highway Administration (FHWA) defines a\nsecondary crash as \u201cA crash that occurs as a result of an original crash either within the crash\nscene or within the queue or backup in either direction.\u201d(1) Secondary crashes are not limited to\nmultilane highways and urban areas; they can occur on any type of roadway\u2014wherever traffic\nincidents happen. The primary crash does not have to block lanes or involve injuries. Sometimes\nsecondary crashes occur near primary events that are quite minor in nature. Secondary crashes\nare dangerous to motorists at or near existing incident scenes, and they also place at risk the\nincident responders and others on the scene of those incidents.\nSecondary traffic crashes are undeniable issues for safety and mobility and worthy of research.\nUntil recently, however, only a few States have collected data on secondary crashes to support\nresearch analyses and validation. Instead, researchers have taken various approaches to identify\nsecondary crashes within existing crash datasets, including spatiotemporal approaches, queuing\nmodel approaches, speed contour plot approaches, and shockwave approaches.(2) In recent years,\nhowever, a more pragmatic approach has emerged where secondary crashes are identified at the\ntime of their occurrence and are manually entered directly into data systems. The three most\ncommon methods of recording secondary crashes at the time of their occurrence include the\nfollowing:"
+   },
+   {
+    "chunk_id": "SEC-CRASH-2023#p003#c00",
+    "doc_id": "SEC-CRASH-2023",
+    "section_path": "FHWA-HOP-23-043",
+    "page_start": 3,
+    "page_end": 3,
+    "timeline_stage": "T2-T7",
+    "score": 0.8953989744186401,
+    "rrf_score": 0.015873015873015872,
+    "fts_rank": null,
+    "vec_rank": 3,
+    "text": "FHWA-HOP-23-043\n4. Title and Subtitle 5. Report Date\nSecondary Crash Research: A Multistate Analysis June 2023\n6. Performing Organization Code\n7. Author(s) 8. Performing Organization Report No.\nKelley Klaver Pecheux, Ph.D.; Grady Carrick, Ph.D.; Benjamin B. Pecheux\n9. Performing Organization Name and Address 10. Work Unit No. (TRAIS)\nAEM Corporation\n13880 Dulles Corner Lane, Suite 300\n11. Contract or Grant No.\nHerndon, VA 20171\nDTFH61-16-D-00051\nUnder contract to:\nCambridge Systematics\n3 Bethesda Metro Center, Suite 310\nBethesda, MD 20814\n12. Sponsoring Agency Name and Address 13. Type of Report and Period Covered\nU.S. Department of Transportation Final Report\nFederal Highway Administration\n14. Sponsoring Agency Code\nOffice of Operations (HOP)\n1200 New Jersey Avenue, SE HOP\nWashington, DC 20590\n15. Supplementary Notes\nFederal Highway Administration Office of Operations\nTask Order Contracting Officer\u2019s Representative (TOCOR): Paul Jodoin\n16. Abstract\nTraffic incidents can lead to driver distractions and traffic queues that can then result in subsequent or secondary\ncrashes. A secondary crash is defined as a crash that occurs as a result of an original crash either within the crash\nscene or within the queue or backup in either direction. Programmatic approaches to identify and document the\noccurrence of secondary crashes through traffic crash reports and advanced traffic management systems are on\nthe rise nationally. This research leveraged these data collection approaches to create a multistate dataset on\nsecondary crashes to better understand factors surrounding the occurrence of these types of crashes through\ndescriptive statistics and case studies.\n17. Key Words 18. Distribution Statement\nresponder, secondary, crash, incident, queue, scene, No restrictions.\nwarning, rear-end crash, sideswipe crash, struck-by\ncrash"
+   },
+   {
+    "chunk_id": "SEC-CRASH-2023#p041#c00",
+    "doc_id": "SEC-CRASH-2023",
+    "section_path": "CLUSTER ANALYSIS FOR CRASH FACTORS > SUMMARY AND DISCUSSION > CHAPTER 4. SECONDARY CRASH CASE STUDIES",
+    "page_start": 41,
+    "page_end": 41,
+    "timeline_stage": "T2-T7",
+    "score": 0.891233503818512,
+    "rrf_score": 0.015625,
+    "fts_rank": null,
+    "vec_rank": 4,
+    "text": "CHAPTER 4. SECONDARY CRASH CASE STUDIES\nTo further the understanding of the types of secondary crashes that occur, the team performed a\nqualitative analysis of crash report narratives where \u201csecondary crash\u201d was noted on the crash\nreport. The team relied on crash report narratives to which they had approved access, which was\nlimited to crash reports from the FHP. The team reviewed 275 reports of crashes marked as\nsecondary that occurred from June to December 2019. As this was a qualitative review conducted\non a subset of data from one State, the results are not generalizable; however, to the extent possible,\nthe team found connections between the outcomes of the qualitative analysis described herein and\nthe outcomes of the quantitative analysis presented in chapter 3.\nThe team took an inductive approach to review the crash report narratives and classify the\nsecondary crashes (i.e., the secondary crash types discussed herein were results of the review of\nthe narratives and were not predetermined). Of the 275 secondary crash narratives reviewed, the\nteam coded 18.5 percent as an \u201cunknown\u201d secondary crashes because the narrative did not cite a\nprimary event to the secondary crash. The team reviewed the remaining 81.5 percent\n(224 secondary crashes) of the crash report narratives for commonalities and differences. This\nin-depth qualitative analysis resulted in six primary categories of secondary crashes, including:\n\u2022 Type 1: Rear-end in slowing traffic or queue adjacent to or upstream of prior crash\u2014\nThis type of secondary crash involves a driver\u2019s running into the back of another vehicle that\nhas slowed down or stopped in congestion caused by a prior crash. It is not uncommon for\ntraffic incidents to cause traffic to slow down and, subsequently, for queues to form, as traffic\nincidents can decrease the effective capacity of the roadway (e.g., lane closure and drivers\u2019\nrubbernecking). When this happens, drivers can be caught off guard, leading to rear-end\ncrashes. These secondary crashes can occur adjacent to or upstream of the primary incident.\nAbout 66 percent of the verified secondary crashes analyzed (and presented in chapter 3)\nwere classified as \u201cfront-to-rear\u201d crashes, although there are other rear-end secondary crashes\nthat do not occur in slowing traffic or associated queues (see type 2)."
+   }
+  ]
+ },
+ {
+  "query": "incident warning and management phases",
+  "results": [
+   {
+    "chunk_id": "EUEIP-RH-2021#p218#c00",
+    "doc_id": "EUEIP-RH-2021",
+    "section_path": "",
+    "page_start": 218,
+    "page_end": 219,
+    "timeline_stage": "T1-T7",
+    "score": 0.9974392652511597,
+    "rrf_score": 0.032018442622950824,
+    "fts_rank": 1,
+    "vec_rank": 4,
+    "text": "218 4 TMS - Traffic Management services\n4.7 TMS-06 Incident Warning and Management\n4.7.1 ITS service at a glance\nITS service definition\nIncident management (IM) is defined as the implementation of a systematic, planned and\ncoordinated set of responsive actions and resources to prevent accidents in potentially dangerous\nsituations and to handle incidents safely and quickly. It proceeds through a cycle of several\nphases: from incident detection to restoration of normal traffic conditions, including the use of\nimmediate and advance notice of possible dangers or problems, i.e. warnings, in order to prevent\naccidents.\nITS service objective\nIncident warning and management have two main goals:\na) to prevent or minimize the risk of incidents or the consequences of incidents;\nb) to manage and resolve incidents in a safe, effective and expeditious way regarding the\nfollowing three aspects in order of priority as follows: safety, mobility of traffic flow and control\nand repair of damage.\nITS service radar\nSafety\n3\n2\n2\n1\n0\n2 3\nEfficiency\nEnvironment\nITS service key words\nincident, management, responders, emergency response, accident\n219 4 TMS - Traffic Management services\n4.7.2 ITS service profile\n4.7.2.1 General ITS service description"
+   },
+   {
+    "chunk_id": "EUEIP-RH-2021#p219#c00",
+    "doc_id": "EUEIP-RH-2021",
+    "section_path": "4.7.1 ITS service at a glance > 4.7.2 ITS service profile > 4.7.2.1 General ITS service description",
+    "page_start": 219,
+    "page_end": 219,
+    "timeline_stage": "T1-T7",
+    "score": 0.9928539395332336,
+    "rrf_score": 0.032266458495966696,
+    "fts_rank": 3,
+    "vec_rank": 1,
+    "text": "Incident management (IM) is defined as the implementation of a systematic, planned and\ncoordinated set of responsive actions and resources to prevent accidents in potentially dangerous\nsituations and to handle incidents safely and quickly. It proceeds through a cycle of several phases:\nfrom incident detection to restoration of normal traffic conditions, including the use of immediate\nand advance notice of possible dangers or problems, i.e. warnings, in order to prevent accidents.\nDefinitions:\n\u2014 An incident is a situation on the road that is not expected or foreseen by the road user and\nwhich may, or may not, lead to an accident. An incident impacts the safety and/or capacity of\nthe road network for a limited period of time. Incidents range from breakdowns, to debris on\ncarriageway, mobile or temporary or ad-hoc road works, collisions between vehicles or with\nobstacles and accidents involving hazardous materials.\n\u2014 An accident implies a collision, damage or a personal injury and can be considered as a specific\ntype of incident.\n\u2014 A warning is an immediate or advance notice of a possible danger or problem (that can also be\ngiven to the road users separately from IM)\n\u2014 IM partners are all organisations involved in Incident Management, e.g. police, fire brigades,\nambulance services, recovery services, road authorities, network managers, TCC operators etc.\n\u2014 IM responders are all people involved in Incident Management at the scene, e.g. police, fire\nbrigades, ambulance services, recovery service, road operators etc."
+   },
+   {
+    "chunk_id": "EUEIP-RH-2021#p221#c00",
+    "doc_id": "EUEIP-RH-2021",
+    "section_path": "4.7.3 Harmonization requirements and advice > 4.7.3.1 ITS service definition > 4.7.3.2 Functional Requirements and devices",
+    "page_start": 221,
+    "page_end": 223,
+    "timeline_stage": "T1-T7",
+    "score": 0.9817837476730347,
+    "rrf_score": 0.015625,
+    "fts_rank": 4,
+    "vec_rank": null,
+    "text": "4.7.3.2 Functional Requirements and devices\n4.7.3.2.1 Functional architecture\nFigure 84: Functional architecture of Incident Warning and Management service\nOthers\nService NAP \u2013 National Other Road\nproviders Access Point Operators\n\u201cNetwork based communication\u201d (e.g. DATEX II)\nInterface 1\nContent segment Service segment\nPlanning data Switching collective\nPlanning\ndatabase actuators\ndata\nCollection of Situation Measure Publication traffic\nEvents\nevents (manually Recognition & implementation information\nand in real-time) Decision\nCollection of Publication of\nTraffic &\ntraffic & mobility DENM\u2019s, IVI,\nMobility data\ndata (in real-time) SPaT-MAP \u2026\nContent detection Content procession Service provision Service presentation\n\u201cRoad operator\u201d domain\n\u201cDirect C-ITS communication\u201d \u201cDirect C-ITS communication\u201d\nEnd users/\nvehicles\n\u201cNetwork based communication\u201d\nExternal roles directly linked to the road operator\nThird parties indirectly linked to the road operator\n222 4 TMS - Traffic Management services\n4.7.3.2.2 Functional requirements and advice\nTo realize IM as a traffic management measure, the parties involved have to go through three\nphases in an iterative process.\n\u2014 In phase 1 the cooperating parties jointly identify who should be responsible for what. They\ndefine a common approach with common goals and common priorities.\n\u2014 Phase 2 relates to the practical implementation of the agreement between the IM partners. This\nincludes the logging and monitoring of incidents which will serve as input for phase 3.\n\u2014 In phase 3 the IM partners should continuously monitor the quality of IM. The lessons\nlearned lead to improved and enhanced procedures for elements like communication, traffic\nmanagement, finances and education."
+   }
+  ]
+ }
+]
