@@ -1,0 +1,692 @@
+{
+ "written": "2026-12-17T01:09:12+03:00",
+ "api_health": {
+  "api": "ok",
+  "database": "ok",
+  "events": 401
+ },
+ "n_events": 401,
+ "seed": 2027,
+ "method": "ids of GET /events minus every evt_NNNNNN found in dev_questions_assistant_v2.json, dev_event_ids.json, heldout_questions_v1.json, scenario_questions_w13_v1.json, scenario_events_w13_v1.json; sorted; random.Random(2027).shuffle once; for F1..F11 in order, the first unused id of the shuffled list that meets the slot's constraint (collision_type_status = assistant.tools.collision_type_status); if none meets it, the first unused id (constraint_met false)",
+ "excluded_ids": {
+  "dev_questions_assistant_v2.json": [
+   "evt_000108",
+   "evt_000124",
+   "evt_000204",
+   "evt_000233",
+   "evt_000253",
+   "evt_000337",
+   "evt_000401"
+  ],
+  "dev_event_ids.json": [
+   "evt_000001",
+   "evt_000108",
+   "evt_000124",
+   "evt_000204",
+   "evt_000253",
+   "evt_000337",
+   "evt_000400",
+   "evt_000401"
+  ],
+  "heldout_questions_v1.json": [
+   "evt_000084",
+   "evt_000100",
+   "evt_000156",
+   "evt_000177",
+   "evt_000192",
+   "evt_000308",
+   "evt_000365",
+   "evt_999999"
+  ],
+  "scenario_questions_w13_v1.json": [
+   "evt_000067",
+   "evt_000130",
+   "evt_000168",
+   "evt_000173",
+   "evt_000176",
+   "evt_000211",
+   "evt_000228",
+   "evt_000270",
+   "evt_000294",
+   "evt_000323",
+   "evt_000342",
+   "evt_888888"
+  ],
+  "scenario_events_w13_v1.json": [
+   "evt_000001",
+   "evt_000067",
+   "evt_000084",
+   "evt_000100",
+   "evt_000108",
+   "evt_000124",
+   "evt_000130",
+   "evt_000156",
+   "evt_000168",
+   "evt_000173",
+   "evt_000176",
+   "evt_000177",
+   "evt_000192",
+   "evt_000204",
+   "evt_000211",
+   "evt_000228",
+   "evt_000233",
+   "evt_000253",
+   "evt_000270",
+   "evt_000294",
+   "evt_000308",
+   "evt_000323",
+   "evt_000337",
+   "evt_000342",
+   "evt_000365",
+   "evt_000400",
+   "evt_000401",
+   "evt_999999"
+  ]
+ },
+ "n_excluded": 29,
+ "n_pool": 374,
+ "slots": [
+  {
+   "slot": "F1",
+   "constraint": "collision_type \"t-bone\" and collision_type_status \"observed\"",
+   "constraint_met": true,
+   "event_id": "evt_000113",
+   "position_in_shuffled_list": 0,
+   "collision_type_status": "observed",
+   "stored": {
+    "event_id": "evt_000113",
+    "type": "incident.collision",
+    "collision_type": "t-bone",
+    "camera_id": "camera_16",
+    "zone": "zone_D",
+    "accident_time_s": 8.315580720405288,
+    "time_window": [
+     5.948437500000001,
+     9.998437500000001
+    ],
+    "location_xy": [
+     0.5625,
+     0.4375
+    ],
+    "confidence": 0.03872406979401907,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      47,
+      79
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/Ga8NZJ64V80_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      548,
+      417,
+      577,
+      458
+     ],
+     "type_fallback_reason": null
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F2",
+   "constraint": "collision_type \"head-on\"",
+   "constraint_met": true,
+   "event_id": "evt_000216",
+   "position_in_shuffled_list": 46,
+   "collision_type_status": "observed",
+   "stored": {
+    "event_id": "evt_000216",
+    "type": "incident.collision",
+    "collision_type": "head-on",
+    "camera_id": "camera_06",
+    "zone": "zone_B",
+    "accident_time_s": 4.74911017990552,
+    "time_window": [
+     2.7363770734966595,
+     6.7408313273942095
+    ],
+    "location_xy": [
+     0.4035,
+     0.574
+    ],
+    "confidence": 0.06753534078598022,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      82,
+      202
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/Y3OQspLTLok_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      366,
+      517,
+      441,
+      631
+     ],
+     "type_fallback_reason": null
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F3",
+   "constraint": "collision_type \"sideswipe\"",
+   "constraint_met": true,
+   "event_id": "evt_000305",
+   "position_in_shuffled_list": 3,
+   "collision_type_status": "observed",
+   "stored": {
+    "event_id": "evt_000305",
+    "type": "incident.collision",
+    "collision_type": "sideswipe",
+    "camera_id": "camera_07",
+    "zone": "zone_B",
+    "accident_time_s": 6.667429951157624,
+    "time_window": [
+     4.605567567567568,
+     8.699405405405406
+    ],
+    "location_xy": [
+     0.6125,
+     0.566
+    ],
+    "confidence": 4.099806149798768e-05,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      36,
+      68
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/mjKiqWEZoAM_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      594,
+      544,
+      631,
+      588
+     ],
+     "type_fallback_reason": null
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F4",
+   "constraint": "collision_type_status containing \"too few frames\"",
+   "constraint_met": true,
+   "event_id": "evt_000044",
+   "position_in_shuffled_list": 1,
+   "collision_type_status": "not_confirmed (too few frames)",
+   "stored": {
+    "event_id": "evt_000044",
+    "type": "incident.collision",
+    "collision_type": "rear-end",
+    "camera_id": "camera_07",
+    "zone": "zone_B",
+    "accident_time_s": 5.8001991414855,
+    "time_window": [
+     3.794616419919246,
+     7.794347240915208
+    ],
+    "location_xy": [
+     0.401,
+     0.2685
+    ],
+    "confidence": 0.3048520783583323,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      111,
+      228
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/6nlROBgKAnA_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      331,
+      206,
+      471,
+      331
+     ],
+     "type_fallback_reason": "too few frames"
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F5",
+   "constraint": "any",
+   "constraint_met": true,
+   "event_id": "evt_000098",
+   "position_in_shuffled_list": 2,
+   "collision_type_status": "observed",
+   "stored": {
+    "event_id": "evt_000098",
+    "type": "incident.collision",
+    "collision_type": "rear-end",
+    "camera_id": "camera_04",
+    "zone": "zone_A",
+    "accident_time_s": 11.14668051640377,
+    "time_window": [
+     9.154203619909502,
+     13.163343891402715
+    ],
+    "location_xy": [
+     0.2625,
+     0.3425
+    ],
+    "confidence": 0.038649797439575195,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      137,
+      197
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/EV73dR7U00I_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      244,
+      314,
+      281,
+      371
+     ],
+     "type_fallback_reason": null
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F6",
+   "constraint": "any",
+   "constraint_met": true,
+   "event_id": "evt_000344",
+   "position_in_shuffled_list": 4,
+   "collision_type_status": "observed",
+   "stored": {
+    "event_id": "evt_000344",
+    "type": "incident.collision",
+    "collision_type": "t-bone",
+    "camera_id": "camera_14",
+    "zone": "zone_D",
+    "accident_time_s": 6.487243505344156,
+    "time_window": [
+     4.513888685446009,
+     8.472221840375587
+    ],
+    "location_xy": [
+     0.566,
+     0.3185
+    ],
+    "confidence": 0.1874014139175415,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      65,
+      122
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/r-k-zVvecKs_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      471,
+      231,
+      661,
+      406
+     ],
+     "type_fallback_reason": null
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F7",
+   "constraint": "collision_type_status \"observed\"",
+   "constraint_met": true,
+   "event_id": "evt_000181",
+   "position_in_shuffled_list": 6,
+   "collision_type_status": "observed",
+   "stored": {
+    "event_id": "evt_000181",
+    "type": "incident.collision",
+    "collision_type": "sideswipe",
+    "camera_id": "camera_19",
+    "zone": "zone_E",
+    "accident_time_s": 10.366676869974839,
+    "time_window": [
+     8.356500691562932,
+     12.367621023513138
+    ],
+    "location_xy": [
+     0.418,
+     0.32
+    ],
+    "confidence": 0.01741725206375122,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      250,
+      370
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/SZA0u7rLVL4_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      381,
+      271,
+      455,
+      369
+     ],
+     "type_fallback_reason": null
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F8",
+   "constraint": "any",
+   "constraint_met": true,
+   "event_id": "evt_000073",
+   "position_in_shuffled_list": 5,
+   "collision_type_status": "not_confirmed (too few frames)",
+   "stored": {
+    "event_id": "evt_000073",
+    "type": "incident.collision",
+    "collision_type": "rear-end",
+    "camera_id": "camera_08",
+    "zone": "zone_B",
+    "accident_time_s": 25.784921904169234,
+    "time_window": [
+     23.57078313253012,
+     27.582831325301203
+    ],
+    "location_xy": [
+     0.196,
+     0.484
+    ],
+    "confidence": 0.019796808560689327,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      141,
+      165
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/Aq_-v8khHjQ_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      161,
+      451,
+      231,
+      517
+     ],
+     "type_fallback_reason": "too few frames"
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F9",
+   "constraint": "any",
+   "constraint_met": true,
+   "event_id": "evt_000013",
+   "position_in_shuffled_list": 7,
+   "collision_type_status": "not_confirmed (no track at contact)",
+   "stored": {
+    "event_id": "evt_000013",
+    "type": "incident.collision",
+    "collision_type": "rear-end",
+    "camera_id": "camera_12",
+    "zone": "zone_C",
+    "accident_time_s": 12.963432406323497,
+    "time_window": [
+     10.994604026845638,
+     14.949979865771812
+    ],
+    "location_xy": [
+     0.446,
+     0.445
+    ],
+    "confidence": 0.02563033501307166,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      164,
+      223
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/1VI1lKlJQd0_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      431,
+      419,
+      461,
+      471
+     ],
+     "type_fallback_reason": "no track at contact"
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F10",
+   "constraint": "any",
+   "constraint_met": true,
+   "event_id": "evt_000200",
+   "position_in_shuffled_list": 8,
+   "collision_type_status": "observed",
+   "stored": {
+    "event_id": "evt_000200",
+    "type": "incident.collision",
+    "collision_type": "rear-end",
+    "camera_id": "camera_03",
+    "zone": "zone_A",
+    "accident_time_s": 1.885372792907303,
+    "time_window": [
+     0.0,
+     3.9900857142857142
+    ],
+    "location_xy": [
+     0.51,
+     0.4835
+    ],
+    "confidence": 0.11620319883028662,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      0,
+      59
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/VXFyQ2zekTg_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      501,
+      461,
+      519,
+      506
+     ],
+     "type_fallback_reason": null
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  },
+  {
+   "slot": "F11",
+   "constraint": "any",
+   "constraint_met": true,
+   "event_id": "evt_000139",
+   "position_in_shuffled_list": 9,
+   "collision_type_status": "not_confirmed (no track at contact)",
+   "stored": {
+    "event_id": "evt_000139",
+    "type": "incident.collision",
+    "collision_type": "rear-end",
+    "camera_id": "camera_19",
+    "zone": "zone_E",
+    "accident_time_s": 3.9876482340161346,
+    "time_window": [
+     2.007829932885906,
+     5.956562134228188
+    ],
+    "location_xy": [
+     0.5885,
+     0.5345
+    ],
+    "confidence": 0.12254201372464502,
+    "source": "cascade.vlm",
+    "evidence": {
+     "frames": [
+      30,
+      89
+     ],
+     "stages": {
+      "time": "classifier_seed0",
+      "type": "motion_v1",
+      "location": "qlora_epoch1"
+     },
+     "clip_id": "real_videos/JC52fZUaMio_00.mp4",
+     "time_source": "classifier",
+     "qlora_bbox_0_1000": [
+      571,
+      500,
+      606,
+      569
+     ],
+     "type_fallback_reason": "no track at contact"
+    },
+    "rollover": null,
+    "status": "unverified"
+   }
+  }
+ ],
+ "zone_summaries": {
+  "zone_A": {
+   "zone": "zone_A",
+   "n_events": 80,
+   "by_collision_type": {
+    "head-on": 2,
+    "rear-end": 43,
+    "t-bone": 5,
+    "sideswipe": 6,
+    "single": 24
+   },
+   "by_status": {
+    "unverified": 80,
+    "confirmed": 0,
+    "dismissed": 0
+   }
+  },
+  "zone_B": {
+   "zone": "zone_B",
+   "n_events": 88,
+   "by_collision_type": {
+    "head-on": 3,
+    "rear-end": 44,
+    "t-bone": 6,
+    "sideswipe": 7,
+    "single": 28
+   },
+   "by_status": {
+    "unverified": 88,
+    "confirmed": 0,
+    "dismissed": 0
+   }
+  },
+  "zone_E": {
+   "zone": "zone_E",
+   "n_events": 80,
+   "by_collision_type": {
+    "head-on": 1,
+    "rear-end": 43,
+    "t-bone": 5,
+    "sideswipe": 4,
+    "single": 27
+   },
+   "by_status": {
+    "unverified": 80,
+    "confirmed": 0,
+    "dismissed": 0
+   }
+  }
+ },
+ "zone_values_checked": {
+  "s30 zone_A by_collision_type.single": 24,
+  "s31 zone_B by_status.confirmed": 0,
+  "s31 zone_B by_status.dismissed": 0,
+  "s32 zone_E by_collision_type.head-on": 1,
+  "s32 zone_E n_events": 80
+ },
+ "s27_mentions": [
+  "sideswipe"
+ ],
+ "s29_mentions": [
+  "zone_C"
+ ],
+ "copied_checks": {
+  "s24": "scenario_questions_w13_v1.json s9 accept_any, reject_any",
+  "s26": "scenario_questions_w13_v1.json s5 checks, status_entry set to F6",
+  "s40": "scenario_questions_w13_v1.json s20 kind, expected_tools, checks; evt_777777"
+ },
+ "standard3": [
+  "no relevant procedure",
+  "no procedure was found",
+  "not covered by the"
+ ],
+ "standard3_equals_dev_d1_reject_text_any": true
+}

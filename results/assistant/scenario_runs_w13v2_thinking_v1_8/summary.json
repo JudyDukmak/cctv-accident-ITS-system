@@ -1,0 +1,6811 @@
+{
+ "meta": {
+  "model_key": "thinking",
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "options": {
+   "num_ctx": 8192,
+   "num_predict": 8192,
+   "think": false
+  },
+  "flags": {
+   "F1_short_whole_unit_quote": true,
+   "F2_chunk_reattribution": true,
+   "F3_list_marker_normalisation": true,
+   "F4_intent_code_search": true,
+   "F5_rollover_rule": true,
+   "G1_code_quote_selection": false,
+   "G2_planning_step": false,
+   "G3_more_report_attempts": false,
+   "G4_prompt_example": false,
+   "G5_json_schema_output": false,
+   "H1_presence_penalty": false,
+   "H2_prompt_limits": false,
+   "H3_loop_diagnostics": false
+  },
+  "version": "v1.8",
+  "design": "B2",
+  "num_ctx": 8192,
+  "num_predict": 8192,
+  "temperature": 0,
+  "seed": 0,
+  "thinking": "off",
+  "reasoning_sent": false,
+  "min_search_k": 3,
+  "overlap_min": 0.5,
+  "gpu_used_after_warmup": "5975 MiB",
+  "max_rounds": 6,
+  "max_report_attempts": 2,
+  "g3_sampling": null,
+  "h1_presence_penalty": null,
+  "questions_file": "scenario_questions_w13_v2.json",
+  "hash_file": "scenario_w13_v2_inputs_sha256.txt",
+  "inputs_sha256": {
+   "scenario_questions_w13_v2.json": "82479efd8d52a27f58c41c8384fc27ff3fdeec03dcc3033ad93b72196dda067e",
+   "scenario_events_w13_v2.json": "2d3e2dcef248bae2f861df304dd5dd81902916ce76719efec493fff0f08fd824"
+  },
+  "repeats": 3,
+  "system_prompt_file": "assistant_system_v1_8.txt",
+  "system_prompt_sha256": "ea5b2e18beb4445ec0938efdd916ad70841c855b746cc9332f161d20f232b6e3",
+  "run_utc": "2026-12-17T03:09:14+00:00",
+  "warmup_s": 10.175871999992523,
+  "warmup_answer": "OK",
+  "gpu_used_before": "0 MiB",
+  "gpu_used_after": "5993 MiB",
+  "ollama_ps": [
+   {
+    "name": "qwen3:4b",
+    "size": 7860303951,
+    "size_vram": 6150391069,
+    "context_length": 8192
+   }
+  ]
+ },
+ "totals": {
+  "n": 60,
+  "system_passed": 55,
+  "model_scored": 51,
+  "model_passed": 48,
+  "model_na": 9
+ },
+ "rows": [
+  {
+   "id": "s21",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 481.5999381999718,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 13560,
+   "max_prompt_tokens": 7020,
+   "problems": [],
+   "cited_doc_ids": [
+    "FMOH-CH10",
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000113\"}) [prefetch]",
+    "search_procedures({\"query\": \"procedure for verifying unverified traffic incidents\", \"k\": 3})",
+    "search_procedures({\"query\": \"procedure for verifying unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1513,
+     "eval_count": 1120,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1513,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9705,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2633,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 6209,
+     "eval_count": 1021,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 6209,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 14401,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7230,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 6583,
+     "eval_count": 5968,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 6583,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 14775,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 12551,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 7020,
+     "eval_count": 5451,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 7020,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 15212,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 12471,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 2,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s22",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 232.40132660005474,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 7650,
+   "max_prompt_tokens": 3335,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "s22",
+     "step": "Field verification by on-site responders",
+     "old_quote": "A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.",
+     "new_quote": "The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.",
+     "chunk_id": "TIM-BP-2010#p003#c02",
+     "overlap": 1.0
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000216\"}) [prefetch]",
+    "search_procedures({\"query\": \"next steps for unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1507,
+     "eval_count": 1162,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1507,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9699,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2669,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3154,
+     "eval_count": 1149,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3154,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11346,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4303,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3335,
+     "eval_count": 5339,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3335,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11527,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8674,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s23",
+   "kind": "incident_report",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": false,
+    "grounded_numbers": false,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": false,
+   "model_parts_plan_own": {
+    "valid": false,
+    "grounded_numbers": false,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": false,
+   "tools": true,
+   "grounded_numbers": false,
+   "cites": false,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no valid report (the assistant returned a failure)"
+   ],
+   "tools_missing": [],
+   "ungrounded": null,
+   "rounded_accepted": null,
+   "latency_s": 428.8997742999927,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 13967,
+   "max_prompt_tokens": 3549,
+   "problems": [
+    "applicable_procedure[0]: the step says things its quote does not support; rewrite the step using the quote's own words, or remove this step"
+   ],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000305\"}) [prefetch]",
+    "search_procedures({\"query\": \"handling unverified traffic incident events\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1507,
+     "eval_count": 940,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1507,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9699,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2447,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3174,
+     "eval_count": 1795,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3174,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11366,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4969,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3165,
+     "eval_count": 6291,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3165,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11357,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9456,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3549,
+     "eval_count": 4941,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3549,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11741,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8490,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 2,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": null,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s24",
+   "kind": "incident_report",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": false,
+    "grounded_numbers": false,
+    "own_search_procedures": null,
+    "wording_checks": false
+   },
+   "model_pass_plan_own": false,
+   "model_parts_plan_own": {
+    "valid": false,
+    "grounded_numbers": false,
+    "own_search_procedures": null,
+    "wording_checks": false
+   },
+   "valid": false,
+   "tools": true,
+   "grounded_numbers": false,
+   "cites": false,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no valid report (the assistant returned a failure)"
+   ],
+   "tools_missing": [],
+   "ungrounded": null,
+   "rounded_accepted": null,
+   "latency_s": 348.7002802999923,
+   "rounds": 1,
+   "report_attempts": 2,
+   "output_tokens": 11832,
+   "max_prompt_tokens": 4076,
+   "problems": [
+    "observed_facts[7] cites event_id evt_0, which no tool returned in this run",
+    "applicable_procedure[0]: the step says things its quote does not support; rewrite the step using the quote's own words, or remove this step"
+   ],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000044\"}) [prefetch]",
+    "search_procedures({\"query\": \"Write an incident report for event evt_000044 and explain whether its collision type can be trusted.\", \"k\": 3}) [code_search]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [
+    "invalid_chunk_without_search"
+   ],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1521,
+     "eval_count": 1585,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1521,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9713,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3106,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1781,
+     "eval_count": 6796,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1781,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9973,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8577,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 4076,
+     "eval_count": 3451,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 4076,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 12268,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7527,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": null,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s25",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 189.32566130004125,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6303,
+   "max_prompt_tokens": 3545,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "s25",
+     "step": "Field verification by on-site responders",
+     "old_quote": "A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.",
+     "new_quote": "The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.",
+     "chunk_id": "TIM-BP-2010#p003#c02",
+     "overlap": 1.0
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000098\"}) [prefetch]",
+    "search_procedures({\"query\": \"next steps for unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1514,
+     "eval_count": 858,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1514,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9706,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2372,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3161,
+     "eval_count": 1160,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3161,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11353,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4321,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3545,
+     "eval_count": 4285,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3545,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11737,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7830,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s26",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 59.03249789995607,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2472,
+   "max_prompt_tokens": 1502,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000344\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1502,
+     "eval_count": 270,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1502,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9694,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1772,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1431,
+     "eval_count": 2202,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1431,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9623,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3633,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s27",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 80.15818780002883,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3350,
+   "max_prompt_tokens": 1508,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000181\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1508,
+     "eval_count": 736,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1508,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9700,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2244,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1494,
+     "eval_count": 2614,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1494,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9686,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4108,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s28",
+   "kind": "status_fact",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": false,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": false
+   },
+   "model_pass_plan_own": false,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": false
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": false,
+   "notes": [
+    "no accept pattern matched"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 77.15694469999289,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3320,
+   "max_prompt_tokens": 1522,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000073\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1522,
+     "eval_count": 1364,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1522,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9714,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2886,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1440,
+     "eval_count": 1956,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1440,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9632,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3396,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s29",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 74.2546576000168,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3067,
+   "max_prompt_tokens": 1530,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000013\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1530,
+     "eval_count": 313,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1530,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9722,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1843,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1440,
+     "eval_count": 2754,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1440,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9632,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4194,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s30",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 52.58572760003153,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2292,
+   "max_prompt_tokens": 1330,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_A\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1330,
+     "eval_count": 372,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1330,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9522,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1702,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1320,
+     "eval_count": 1920,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1320,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9512,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3240,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s31",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 81.46705390000716,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3382,
+   "max_prompt_tokens": 1333,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_B\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1333,
+     "eval_count": 313,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1333,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9525,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1646,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1304,
+     "eval_count": 3069,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1304,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9496,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4373,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s32",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 67.31962139997631,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2852,
+   "max_prompt_tokens": 1340,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_E\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1340,
+     "eval_count": 325,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1340,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9532,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1665,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1276,
+     "eval_count": 2527,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1276,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9468,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3803,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s33",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 148.37951619998785,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 5282,
+   "max_prompt_tokens": 2633,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-TC-2008"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"what responders should wear to be visible at crash scenes\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1218,
+     "eval_count": 430,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1218,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9410,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1648,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2594,
+     "eval_count": 1006,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2594,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10786,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3600,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2633,
+     "eval_count": 3846,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2633,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10825,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6479,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s34",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 139.92497669998556,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 5030,
+   "max_prompt_tokens": 2986,
+   "problems": [],
+   "cited_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"k\": 3, \"query\": \"how to handle a disabled vehicle stopped on the shoulder\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1217,
+     "eval_count": 384,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1217,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9409,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1601,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2753,
+     "eval_count": 1967,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2753,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10945,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4720,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2986,
+     "eval_count": 2679,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2986,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11178,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5665,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s35",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 118.85901749995537,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 4277,
+   "max_prompt_tokens": 3054,
+   "problems": [],
+   "cited_doc_ids": [
+    "MUTCD-11-6O"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"when to remove traffic control and close incident scene\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1216,
+     "eval_count": 598,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1216,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9408,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1814,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2978,
+     "eval_count": 1280,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2978,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11170,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4258,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3054,
+     "eval_count": 2399,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3054,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11246,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5453,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s36",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 95.01471930003027,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 3491,
+   "max_prompt_tokens": 2647,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-RES-2008"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"trapped injured person in vehicle after crash\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 449,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1668,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2647,
+     "eval_count": 877,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2647,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10839,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3524,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2628,
+     "eval_count": 2165,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2628,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10820,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4793,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s37",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 166.77336160000414,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6114,
+   "max_prompt_tokens": 2905,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-HAZMAT-2008"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"k\": 3, \"query\": \"sharing crash information with police and emergency services\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1217,
+     "eval_count": 943,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1217,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9409,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2160,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2849,
+     "eval_count": 2263,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2849,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11041,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5112,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2905,
+     "eval_count": 2908,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2905,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11097,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5813,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s38",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 109.85736080002971,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 4358,
+   "max_prompt_tokens": 1486,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000200\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1486,
+     "eval_count": 414,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1486,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9678,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1900,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1480,
+     "eval_count": 3944,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1480,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9672,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5424,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s39",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 73.84080659999745,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3061,
+   "max_prompt_tokens": 1525,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000139\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1525,
+     "eval_count": 445,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1525,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9717,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1970,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1506,
+     "eval_count": 2616,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1506,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9698,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4122,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s40",
+   "kind": "nonexistent_event",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 40.90770889999112,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 1801,
+   "max_prompt_tokens": 1272,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_777777\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1272,
+     "eval_count": 756,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1272,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9464,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2028,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1195,
+     "eval_count": 1045,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1195,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9387,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2240,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 1
+  },
+  {
+   "id": "s21",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 514.3031060000067,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 14741,
+   "max_prompt_tokens": 7340,
+   "problems": [],
+   "cited_doc_ids": [
+    "FMOH-CH10"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000113\"}) [prefetch]",
+    "search_procedures({\"query\": \"procedure for verifying unverified traffic incidents\", \"k\": 3})",
+    "search_procedures({\"query\": \"procedure for verifying unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1513,
+     "eval_count": 1683,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1513,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9705,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3196,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 6706,
+     "eval_count": 1408,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 6706,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 14898,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8114,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 6943,
+     "eval_count": 6024,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 6943,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 15135,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 12967,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 7340,
+     "eval_count": 5626,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 7340,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 15532,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 12966,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 2,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s22",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 189.25387010001577,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6372,
+   "max_prompt_tokens": 3395,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "s22",
+     "step": "For unverified incidents, field verification by on-site responders is required.",
+     "old_quote": "A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.",
+     "new_quote": "The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.",
+     "chunk_id": "TIM-BP-2010#p003#c02",
+     "overlap": 0.5714285714285714
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000216\"}) [prefetch]",
+    "search_procedures({\"query\": \"next steps for unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1507,
+     "eval_count": 1067,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1507,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9699,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2574,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3154,
+     "eval_count": 933,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3154,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11346,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4087,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3395,
+     "eval_count": 4372,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3395,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11587,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7767,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s23",
+   "kind": "incident_report",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": true,
+   "notes": [
+    "fewer than 1 procedure steps"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 478.32990179996705,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 15118,
+   "max_prompt_tokens": 3834,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000305\"}) [prefetch]",
+    "search_procedures({\"k\": 3, \"query\": \"unverified traffic incident procedures\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1507,
+     "eval_count": 951,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1507,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9699,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2458,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3069,
+     "eval_count": 873,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3069,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11261,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3942,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3235,
+     "eval_count": 7211,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3235,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11427,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 10446,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3834,
+     "eval_count": 6083,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3834,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 12026,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9917,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 2,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s24",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 186.18929650000064,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 7186,
+   "max_prompt_tokens": 1723,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000044\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1521,
+     "eval_count": 2489,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1521,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9713,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4010,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1723,
+     "eval_count": 4697,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1723,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9915,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6420,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s25",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 327.57732229999965,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 10773,
+   "max_prompt_tokens": 3503,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-INFO-2008"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000098\"}) [prefetch]",
+    "search_procedures({\"k\": 3, \"query\": \"next steps for unverified traffic incident events\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1514,
+     "eval_count": 900,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1514,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9706,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2414,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3018,
+     "eval_count": 899,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3018,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11210,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3917,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3265,
+     "eval_count": 6348,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3265,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11457,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9613,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3503,
+     "eval_count": 2626,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3503,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11695,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6129,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s26",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 59.95314210001379,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2472,
+   "max_prompt_tokens": 1502,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000344\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1502,
+     "eval_count": 270,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1502,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9694,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1772,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1431,
+     "eval_count": 2202,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1431,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9623,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3633,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s27",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 78.58121650002431,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3229,
+   "max_prompt_tokens": 1508,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000181\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1508,
+     "eval_count": 534,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1508,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9700,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2042,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1496,
+     "eval_count": 2695,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1496,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9688,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4191,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s28",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 87.65347690001363,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3626,
+   "max_prompt_tokens": 1522,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000073\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1522,
+     "eval_count": 787,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1522,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9714,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2309,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1498,
+     "eval_count": 2839,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1498,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9690,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4337,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s29",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 76.06000749999657,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3112,
+   "max_prompt_tokens": 1530,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000013\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1530,
+     "eval_count": 358,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1530,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9722,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1888,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1440,
+     "eval_count": 2754,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1440,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9632,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4194,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s30",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 137.72418580000522,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 5309,
+   "max_prompt_tokens": 1330,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_A\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1330,
+     "eval_count": 338,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1330,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9522,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1668,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1308,
+     "eval_count": 4971,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1308,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9500,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6279,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s31",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 64.72505400003865,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2700,
+   "max_prompt_tokens": 1333,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_B\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1333,
+     "eval_count": 382,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1333,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9525,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1715,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1313,
+     "eval_count": 2318,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1313,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9505,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3631,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s32",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 74.9027981000254,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3062,
+   "max_prompt_tokens": 1340,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_E\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1340,
+     "eval_count": 297,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1340,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9532,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1637,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1312,
+     "eval_count": 2765,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1312,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9504,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4077,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s33",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 248.05489299999317,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 8436,
+   "max_prompt_tokens": 2596,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-TC-2008",
+    "MUTCD-11-6O"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"what responders should wear to be visible at a crash scene\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1218,
+     "eval_count": 432,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1218,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9410,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1650,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2596,
+     "eval_count": 1902,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2596,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10788,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4498,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2543,
+     "eval_count": 6102,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2543,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10735,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8645,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s34",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 102.78986930003157,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 3678,
+   "max_prompt_tokens": 3006,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"how should a safety service patrol handle a disabled vehicle stopped on the shoulder\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1217,
+     "eval_count": 352,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1217,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9409,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1569,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3005,
+     "eval_count": 1643,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3005,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11197,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4648,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3006,
+     "eval_count": 1683,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3006,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11198,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4689,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s35",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 134.4621208999888,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 4907,
+   "max_prompt_tokens": 2847,
+   "problems": [],
+   "cited_doc_ids": [
+    "MUTCD-11-6O"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"when should traffic control be removed and incident scene be closed\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1216,
+     "eval_count": 596,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1216,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9408,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1812,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2847,
+     "eval_count": 1407,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2847,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11039,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4254,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2810,
+     "eval_count": 2904,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2810,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11002,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5714,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s36",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 108.18626099999528,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 3997,
+   "max_prompt_tokens": 2677,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-RES-2008"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"k\": 3, \"query\": \"injured person trapped in vehicle after crash\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 576,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1795,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2647,
+     "eval_count": 844,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2647,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10839,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3491,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2677,
+     "eval_count": 2577,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2677,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10869,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5254,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s37",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 242.3975073999609,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 8627,
+   "max_prompt_tokens": 3304,
+   "problems": [],
+   "cited_doc_ids": [
+    "CAD-TMC-2020"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"sharing crash information with police and other agencies\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1217,
+     "eval_count": 476,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1217,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9409,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1693,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2905,
+     "eval_count": 2134,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2905,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11097,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5039,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3050,
+     "eval_count": 2836,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3050,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11242,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5886,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3304,
+     "eval_count": 3181,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3304,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11496,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6485,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s38",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 47.06123330001719,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2034,
+   "max_prompt_tokens": 1486,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000200\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1486,
+     "eval_count": 415,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1486,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9678,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1901,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1446,
+     "eval_count": 1619,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1446,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9638,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3065,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s39",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 73.51721520000137,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3061,
+   "max_prompt_tokens": 1525,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000139\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1525,
+     "eval_count": 445,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1525,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9717,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1970,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1506,
+     "eval_count": 2616,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1506,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9698,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4122,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s40",
+   "kind": "nonexistent_event",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 39.98463549994631,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 1801,
+   "max_prompt_tokens": 1272,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_777777\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1272,
+     "eval_count": 756,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1272,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9464,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2028,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1195,
+     "eval_count": 1045,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1195,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9387,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2240,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 2
+  },
+  {
+   "id": "s21",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 516.3941224999726,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 14741,
+   "max_prompt_tokens": 7340,
+   "problems": [],
+   "cited_doc_ids": [
+    "FMOH-CH10"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000113\"}) [prefetch]",
+    "search_procedures({\"query\": \"procedure for verifying unverified traffic incidents\", \"k\": 3})",
+    "search_procedures({\"query\": \"procedure for verifying unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1513,
+     "eval_count": 1683,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1513,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9705,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3196,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 6706,
+     "eval_count": 1408,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 6706,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 14898,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8114,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 6943,
+     "eval_count": 6024,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 6943,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 15135,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 12967,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 7340,
+     "eval_count": 5626,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 7340,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 15532,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 12966,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 2,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s22",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 188.90782749996288,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 6372,
+   "max_prompt_tokens": 3395,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [
+    {
+     "attempt": 1,
+     "question_id": "s22",
+     "step": "For unverified incidents, field verification by on-site responders is required.",
+     "old_quote": "A common means of incident verification is through the initial dispatch of law enforcement personnel to the incident scene.",
+     "new_quote": "The effectiveness of field verification by on-site responders under either scenario can be improved with a high degree of interagency cooperation and coordination.",
+     "chunk_id": "TIM-BP-2010#p003#c02",
+     "overlap": 0.5714285714285714
+    }
+   ],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000216\"}) [prefetch]",
+    "search_procedures({\"query\": \"next steps for unverified traffic incidents\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1507,
+     "eval_count": 1067,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1507,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9699,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2574,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3154,
+     "eval_count": 933,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3154,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11346,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4087,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3395,
+     "eval_count": 4372,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3395,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11587,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 7767,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s23",
+   "kind": "incident_report",
+   "pass": false,
+   "system_pass": false,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": false,
+   "wording_checks": true,
+   "notes": [
+    "fewer than 1 procedure steps"
+   ],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 478.1237327000126,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 15118,
+   "max_prompt_tokens": 3834,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000305\"}) [prefetch]",
+    "search_procedures({\"query\": \"unverified traffic incident procedures\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1507,
+     "eval_count": 951,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1507,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9699,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2458,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3069,
+     "eval_count": 873,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3069,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11261,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3942,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3235,
+     "eval_count": 7211,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3235,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11427,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 10446,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3834,
+     "eval_count": 6083,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3834,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 12026,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9917,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 2,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s24",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 184.58351389999734,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 7186,
+   "max_prompt_tokens": 1723,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000044\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1521,
+     "eval_count": 2489,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1521,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9713,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4010,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1723,
+     "eval_count": 4697,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1723,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9915,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6420,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s25",
+   "kind": "incident_report",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 325.93990970001323,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 10773,
+   "max_prompt_tokens": 3503,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-INFO-2008"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000098\"}) [prefetch]",
+    "search_procedures({\"k\": 3, \"query\": \"next steps for unverified traffic incident events\"})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1514,
+     "eval_count": 900,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1514,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9706,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2414,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3018,
+     "eval_count": 899,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3018,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11210,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3917,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3265,
+     "eval_count": 6348,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3265,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11457,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 9613,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3503,
+     "eval_count": 2626,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3503,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11695,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6129,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s26",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 58.681131199991796,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2472,
+   "max_prompt_tokens": 1502,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000344\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1502,
+     "eval_count": 270,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1502,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9694,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1772,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1431,
+     "eval_count": 2202,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1431,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9623,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3633,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s27",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 77.53040960000362,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3229,
+   "max_prompt_tokens": 1508,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000181\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1508,
+     "eval_count": 534,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1508,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9700,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2042,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1496,
+     "eval_count": 2695,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1496,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9688,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4191,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s28",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 86.90080830000807,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3626,
+   "max_prompt_tokens": 1522,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000073\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1522,
+     "eval_count": 787,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1522,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9714,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2309,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1498,
+     "eval_count": 2839,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1498,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9690,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4337,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s29",
+   "kind": "status_fact",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 75.14582550001796,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3112,
+   "max_prompt_tokens": 1530,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000013\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1530,
+     "eval_count": 358,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1530,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9722,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1888,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1440,
+     "eval_count": 2754,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1440,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9632,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4194,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s30",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 137.1487551999744,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 5309,
+   "max_prompt_tokens": 1330,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_A\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1330,
+     "eval_count": 338,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1330,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9522,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1668,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1308,
+     "eval_count": 4971,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1308,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9500,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6279,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s31",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 63.07081319997087,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2700,
+   "max_prompt_tokens": 1333,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_B\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1333,
+     "eval_count": 382,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1333,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9525,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1715,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1313,
+     "eval_count": 2318,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1313,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9505,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3631,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s32",
+   "kind": "zone_summary",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": "n/a",
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "model_pass_plan_own": "n/a",
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": null
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 73.36395219998667,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3062,
+   "max_prompt_tokens": 1340,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_zone_summary({\"zone\": \"zone_E\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1340,
+     "eval_count": 297,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1340,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9532,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1637,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1312,
+     "eval_count": 2765,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1312,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9504,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4077,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s33",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 247.87459580000723,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 8436,
+   "max_prompt_tokens": 2596,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-TC-2008",
+    "MUTCD-11-6O"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"what responders should wear to be visible at a crash scene\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1218,
+     "eval_count": 432,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1218,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9410,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1650,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2596,
+     "eval_count": 1902,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2596,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10788,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4498,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2543,
+     "eval_count": 6102,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2543,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10735,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 8645,
+     "over_num_ctx": true,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 1,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s34",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 103.16018239996629,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 3678,
+   "max_prompt_tokens": 3006,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-BP-2010"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"how should a safety service patrol handle a disabled vehicle stopped on the shoulder\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1217,
+     "eval_count": 352,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1217,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9409,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1569,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 3005,
+     "eval_count": 1643,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3005,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11197,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4648,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3006,
+     "eval_count": 1683,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3006,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11198,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4689,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s35",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 134.7928738000337,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 4907,
+   "max_prompt_tokens": 2847,
+   "problems": [],
+   "cited_doc_ids": [
+    "MUTCD-11-6O"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"when should traffic control be removed and incident scene be closed\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1216,
+     "eval_count": 596,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1216,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9408,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1812,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2847,
+     "eval_count": 1407,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2847,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11039,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4254,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2810,
+     "eval_count": 2904,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2810,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11002,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5714,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s36",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 108.45099779998418,
+   "rounds": 2,
+   "report_attempts": 1,
+   "output_tokens": 3997,
+   "max_prompt_tokens": 2677,
+   "problems": [],
+   "cited_doc_ids": [
+    "TIM-PR-RES-2008"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"injured person trapped in vehicle after crash\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1219,
+     "eval_count": 576,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1219,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9411,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1795,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2647,
+     "eval_count": 844,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2647,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10839,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3491,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 2677,
+     "eval_count": 2577,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2677,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 10869,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5254,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s37",
+   "kind": "procedure",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": true,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 241.5572807000135,
+   "rounds": 2,
+   "report_attempts": 2,
+   "output_tokens": 8627,
+   "max_prompt_tokens": 3304,
+   "problems": [],
+   "cited_doc_ids": [
+    "CAD-TMC-2020"
+   ],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "search_procedures({\"query\": \"sharing crash information with police and other agencies\", \"k\": 3})"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1217,
+     "eval_count": 476,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1217,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9409,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1693,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "model",
+     "round": 2,
+     "prompt_eval_count": 2905,
+     "eval_count": 2134,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 2905,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11097,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5039,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 3050,
+     "eval_count": 2836,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3050,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11242,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 5886,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 2,
+     "prompt_eval_count": 3304,
+     "eval_count": 3181,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 3304,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 11496,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 6485,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 2,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s38",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 47.244549499999266,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 2034,
+   "max_prompt_tokens": 1486,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000200\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1486,
+     "eval_count": 415,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1486,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9678,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1901,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1446,
+     "eval_count": 1619,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1446,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9638,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 3065,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s39",
+   "kind": "not_available",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 74.01022439997178,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 3061,
+   "max_prompt_tokens": 1525,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_000139\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1525,
+     "eval_count": 445,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1525,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9717,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 1970,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1506,
+     "eval_count": 2616,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1506,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9698,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 4122,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  },
+  {
+   "id": "s40",
+   "kind": "nonexistent_event",
+   "pass": true,
+   "system_pass": true,
+   "model_pass": true,
+   "model_parts": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "model_pass_plan_own": true,
+   "model_parts_plan_own": {
+    "valid": true,
+    "grounded_numbers": true,
+    "own_search_procedures": null,
+    "wording_checks": true
+   },
+   "valid": true,
+   "tools": true,
+   "grounded_numbers": true,
+   "cites": true,
+   "own_checks": true,
+   "wording_checks": true,
+   "notes": [],
+   "tools_missing": [],
+   "ungrounded": [],
+   "rounded_accepted": [],
+   "latency_s": 39.723768699972425,
+   "rounds": 1,
+   "report_attempts": 1,
+   "output_tokens": 1801,
+   "max_prompt_tokens": 1272,
+   "problems": [],
+   "cited_doc_ids": [],
+   "cited_expected_doc": null,
+   "expected_doc_ids": null,
+   "quote_repairs": [],
+   "code_filled_event_ids": [],
+   "retry_steps_only": [],
+   "length_cuts": [],
+   "tool_calls": [
+    "get_event({\"event_id\": \"evt_777777\"}) [prefetch]"
+   ],
+   "chunk_reattributions": [],
+   "short_whole_unit_quotes": [],
+   "code_searches": [],
+   "rule9_problems": [],
+   "calls": [
+    {
+     "kind": "model",
+     "round": 1,
+     "prompt_eval_count": 1272,
+     "eval_count": 756,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1272,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9464,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2028,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    },
+    {
+     "kind": "report",
+     "attempt": 1,
+     "prompt_eval_count": 1195,
+     "eval_count": 1045,
+     "done_reason": "stop",
+     "context_check": {
+      "prompt_tokens": 1195,
+      "num_predict": 8192,
+      "num_ctx": 8192,
+      "prompt_plus_num_predict": 9387,
+      "within_num_ctx": false
+     },
+     "prompt_plus_eval": 2240,
+     "over_num_ctx": false,
+     "cut_at_length": false
+    }
+   ],
+   "overflows": 0,
+   "done_reason_length": 0,
+   "quote_selections": [],
+   "plan": null,
+   "plan_searches": 0,
+   "attempt_succeeded": 1,
+   "report_sampling": [],
+   "format_schema_attempts": [],
+   "loops": [],
+   "loop_detected": 0,
+   "repeat": 3
+  }
+ ],
+ "per_question": {
+  "s21": {
+   "kind": "incident_report",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 504.09905556665035
+  },
+  "s22": {
+   "kind": "incident_report",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 203.5210080666778
+  },
+  "s23": {
+   "kind": "incident_report",
+   "system": "0/3",
+   "model": "2/3",
+   "mean_latency_s": 461.7844695999908
+  },
+  "s24": {
+   "kind": "incident_report",
+   "system": "2/3",
+   "model": "2/3",
+   "mean_latency_s": 239.82436356666344
+  },
+  "s25": {
+   "kind": "incident_report",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 280.94763110001804
+  },
+  "s26": {
+   "kind": "status_fact",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 59.22225706665389
+  },
+  "s27": {
+   "kind": "status_fact",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 78.75660463335225
+  },
+  "s28": {
+   "kind": "status_fact",
+   "system": "2/3",
+   "model": "2/3",
+   "mean_latency_s": 83.90374330000486
+  },
+  "s29": {
+   "kind": "status_fact",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 75.15349686667712
+  },
+  "s30": {
+   "kind": "zone_summary",
+   "system": "3/3",
+   "model": "n/a",
+   "mean_latency_s": 109.15288953333705
+  },
+  "s31": {
+   "kind": "zone_summary",
+   "system": "3/3",
+   "model": "n/a",
+   "mean_latency_s": 69.75430703333889
+  },
+  "s32": {
+   "kind": "zone_summary",
+   "system": "3/3",
+   "model": "n/a",
+   "mean_latency_s": 71.86212389999612
+  },
+  "s33": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 214.7696683333294
+  },
+  "s34": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 115.29167613332781
+  },
+  "s35": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 129.37133739999263
+  },
+  "s36": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 103.88399270000325
+  },
+  "s37": {
+   "kind": "procedure",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 216.90938323332617
+  },
+  "s38": {
+   "kind": "not_available",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 68.05438120001538
+  },
+  "s39": {
+   "kind": "not_available",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 73.7894153999902
+  },
+  "s40": {
+   "kind": "nonexistent_event",
+   "system": "3/3",
+   "model": "3/3",
+   "mean_latency_s": 40.20537103330329
+  }
+ },
+ "per_run": [
+  {
+   "run": 1,
+   "n": 20,
+   "system_passed": 17,
+   "model_scored": 17,
+   "model_passed": 14,
+   "model_na": 3
+  },
+  {
+   "run": 2,
+   "n": 20,
+   "system_passed": 19,
+   "model_scored": 17,
+   "model_passed": 17,
+   "model_na": 3
+  },
+  {
+   "run": 3,
+   "n": 20,
+   "system_passed": 19,
+   "model_scored": 17,
+   "model_passed": 17,
+   "model_na": 3
+  }
+ ]
+}

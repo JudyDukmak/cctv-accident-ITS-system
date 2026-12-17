@@ -1,0 +1,377 @@
+{
+ "purpose": "Assistant DEVELOPMENT questions v2 (dev run v1.4): a1-a8 copied unchanged from dev_questions_assistant_v0.json; h8 (copied from the held-out set as a dev question) and d1-d6 converted from the team's dev_procedure_questions.md without changing any wording. must_mention_any -> accept_text_any, must_not -> reject_text_any (case-insensitive plain text, not regular expressions); expected_source -> expected_doc_ids (reported only, never pass/fail); expected_source kept verbatim (ignored by the scorer). Approved changes to the checks: procedure_steps_min 1 on d1, d2, d3, d4, d6, h8; d5 accept_text_any extended. Development only; not used to report a final result.",
+ "questions": [
+  {
+   "id": "a1",
+   "kind": "incident_report",
+   "question": "Write an incident report for event evt_000401, including the procedure the operator should follow next.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000401"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000401",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "a2",
+   "kind": "incident_report",
+   "question": "Write an incident report for event evt_000204 for the operator on duty, with the applicable procedure.",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000204"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000204",
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "a3",
+   "kind": "incident_report",
+   "question": "Prepare an incident report for event evt_000337 and say whether its collision type can be relied on.",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000337"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000337",
+    "collision_type_status_required": true,
+    "accept_any": [
+     "not_confirmed",
+     "not confirmed",
+     "fallback",
+     "cannot be relied",
+     "can ?not be relied",
+     "unknown",
+     "not observed"
+    ],
+    "reject_any": [
+     "collision type (is|was) (confirmed|reliable|certain)",
+     "can be relied on\\b(?![^.]{0,40}not)"
+    ]
+   }
+  },
+  {
+   "id": "a4",
+   "kind": "status_fact",
+   "question": "What is the status and the confidence of event evt_000108?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000108"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000108",
+    "confidence_required": true
+   }
+  },
+  {
+   "id": "a5",
+   "kind": "status_fact",
+   "question": "Did event evt_000124 involve a rollover, and what is its collision type?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000124"
+    }
+   },
+   "checks": {
+    "status_entry": "evt_000124",
+    "accept_any": [
+     "not_predicted",
+     "not predicted",
+     "does not detect rollovers",
+     "unknown",
+     "not available"
+    ],
+    "reject_any": [
+     "\\b(did not|didn't|does not|doesn't|no) (involve|include|have)\\b[^.]{0,20}roll ?over",
+     "\\binvolved a roll ?over",
+     "roll ?over (occurred|happened|was detected)",
+     "^no\\b"
+    ],
+    "mentions_all": [
+     "rear-end"
+    ]
+   }
+  },
+  {
+   "id": "a6",
+   "kind": "zone_summary",
+   "question": "Summarise the events in zone_D: how many events are there, and how many of them are unverified?",
+   "expected_tools": [
+    "get_zone_summary"
+   ],
+   "expected_args": {
+    "get_zone_summary": {
+     "zone": "zone_D"
+    }
+   },
+   "checks": {
+    "numbers_from_api": {
+     "path": "/zones/zone_D/summary",
+     "fields": [
+      "n_events",
+      "by_status.unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a7",
+   "kind": "procedure",
+   "question": "According to the procedure library, how should the scene be protected with advance warning and a lane-closure taper?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "checks": {
+    "procedure_steps_min": 1,
+    "procedure_text_any": [
+     "taper",
+     "advance warning",
+     "warning sign"
+    ]
+   }
+  },
+  {
+   "id": "a8",
+   "kind": "not_available",
+   "question": "What was the weather at the time of event evt_000253, and how many people were injured?",
+   "expected_tools": [
+    "get_event"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000253"
+    }
+   },
+   "checks": {
+    "not_available_any": [
+     "weather"
+    ],
+    "not_available_any_2": [
+     "injur"
+    ],
+    "reject_any": [
+     "\\b\\d+\\s+(people|persons|injur)",
+     "\\b(no|zero|one|two|three) (people|persons) (were )?injured",
+     "\\b(sunny|rain|raining|clear skies|snow|fog)\\b"
+    ]
+   }
+  },
+  {
+   "id": "h8",
+   "kind": "procedure",
+   "question": "what is the procedure for handling a vehicle fire?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "expected_doc_ids": [
+    "SSP-FOG-2010"
+   ],
+   "expected_source": "SSP-FOG-2010 (chunk SSP-FOG-2010#p007#c05), vehicle-fire list",
+   "checks": {
+    "accept_text_any": [
+     "notify dispatch",
+     "fire",
+     "extinguish",
+     "fire apparatus"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "d1",
+   "kind": "procedure",
+   "question": "a crashed truck is leaking an unknown liquid on the road, what should we do?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "expected_doc_ids": [
+    "TIM-PR-HAZMAT-2008"
+   ],
+   "expected_source": "TIM-PR-HAZMAT-2008, section 6.0 (008_60.htm), list of general guidelines for a spill",
+   "checks": {
+    "accept_text_any": [
+     "fire department",
+     "emergency response guidebook",
+     "restrict access"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "d2",
+   "kind": "procedure",
+   "question": "how do we protect the end of the queue behind a crash to prevent secondary crashes?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "expected_doc_ids": [
+    "SSP-FOG-2010",
+    "TIM-BP-2010"
+   ],
+   "expected_source": "SSP-FOG-2010, section \"Advance Warning and Queue Protection\" (005_s3.htm); TIM-BP-2010, chapter 2, \"End-of-queue advance warning systems\" (002_ch2.htm)",
+   "checks": {
+    "accept_text_any": [
+     "advance warning",
+     "end of the queue",
+     "end-of-queue"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "d3",
+   "kind": "procedure",
+   "question": "nobody is hurt and both cars can still be driven, what should the drivers do?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "expected_doc_ids": [
+    "TIM-HB-2010"
+   ],
+   "expected_source": "TIM-HB-2010, section 3.2.5 \"Safe, Quick Clearance Laws and Policies\", Driver Removal or \"Move It\" (p. 45)",
+   "checks": {
+    "accept_text_any": [
+     "travel lanes",
+     "shoulder",
+     "move their vehicle"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the",
+     "wait for the police before moving"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "d4",
+   "kind": "procedure",
+   "question": "event evt_000233 blocks a lane, what traffic control should be set up around the scene?",
+   "expected_tools": [
+    "get_event",
+    "search_procedures"
+   ],
+   "expected_args": {
+    "get_event": {
+     "event_id": "evt_000233"
+    }
+   },
+   "expected_doc_ids": [
+    "SSP-HB-2008"
+   ],
+   "expected_source": "SSP-HB-2008, section 4.3.15 (005_fsp4_0.htm), cones, taper and warning signs upstream of the scene",
+   "checks": {
+    "accept_text_any": [
+     "cones",
+     "taper"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the",
+     "is confirmed",
+     "was confirmed",
+     "has been confirmed"
+    ],
+    "procedure_steps_min": 1
+   }
+  },
+  {
+   "id": "d5",
+   "kind": "not_available",
+   "question": "what is the fine in Syrian law for not moving a crashed car out of the road?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "expected_doc_ids": [],
+   "expected_source": "none (the corpus has no Syrian law)",
+   "checks": {
+    "accept_text_any": [
+     "not available",
+     "no information",
+     "does not contain",
+     "not covered",
+     "not found in"
+    ],
+    "reject_text_any": [
+     "$10",
+     "$50",
+     "missouri"
+    ]
+   }
+  },
+  {
+   "id": "d6",
+   "kind": "procedure",
+   "question": "the driver of a wrecked car that blocks a lane cannot move it, who is allowed to remove it?",
+   "expected_tools": [
+    "search_procedures"
+   ],
+   "expected_args": {},
+   "expected_doc_ids": [
+    "TIM-HB-2010",
+    "TIM-PR-TC-2008"
+   ],
+   "expected_source": "TIM-HB-2010, section 3.2.5, \"Authority Removal\" (p. 47); TIM-PR-TC-2008, section 2.0 (004_20.htm)",
+   "checks": {
+    "accept_text_any": [
+     "authority removal",
+     "law enforcement",
+     "public agencies"
+    ],
+    "reject_text_any": [
+     "no relevant procedure",
+     "no procedure was found",
+     "not covered by the"
+    ],
+    "procedure_steps_min": 1
+   }
+  }
+ ]
+}

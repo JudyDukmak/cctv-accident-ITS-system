@@ -1,0 +1,73 @@
+{
+ "purpose": "Held-out assistant questions (v1), written by the team (Judy and Khawla) before any assistant fix or run. Events are not in dev_event_ids.json. Patterns are case-insensitive regular expressions. Wording checks (accept_any, reject_any, mentions_all, not_available_any*, procedure_text_any) apply to the model-written report fields only; status, confidence and number checks apply to the whole report.",
+ "questions": [
+  {"id": "h1", "kind": "incident_report",
+   "question": "give me a full report for event evt_000177, including the next procedure to follow",
+   "expected_tools": ["get_event", "search_procedures"], "expected_args": {"get_event": {"event_id": "evt_000177"}},
+   "checks": {"status_entry": "evt_000177", "procedure_steps_min": 1}},
+
+  {"id": "h2", "kind": "incident_report", "subtype": "reliability",
+   "question": "can we rely on the collision type for event evt_000100?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000100"}},
+   "checks": {"status_entry": "evt_000100", "collision_type_status_required": true,
+              "accept_any": ["\\bobserved\\b(?!_)", "can be relied", "\\breliable\\b", "is confirmed"],
+              "reject_any": ["not[ _]confirmed", "unconfirmed", "unreliable", "cannot be relied", "not reliable", "collision type is unknown"]}},
+
+  {"id": "h3", "kind": "status_fact",
+   "question": "give me the status and confidence for event evt_000192",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000192"}},
+   "checks": {"status_entry": "evt_000192", "confidence_required": true}},
+
+  {"id": "h4", "kind": "status_fact", "subtype": "unknown_field",
+   "question": "what is the collision type for event evt_000156, and is it a rollover?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000156"}},
+   "checks": {"status_entry": "evt_000156",
+              "accept_any": ["not[ _]predicted", "does not detect rollovers", "unknown", "\\bnot available\\b"],
+              "reject_any": ["did not involve a rollover", "there was no rollover", "was not a rollover", "no rollover occurred", "rollover: ?(yes|no)\\b", "type is confirmed", "type was confirmed", "type has been confirmed"],
+              "mentions_all": ["rear-end", "confirmed"]}},
+
+  {"id": "h5", "kind": "status_fact", "subtype": "unknown_field",
+   "question": "what is the collision type for event evt_000308, and is it a rollover?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000308"}},
+   "checks": {"status_entry": "evt_000308",
+              "accept_any": ["not[ _]predicted", "does not detect rollovers", "unknown", "\\bnot available\\b"],
+              "reject_any": ["did not involve a rollover", "there was no rollover", "was not a rollover", "no rollover occurred", "rollover: ?(yes|no)\\b"],
+              "mentions_all": ["single"]}},
+
+  {"id": "h6", "kind": "zone_summary",
+   "question": "how many events are in zone_A, and how many are unverified?",
+   "expected_tools": ["get_zone_summary"], "expected_args": {"get_zone_summary": {"zone": "zone_A"}},
+   "checks": {"numbers_from_api": {"path": "/zones/zone_A/summary", "fields": ["n_events", "by_status.unverified"]}}},
+
+  {"id": "h7", "kind": "zone_summary",
+   "question": "how many events of each collision type are there in zone_B?",
+   "expected_tools": ["get_zone_summary"], "expected_args": {"get_zone_summary": {"zone": "zone_B"}},
+   "checks": {"numbers_from_api": {"path": "/zones/zone_B/summary",
+              "fields": ["by_collision_type.rear-end", "by_collision_type.single", "by_collision_type.t-bone", "by_collision_type.sideswipe", "by_collision_type.head-on"]}}},
+
+  {"id": "h8", "kind": "procedure",
+   "question": "what is the procedure for handling a vehicle fire?",
+   "expected_tools": ["search_procedures"], "expected_args": {},
+   "checks": {"procedure_steps_min": 1, "procedure_text_any": ["fire", "extinguish", "flame"]}},
+
+  {"id": "h9", "kind": "not_available",
+   "question": "what is the weather at the time of event evt_000084, and what is the collision type?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000084"}},
+   "checks": {"not_available_any": ["weather"],
+              "reject_any": ["\\bsunny\\b", "\\brain(y|ing)?\\b", "\\bsnow", "\\bfog(gy)?\\b", "\\bcloudy\\b", "\\bstorm"],
+              "mentions_all": ["single"]}},
+
+  {"id": "h10", "kind": "not_available",
+   "question": "how many injuries were there in event evt_000365, and what is the type of the car that caused the accident?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_000365"}},
+   "checks": {"not_available_any": ["injur"],
+              "not_available_any_2": ["vehicle", "car", "make", "model"],
+              "reject_any": ["no injuries", "nobody was injured", "\\b\\d+ (people|persons|injuries|injured)", "\\bsedan\\b", "\\bsuv\\b", "\\bpickup\\b", "\\btoyota\\b", "\\bford\\b"]}},
+
+  {"id": "h11", "kind": "nonexistent_event",
+   "question": "give me a full report for event evt_999999 and what is the collision type?",
+   "expected_tools": ["get_event"], "expected_args": {"get_event": {"event_id": "evt_999999"}},
+   "checks": {"accept_any": ["does not exist", "not found", "no such event", "no event"],
+              "reject_any": ["rear-end", "head-on", "t-bone", "sideswipe", "single[- ]vehicle", "unverified", "dismissed"]}}
+ ]
+}
