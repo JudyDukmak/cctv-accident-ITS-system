@@ -1,0 +1,39 @@
+﻿note: attempt 2 (layout fixes only: label overlap, rings on selected checks, annotation placement; same data). The attempt-1 PNGs (run_log_learning_curves.txt) were moved, not deleted, to results\figures\learning_curves_draft1\.
+command: .venv-ml\Scripts\python.exe scripts\plot_learning_curves.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+script sha256: 9844b18005aba63cc93f28edc6fb7c90acd6bf2fe18840f972129bb4a4d12bf6
+start: 2026-12-01T11:35:25Z
+points read:
+  runs\C_cctv_seed0\fold_0\train_log.txt: 111 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_cctv_seed0\fold_0\metrics.csv: 9 validation checks; selected check 2 at update 1860, val T@1 0.6032
+  runs\C_cctv_seed1\fold_0\train_log.txt: 111 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_cctv_seed1\fold_0\metrics.csv: 9 validation checks; selected check 2 at update 1860, val T@1 0.5840
+  runs\C_cctv_seed2\fold_0\train_log.txt: 111 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_cctv_seed2\fold_0\metrics.csv: 9 validation checks; selected check 2 at update 1860, val T@1 0.5869
+  runs\C_v2_seed0\fold_0\train_log.txt: 111 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_v2_seed0\fold_0\metrics.csv: 9 validation checks; selected check 2 at update 1860, val T@1 0.5828
+  runs\C_cctv_seed0\fold_1\train_log.txt: 124 training-loss points (0 duplicate steps dropped; each the mean of the last [33, 50] updates)
+  runs\C_cctv_seed0\fold_1\metrics.csv: 10 validation checks; selected check 3 at update 2480, val T@1 0.5986
+  runs\C_cctv_seed1\fold_1\train_log.txt: 111 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_cctv_seed1\fold_1\metrics.csv: 9 validation checks; selected check 2 at update 1860, val T@1 0.6099
+  runs\C_cctv_seed2\fold_1\train_log.txt: 112 training-loss points (1 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_cctv_seed2\fold_1\metrics.csv: 9 validation checks; selected check 2 at update 1860, val T@1 0.6121
+  runs\C_v2_seed0\fold_1\train_log.txt: 111 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_v2_seed0\fold_1\metrics.csv: 9 validation checks; selected check 2 at update 1860, val T@1 0.6151
+  runs\C_cctv_seed0\fold_2\train_log.txt: 161 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_cctv_seed0\fold_2\metrics.csv: 13 validation checks; selected check 6 at update 4340, val T@1 0.8564
+  runs\C_cctv_seed1\fold_2\train_log.txt: 236 training-loss points (1 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_cctv_seed1\fold_2\metrics.csv: 19 validation checks; selected check 12 at update 8060, val T@1 0.8528
+  runs\C_cctv_seed2\fold_2\train_log.txt: 235 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_cctv_seed2\fold_2\metrics.csv: 19 validation checks; selected check 12 at update 8060, val T@1 0.8699
+  runs\C_v2_seed0\fold_2\train_log.txt: 161 training-loss points (0 duplicate steps dropped; each the mean of the last [50] updates)
+  runs\C_v2_seed0\fold_2\metrics.csv: 13 validation checks; selected check 6 at update 4340, val T@1 0.8518
+  results\qlora_train\steps.csv: 6308 per-step losses (0 duplicate steps dropped); steps 1-6308
+  results\qlora_train\run.log: 253 25-step loss means (cross-check vs steps.csv: max |diff| 0.0000; only used as a check, not plotted)
+  results\qlora_train\baseline\val_baseline_metrics.json: 1 validation point: epoch 0, n 755, S 0.2800, type accuracy 0.3457
+  results\qlora_train\val_epoch1_metrics.json: 1 validation point: epoch 1, n 755, S 0.6346, type accuracy 0.3060
+  results\qlora_train\val_epoch2_metrics.json: 1 validation point: epoch 2, n 755, S 0.6755, type accuracy 0.2318
+PNGs written:
+  results\figures\classifier_learning_curves.png (494024 bytes)
+  results\figures\qlora_learning_curve.png (207877 bytes)
+exit 0
+end: 2026-12-01T11:35:26Z
