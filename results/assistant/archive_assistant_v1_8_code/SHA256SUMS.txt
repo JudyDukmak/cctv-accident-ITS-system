@@ -1,0 +1,8 @@
+# archive of assistant v1.8 code before the v1.9 change, 2026-12-16T13:59:11+03:00; copied from src/assistant/, scripts/run_assistant_dev.py, tests/test_assistant_graph.py, prompts/assistant_system_v1_8.txt
+a7552adae7bbac6b20dfe71a8a0704cd4e12c28dd418ae1020aad6dd850e3557 *__init__.py
+6b171b8b34412d720c28bb5e6639f55d659d00e10c35943764168a7dbd072ead *graph.py
+c20f2014e64dd3491c9966856f182a306e66704b7b0fa4da85d840a52b1502ff *report.py
+4e6a60218071f6d9b1c836d0b5858d920fb9e937eb2a1ac33fa25e6c57c44ff9 *tools.py
+0def008ec5e74daf32ee216b970c0e3f2a0bfec2e44f3537dc70a2a33dfebff0 *run_assistant_dev.py
+8c98e4e8d13b754a4648536d615ba64aead16d28e85028cd5e264e0cccf8a869 *test_assistant_graph.py
+ea5b2e18beb4445ec0938efdd916ad70841c855b746cc9332f161d20f232b6e3 *assistant_system_v1_8.txt
