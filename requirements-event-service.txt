@@ -11,3 +11,16 @@ pytest==9.2.0
 httpx==0.29.0
 python-dotenv==1.2.4
 pandas==3.1.2
+# Week 12 assistant (local LLM with tool calling via Ollama); added 2026-12-04 from uv pip freeze --python .venv-event-service
+langgraph==1.2.25
+langchain-core==1.9.0
+langchain-ollama==1.2.0
+# Week 12 corpus + retrieval (P5-P8); added 2026-12-07 from uv pip install output (attempt 3, results/pipeline/run_log_install_p5_p8_attempt3.txt)
+# torch is the CPU build from PyPI (2.15.0+cpu); this venv only, the ML venvs keep their cu128 torch
+pdfplumber==0.11.11
+beautifulsoup4==4.15.0
+sentence-transformers==6.3.0
+tokenizers==0.23.3
+transformers==5.26.0
+huggingface-hub==2.6.0
+torch==2.15.0

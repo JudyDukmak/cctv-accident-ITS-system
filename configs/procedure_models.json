@@ -1,0 +1,21 @@
+{
+ "_note": "Week 12 P8: pinned Hugging Face revisions (HfApi().model_info(...).sha on 2026-12-07). Models run on CPU in .venv-event-service.",
+ "embedding": {
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "licence": "mit",
+  "dim": 384,
+  "query_instruction": "Represent this sentence for searching relevant passages: ",
+  "query_instruction_source": "model card README.md at this revision, footnote [1]: 'If you need to search the relevant passages to a query, we suggest to add the instruction to the query ... In all cases, no instruction needs to be added to passages.'"
+ },
+ "reranker": {
+  "model_id": "BAAI/bge-reranker-base",
+  "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+  "licence": "mit"
+ },
+ "tokenizer_for_chunking": {
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "files": ["tokenizer.json"]
+ }
+}

@@ -1,0 +1,6 @@
+﻿command: .venv-event-service\Scripts\python.exe -m pytest -q tests -p no:cacheprovider
+started: 2026-12-07T14:36:06.4719230+03:00
+........................................................................ [ 71%]
+.............................                                            [100%]
+101 passed in 1.73s
+exit: 0

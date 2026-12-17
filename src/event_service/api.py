@@ -14,9 +14,14 @@ Endpoints
   PATCH /events/{event_id}/status        body {"new_status", "changed_by", "note"?} -> change_status(); returns the
                                          updated Event; 404 missing, 422 invalid status, 409 forbidden transition
   GET   /events/{event_id}/status-history -> the changes of one event, oldest first; 404 if missing
+  GET   /procedures/search?q=...&k=5     Week 12 P9: hybrid search of the TIM procedure library (procedures.py:
+                                         full-text top 20 + vector top 20 -> RRF k=60 -> reranker -> top k, k 1..20);
+                                         -> {"query", "k", "results": [ProcedureHit, ...]}; 503 if the table is missing
+  GET   /procedures/chunks/{chunk_id}    one procedure chunk (chunk_id URL-encoded: '#' -> %23); 404 if missing
 
 Every event in a response is built by row_to_event (the Week 1 Event schema); other responses are Pydantic models.
-One database session per request (get_session dependency); only PATCH commits.
+One database session per request (get_session dependency); only PATCH and POST commit (the procedure endpoints are
+read-only).
 
 Start (from the repo root):
   .venv-event-service\\Scripts\\python.exe -m uvicorn src.event_service.api:app --port 8000
@@ -34,6 +39,7 @@ from .camera_registry import ZONES
 from .database import (COLLISION_TYPES, STATUSES, EventNotFoundError, ForbiddenTransitionError, InvalidStatusError,
                        change_status, event_status_changes, event_to_row, events, row_to_event, session_factory)
 from .event_schema import CollisionType, Event
+from .procedures import procedure_chunks, search_procedures
 
 Status = Literal["unverified", "confirmed", "dismissed"]
 
@@ -200,3 +206,60 @@ def status_history(event_id: str, s: Session = Depends(get_session)):
     rows = s.execute(select(event_status_changes).where(event_status_changes.c.event_id == event_id)
                      .order_by(event_status_changes.c.changed_at, event_status_changes.c.id)).all()
     return [StatusChange.model_validate(dict(r._mapping)) for r in rows]
+
+
+# ---- Week 12 P9: procedure library (read-only)
+class ProcedureHit(BaseModel):
+    chunk_id: str
+    doc_id: str
+    section_path: Optional[str] = None
+    page_start: int
+    page_end: int
+    timeline_stage: Optional[str] = None
+    score: float
+    rrf_score: float
+    fts_rank: Optional[int] = None
+    vec_rank: Optional[int] = None
+    text: str
+
+
+class ProcedureSearch(BaseModel):
+    query: str
+    k: int
+    results: list[ProcedureHit]
+
+
+class ProcedureChunk(BaseModel):
+    chunk_id: str
+    doc_id: str
+    section_path: Optional[str] = None
+    page_start: int
+    page_end: int
+    timeline_stage: Optional[str] = None
+    n_tokens: int
+    corpus_version: str
+    sha256: str
+    text: str
+
+
+def _procedures_table_exists(s: Session) -> None:
+    if s.execute(text("SELECT to_regclass('public.procedure_chunks')")).scalar_one() is None:
+        raise HTTPException(status_code=503, detail="procedure library not loaded (run scripts/load_procedure_chunks.py)")
+
+
+@app.get("/procedures/search", response_model=ProcedureSearch)
+def procedures_search(q: str = Query(..., min_length=1, max_length=500), k: int = Query(5, ge=1, le=20),
+                      s: Session = Depends(get_session)):
+    _procedures_table_exists(s)
+    return ProcedureSearch(query=q, k=k, results=search_procedures(s.connection(), q, k=k))
+
+
+@app.get("/procedures/chunks/{chunk_id}", response_model=ProcedureChunk)
+def procedure_chunk(chunk_id: str, s: Session = Depends(get_session)):
+    _procedures_table_exists(s)
+    c = procedure_chunks.c
+    row = s.execute(select(c.chunk_id, c.doc_id, c.section_path, c.page_start, c.page_end, c.timeline_stage,
+                           c.n_tokens, c.corpus_version, c.sha256, c.text).where(c.chunk_id == chunk_id)).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail=f"chunk {chunk_id} not found")
+    return ProcedureChunk.model_validate(dict(row._mapping))
