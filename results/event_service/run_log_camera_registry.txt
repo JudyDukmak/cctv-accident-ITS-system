@@ -1,0 +1,7 @@
+﻿command: .venv-event-service\Scripts\python.exe src\event_service\camera_registry.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T11:48:01Z
+wrote configs\camera_registry.json: 400 clips
+clips per camera: {'camera_01': 26, 'camera_02': 21, 'camera_03': 13, 'camera_04': 20, 'camera_05': 21, 'camera_06': 22, 'camera_07': 26, 'camera_08': 19, 'camera_09': 15, 'camera_10': 22, 'camera_11': 23, 'camera_12': 19, 'camera_13': 17, 'camera_14': 14, 'camera_15': 20, 'camera_16': 22, 'camera_17': 22, 'camera_18': 20, 'camera_19': 24, 'camera_20': 14}
+clips per zone: {'zone_A': 80, 'zone_B': 88, 'zone_C': 79, 'zone_D': 73, 'zone_E': 80}
+exit 0
+end: 2026-12-02T11:48:02Z

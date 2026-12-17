@@ -1,0 +1,54 @@
+﻿note: attempt 2 after fixing the test fixture (attempt 1, run_log_pytest_week11_step3.txt: 23 passed, 18 errors, all InvalidRequestError in the fixture setup before any insert)
+command: .venv-event-service\Scripts\python.exe -m pytest tests -v -p no:cacheprovider   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T12:30:35Z
+============================= test session starts =============================
+platform win32 -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\.venv-event-service\Scripts\python.exe
+rootdir: C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system
+plugins: anyio-4.16.0
+collecting ... collected 41 items
+
+tests/test_event_database.py::test_insert_read_round_trip PASSED         [  2%]
+tests/test_event_database.py::test_round_trip_without_time_window PASSED [  4%]
+tests/test_event_database.py::test_duplicate_event_id_rejected PASSED    [  7%]
+tests/test_event_database.py::test_duplicate_of_a_stored_real_event_rejected PASSED [  9%]
+tests/test_event_database.py::test_bad_collision_type_rejected_by_check[rear_end] PASSED [ 12%]
+tests/test_event_database.py::test_bad_collision_type_rejected_by_check[Rear-End] PASSED [ 14%]
+tests/test_event_database.py::test_bad_collision_type_rejected_by_check[rollover] PASSED [ 17%]
+tests/test_event_database.py::test_bad_collision_type_rejected_by_check[] PASSED [ 19%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change0-ck_events_location_x] PASSED [ 21%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change1-ck_events_location_y] PASSED [ 24%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change2-ck_events_confidence] PASSED [ 26%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change3-ck_events_accident_time] PASSED [ 29%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change4-ck_events_status] PASSED [ 31%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change5-ck_events_window_order] PASSED [ 34%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change6-ck_events_window_pair] PASSED [ 36%]
+tests/test_event_database.py::test_other_checks_mirror_the_schema[change7-ck_events_time_in_window] PASSED [ 39%]
+tests/test_event_database.py::test_status_change_writes_one_history_row PASSED [ 41%]
+tests/test_event_database.py::test_status_change_to_invalid_status_rejected PASSED [ 43%]
+tests/test_event_schema.py::test_valid_event_passes PASSED               [ 46%]
+tests/test_event_schema.py::test_status_defaults_to_unverified PASSED    [ 48%]
+tests/test_event_schema.py::test_rear_end_with_underscore_fails_and_hyphen_passes PASSED [ 51%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[head-on] PASSED [ 53%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[rear-end] PASSED [ 56%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[t-bone] PASSED [ 58%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[sideswipe] PASSED [ 60%]
+tests/test_event_schema.py::test_all_five_collision_types_pass[single] PASSED [ 63%]
+tests/test_event_schema.py::test_location_outside_unit_square_fails[xy0] PASSED [ 65%]
+tests/test_event_schema.py::test_location_outside_unit_square_fails[xy1] PASSED [ 68%]
+tests/test_event_schema.py::test_location_outside_unit_square_fails[xy2] PASSED [ 70%]
+tests/test_event_schema.py::test_location_outside_unit_square_fails[xy3] PASSED [ 73%]
+tests/test_event_schema.py::test_location_on_the_border_passes PASSED    [ 75%]
+tests/test_event_schema.py::test_confidence_outside_unit_interval_fails[-0.1] PASSED [ 78%]
+tests/test_event_schema.py::test_confidence_outside_unit_interval_fails[1.01] PASSED [ 80%]
+tests/test_event_schema.py::test_confidence_outside_unit_interval_fails[nan] PASSED [ 82%]
+tests/test_event_schema.py::test_negative_accident_time_fails PASSED     [ 85%]
+tests/test_event_schema.py::test_time_window_start_not_before_end_fails[win0] PASSED [ 87%]
+tests/test_event_schema.py::test_time_window_start_not_before_end_fails[win1] PASSED [ 90%]
+tests/test_event_schema.py::test_accident_time_outside_time_window_fails PASSED [ 92%]
+tests/test_event_schema.py::test_time_window_is_optional PASSED          [ 95%]
+tests/test_event_schema.py::test_bad_status_fails_and_allowed_status_passes PASSED [ 97%]
+tests/test_event_schema.py::test_camera_registry_is_deterministic_and_zone_follows_camera PASSED [100%]
+
+============================= 41 passed in 0.66s ==============================
+exit 0
+end: 2026-12-02T12:30:36Z

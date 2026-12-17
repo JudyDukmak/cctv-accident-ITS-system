@@ -1,0 +1,12 @@
+﻿command: .venv-event-service\Scripts\python.exe scripts\add_status_change_check.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T13:25:46Z
+event_status_changes rows: 0 (rows with old_status = new_status: 0)
+added: ALTER TABLE event_status_changes ADD CONSTRAINT ck_status_changes_differs CHECK (old_status <> new_status)
+constraints of event_status_changes (read back):
+  event_status_changes_pkey   | PRIMARY KEY (id)
+  fk_status_changes_event     | FOREIGN KEY (event_id) REFERENCES events(event_id)
+  ck_status_changes_differs   | CHECK ((old_status <> new_status))
+  ck_status_changes_new       | CHECK ((new_status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+  ck_status_changes_old       | CHECK ((old_status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+exit 0
+end: 2026-12-02T13:25:47Z

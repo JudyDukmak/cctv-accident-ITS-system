@@ -1,0 +1,17 @@
+﻿command: .venv-event-service\Scripts\python.exe scripts\check_events_in_database.py
+started: 2026-12-07T13:16:52.2628934+03:00
+     events table: 401 rows in all; real-run events (evt_000001..evt_000400) scored below: 400; other events (e.g. replay) not scored: 1
+[PASS] 1. row count: 400 real-run rows in events (expected 400)
+     by zone: zone_A 80, zone_B 88, zone_C 79, zone_D 73, zone_E 80
+     by camera_id: camera_01 26, camera_02 21, camera_03 13, camera_04 20, camera_05 21, camera_06 22, camera_07 26, camera_08 19, camera_09 15, camera_10 22, camera_11 23, camera_12 19, camera_13 17, camera_14 14, camera_15 20, camera_16 22, camera_17 22, camera_18 20, camera_19 24, camera_20 14
+     by collision_type: head-on 6, rear-end 219, sideswipe 19, single 127, t-bone 29
+     by status: unverified 400
+     event_status_changes rows: 0 (expected 0: no status has changed)
+[PASS] 1b. no status changes recorded: 0 rows
+[PASS] 2. round trip vs events_real_run.jsonl: 400 jsonl events x 13 fields compared; mismatches 0; missing in the database 0; extra in the database 0; row_to_event failures 0
+[PASS] 3. type agreement vs metadata-real.csv: 100/400 = 0.2500 (expected 0.2500)
+[PASS] 4. constraint rejects location_x = 1.2: rejected by CheckViolation on constraint ck_events_location_x
+[PASS] 4. constraint rejects status 'approved': rejected by CheckViolation on constraint ck_events_status
+[PASS] 4b. rows unchanged after the rolled-back tests: 401 rows (before 401)
+SUMMARY: 7/7 checks passed -> ALL PASS
+exit: 0

@@ -1,0 +1,8 @@
+﻿command: .venv-event-service\Scripts\python.exe scripts\load_events_into_database.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T12:29:55Z
+input results\event_service\events_real_run.jsonl sha256 dbdc8cca07f5404a64975b0d5136d313260a8e786e21c8e244e1ee87dbb72e01
+lines validated with Event: 400; valid 400; invalid 0
+inserted 400 events in one transaction (committed); events rows before 0, after 400
+event_status_changes: not written (no status has changed)
+exit 0
+end: 2026-12-02T12:29:56Z

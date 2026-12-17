@@ -1,0 +1,63 @@
+﻿command: .venv-event-service\Scripts\python.exe scripts\create_event_tables.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T12:29:48Z
+database: postgresql+psycopg://accident_app:***@localhost:5432/accident_events
+vector extension version 0.8.7
+events: created
+event_status_changes: created
+
+TABLE events
+  columns (name | type | nullable | default):
+    event_id              | text                      | NOT NULL | 
+    type                  | text                      | NOT NULL | 
+    collision_type        | text                      | NOT NULL | 
+    camera_id             | text                      | NOT NULL | 
+    zone                  | text                      | NOT NULL | 
+    accident_time_s       | double precision          | NOT NULL | 
+    time_window_start_s   | double precision          | NULL     | 
+    time_window_end_s     | double precision          | NULL     | 
+    location_x            | double precision          | NOT NULL | 
+    location_y            | double precision          | NOT NULL | 
+    confidence            | double precision          | NOT NULL | 
+    source                | text                      | NOT NULL | 
+    evidence              | jsonb                     | NOT NULL | 
+    rollover              | boolean                   | NULL     | 
+    status                | text                      | NOT NULL | 'unverified'::text
+    created_at            | timestamp with time zone  | NOT NULL | now()
+    updated_at            | timestamp with time zone  | NULL     | 
+  constraints (name | definition):
+    events_pkey                 | PRIMARY KEY (event_id)
+    ck_events_accident_time     | CHECK (((accident_time_s >= (0)::double precision) AND (accident_time_s <> 'NaN'::double precision)))
+    ck_events_collision_type    | CHECK ((collision_type = ANY (ARRAY['head-on'::text, 'rear-end'::text, 't-bone'::text, 'sideswipe'::text, 'single'::text])))
+    ck_events_confidence        | CHECK (((confidence >= (0)::double precision) AND (confidence <= (1)::double precision)))
+    ck_events_location_x        | CHECK (((location_x >= (0)::double precision) AND (location_x <= (1)::double precision)))
+    ck_events_location_y        | CHECK (((location_y >= (0)::double precision) AND (location_y <= (1)::double precision)))
+    ck_events_status            | CHECK ((status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+    ck_events_time_in_window    | CHECK (((time_window_start_s IS NULL) OR ((accident_time_s >= time_window_start_s) AND (accident_time_s <= time_window_end_s))))
+    ck_events_window_order      | CHECK (((time_window_start_s IS NULL) OR (time_window_start_s < time_window_end_s)))
+    ck_events_window_pair       | CHECK (((time_window_start_s IS NULL) = (time_window_end_s IS NULL)))
+  indexes:
+    events_pkey                 | CREATE UNIQUE INDEX events_pkey ON public.events USING btree (event_id)
+    ix_events_camera_id         | CREATE INDEX ix_events_camera_id ON public.events USING btree (camera_id)
+    ix_events_collision_type    | CREATE INDEX ix_events_collision_type ON public.events USING btree (collision_type)
+    ix_events_status            | CREATE INDEX ix_events_status ON public.events USING btree (status)
+    ix_events_zone              | CREATE INDEX ix_events_zone ON public.events USING btree (zone)
+
+TABLE event_status_changes
+  columns (name | type | nullable | default):
+    id                    | integer                   | NOT NULL | nextval('event_status_changes_id_seq'::regclass)
+    event_id              | text                      | NOT NULL | 
+    old_status            | text                      | NOT NULL | 
+    new_status            | text                      | NOT NULL | 
+    changed_by            | text                      | NOT NULL | 
+    changed_at            | timestamp with time zone  | NOT NULL | now()
+    note                  | text                      | NULL     | 
+  constraints (name | definition):
+    event_status_changes_pkey   | PRIMARY KEY (id)
+    fk_status_changes_event     | FOREIGN KEY (event_id) REFERENCES events(event_id)
+    ck_status_changes_new       | CHECK ((new_status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+    ck_status_changes_old       | CHECK ((old_status = ANY (ARRAY['unverified'::text, 'confirmed'::text, 'dismissed'::text])))
+  indexes:
+    event_status_changes_pkey   | CREATE UNIQUE INDEX event_status_changes_pkey ON public.event_status_changes USING btree (id)
+    ix_status_changes_event_id  | CREATE INDEX ix_status_changes_event_id ON public.event_status_changes USING btree (event_id)
+exit 0
+end: 2026-12-02T12:29:49Z

@@ -1,0 +1,12 @@
+﻿server: .venv-event-service\Scripts\python.exe -m uvicorn src.event_service.api:app --host 127.0.0.1 --port 8000 (pid 37260, started 2026-12-02T13:27:23Z)
+command: .venv-event-service\Scripts\python.exe scripts\api_smoke_test.py   (cwd C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system)
+start: 2026-12-02T13:27:23Z
+server ready after 0.2 s
+GET /health -> 200, 41 bytes
+GET /events?zone=zone_B&limit=3 -> 200, 1701 bytes
+GET /events/evt_000001 -> 200, 551 bytes
+GET /zones/zone_B/summary -> 200, 174 bytes
+saved C:\Users\ASUS\Documents\Uni\Senior 2\cctv-accident-ITS-system\results\event_service\api_smoke_responses.json
+exit 0
+end: 2026-12-02T13:27:24Z
+server stopped: Stop-Process on launcher pid 37260; checked 2026-12-02T13:27:36Z: launcher 37260 and uvicorn process 22540 no longer running, port 8000 not listening
