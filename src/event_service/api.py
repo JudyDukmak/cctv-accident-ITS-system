@@ -17,6 +17,9 @@ Endpoints
   GET   /procedures/search?q=...&k=5     Week 12 P9: hybrid search of the TIM procedure library (procedures.py:
                                          full-text top 20 + vector top 20 -> RRF k=60 -> reranker -> top k, k 1..20);
                                          -> {"query", "k", "results": [ProcedureHit, ...]}; 503 if the table is missing
+                                         arms v1 Arm 3: &mode=hybrid (default, the search above) or
+                                         &mode=fts (the full-text search alone, top k; same response shape)
+                                         v1.12 Arm 3b: &mode=fts_or (keyword search, lexemes joined with OR)
   GET   /procedures/chunks/{chunk_id}    one procedure chunk (chunk_id URL-encoded: '#' -> %23); 404 if missing
 
 Every event in a response is built by row_to_event (the Week 1 Event schema); other responses are Pydantic models.
@@ -249,9 +252,9 @@ def _procedures_table_exists(s: Session) -> None:
 
 @app.get("/procedures/search", response_model=ProcedureSearch)
 def procedures_search(q: str = Query(..., min_length=1, max_length=500), k: int = Query(5, ge=1, le=20),
-                      s: Session = Depends(get_session)):
+                      mode: Literal["hybrid", "fts", "fts_or"] = Query("hybrid"), s: Session = Depends(get_session)):
     _procedures_table_exists(s)
-    return ProcedureSearch(query=q, k=k, results=search_procedures(s.connection(), q, k=k))
+    return ProcedureSearch(query=q, k=k, results=search_procedures(s.connection(), q, k=k, mode=mode))
 
 
 @app.get("/procedures/chunks/{chunk_id}", response_model=ProcedureChunk)

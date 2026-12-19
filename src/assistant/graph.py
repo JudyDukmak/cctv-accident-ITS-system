@@ -84,6 +84,27 @@ every H flag off the graph is the v1.9 graph; the runner turns them on for its v
   H2 prompt limits: the runner uses prompts/assistant_system_v1_10.txt (= v1_9 + two lines) when H2 is on.
   H3 loop diagnostics (measurement only): every model, plan and report record with done_reason "length" gets
      "loop" = report.loop_diagnosis(content).
+v1.11 (results/assistant/dev_run_v1_11_report.md): build_graph(call_options=...). None (the default) keeps every call
+exactly as before (no options argument). A dict is sent as the Ollama options of every plan, model and report call,
+report attempt 2 included (langchain-ollama replaces the model's whole options dict with it, so it must hold num_ctx
+and num_predict too); those records carry "options_sent". Not combined with G3 or H1 (they set report options).
+Arms v1 (retrieval ablation, results/assistant/arms_rule_v1.txt): build_graph(retrieval=...). True (the default) is
+the graph above. False is Arm 1: the search_procedures tool is not bound or run, the report calls get
+REPORT_INSTRUCTION_NO_RETRIEVAL (REPORT_INSTRUCTION with only its retrieval sentences replaced by NO_RETRIEVAL_SENTENCE
+and the step template of report.SCHEMA_HINT_NO_RETRIEVAL), the validator is report.assemble(retrieval=False) (rules
+5, 7 and 8 off; steps may have empty chunk_ids and quote), no code search is made, and validate records carry
+"retrieval": false. Refused with F4 or G2. The prefetch of named event and zone ids is unchanged.
+Arms v1 Arm 3 (results/assistant/arms_rule_v1_arm3.txt): build_graph(search_mode=...). "hybrid" (the default) is the
+graph above, every call unchanged. "fts": the search_procedures tool (model calls, the F4 code search and any other code
+search, which all run the same tool) sends mode=fts (tools.make_tools(search_mode="fts")): the full-text search alone;
+prompt, report instruction and validator unchanged; search_procedures tool records carry "search_mode": "fts".
+Refused with retrieval=False.
+v1.12 (results/assistant/model_choice_rule_v1_12.txt, thinking_history_check_v1_12.md): build_graph(history_strip=...).
+False (the default) keeps every history copy as before (_history_copy: strip_think of the reply). True (T2): a reply
+WITHOUT </think> (its whole text is thinking: a tool call made from inside the thinking, or a reply cut at num_predict)
+is kept in the history with an empty content (tool calls kept); every model and report record then carries
+"history_tokens_removed" (tokens removed this way from the earlier assistant messages that call was sent) and a record
+whose own reply was emptied carries "history_strip_tokens". T2's options (num_ctx 32768, ...) come from call_options.
 """
 import json
 import time
@@ -94,8 +115,9 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, Tool
 from langgraph.graph import END, START, StateGraph
 
 from .report import (EVENT_ID_RE, F1, F2, F3, F4, F5, FAILURE_MESSAGE, G1, G2, G3, G4, G5, H1, H2, H3,
-                     LENGTH_CUT_PROBLEM, MODEL_KEYS, SCHEMA_HINT, SEARCH_NOT_CALLED, ModelReport, RunEvidence, _items,
-                     _strs, assemble, loop_diagnosis, named_ids, split_think, strip_think)
+                     LENGTH_CUT_PROBLEM, MODEL_KEYS, SCHEMA_HINT, SCHEMA_HINT_NO_RETRIEVAL, SEARCH_NOT_CALLED,
+                     ModelReport, RunEvidence, _items, _strs, assemble, loop_diagnosis, named_ids, split_think,
+                     strip_think)
 from .tools import EventServiceClient, make_tools, search_k
 
 REPO = Path(__file__).resolve().parents[2]
@@ -158,6 +180,31 @@ REPORT_INSTRUCTION = ("Now write the final answer as ONE JSON object with exactl
                       "results; do not write them as separate keys. Do not restate values that are added automatically "
                       "(status, confidence, times, location, zone counts); refer to them only if needed. The system "
                       "stores no clock time or date; only time from the start of the video clip.")
+# Arms v1 (Arm 1, retrieval=False; results/assistant/arms_rule_v1.txt and run_log_arms_rule_v1.txt, I2): the report
+# instruction with only its retrieval instructions replaced by the rule's sentence (the same sentence as in
+# prompts/assistant_system_v1_8_arm1.txt); every other sentence is REPORT_INSTRUCTION's.
+NO_RETRIEVAL_SENTENCE = ("No procedure library is available. You may write procedure steps from general knowledge; "
+                         "leave chunk_ids and quote empty.")
+
+
+def _no_retrieval_instruction(text: str) -> str:
+    reps = [(SCHEMA_HINT, SCHEMA_HINT_NO_RETRIEVAL),
+            ("use only event_ids and chunk_ids that the tools returned above.",
+             "use only event_ids that the tools returned above."),
+            ("Every fact lists the event_ids it comes from; every procedure sentence lists the chunk_ids it comes "
+             "from.", "Every fact lists the event_ids it comes from."),
+            ("Write procedure steps only from passages returned by search_procedures in this run. If none were "
+             "returned, leave applicable_procedure empty. Every procedure step has a quote: a sentence or span of at "
+             "least 8 words copied word for word from a passage it cites, that supports the step. If no such sentence "
+             "exists in the passage, leave the step out.", NO_RETRIEVAL_SENTENCE)]
+    for old, new in reps:
+        if text.count(old) != 1:
+            raise ValueError(f"REPORT_INSTRUCTION changed; cannot replace {old[:40]!r}")
+        text = text.replace(old, new)
+    return text
+
+
+REPORT_INSTRUCTION_NO_RETRIEVAL = _no_retrieval_instruction(REPORT_INSTRUCTION)
 
 
 class State(TypedDict, total=False):
@@ -221,16 +268,56 @@ def _history_copy(resp: AIMessage) -> AIMessage:
 
 
 def build_graph(llm, client: EventServiceClient, design: str = "B2", count_tokens: Optional[Callable[[str], int]] = None,
-                num_ctx: int = NUM_CTX, num_predict: int = NUM_PREDICT, flags: Optional[dict] = None):
+                num_ctx: int = NUM_CTX, num_predict: int = NUM_PREDICT, flags: Optional[dict] = None,
+                call_options: Optional[dict] = None, retrieval: bool = True,
+                search_mode: str = "hybrid", history_strip: bool = False):
     """llm: a chat model with .bind_tools(tools) and .invoke(messages) (ChatOllama, or a fake one in tests).
     count_tokens: token counter for the reply_parts records (default token_counter, Qwen3-4B).
     v1.8: num_predict (the value sent to the model; used by context_check and cut_at_length); flags: FLAGS updated
-    with the given values."""
+    with the given values.
+    v1.11: call_options: None = every call as before; a dict = the Ollama options of every plan, model and report
+    call (recorded as "options_sent").
+    Arms v1: retrieval=False (Arm 1) = no search_procedures tool, REPORT_INSTRUCTION_NO_RETRIEVAL, the no-retrieval
+    validator (report.assemble(retrieval=False)) and no code search; refused with F4 or G2 (they search).
+    Arms v1 Arm 3: search_mode="fts" = every search_procedures request (model and code) is the full-text search alone.
+    v1.12: history_strip=True = replies without </think> are kept in the history with an empty content (T2)."""
     count = count_tokens or token_counter
     flags = {**FLAGS, **(flags or {})}
-    tools = make_tools(client, design)
+    if call_options is not None and (flags.get(G3) or flags.get(H1)):
+        raise ValueError("call_options cannot be combined with G3 or H1 (they set the report options)")
+    if not retrieval and (flags.get(F4) or flags.get(G2)):
+        raise ValueError("retrieval=False cannot be combined with F4 or G2 (they call search_procedures)")
+    if search_mode != "hybrid" and not retrieval:
+        raise ValueError("search_mode is only used with retrieval (Arm 3); Arm 1 has no search")
+    report_instruction = REPORT_INSTRUCTION if retrieval else REPORT_INSTRUCTION_NO_RETRIEVAL  # arms v1
+    opt_kw = {"options": dict(call_options)} if call_options is not None else {}  # v1.11
+
+    def sent(rec: dict) -> dict:
+        """v1.11: the options sent with this call (only when call_options is given)."""
+        if call_options is not None:
+            rec["options_sent"] = dict(call_options)
+        return rec
+    tools = [t for t in make_tools(client, design, search_mode=search_mode)  # arms v1 Arm 3: the search mode
+             if retrieval or t.name != "search_procedures"]  # arms v1
     tmap = {t.name: t for t in tools}
     llm_tools = llm.bind_tools(tools)
+
+    def keep(resp, rec: dict) -> AIMessage:
+        """The history copy of a reply (_history_copy); v1.12 history_strip: a reply without </think> keeps an empty
+        content and its record gets history_strip_tokens (the tokens removed)."""
+        copy = _history_copy(resp)
+        if history_strip and copy.content and "</think>" not in (resp.content or ""):
+            rec["history_strip_tokens"] = count(copy.content)
+            return AIMessage(content="", tool_calls=copy.tool_calls, id=copy.id)
+        if history_strip:
+            rec["history_strip_tokens"] = 0
+        return copy
+
+    def removed_so_far(s: State) -> dict:
+        """v1.12 history_strip: tokens removed from the earlier assistant messages of this call (none otherwise)."""
+        if not history_strip:
+            return {}
+        return {"history_tokens_removed": sum(t.get("history_strip_tokens", 0) for t in s["trace"])}
 
     def with_loop(rec: dict) -> dict:
         """v1.10 H3 (measurement only): a reply with done_reason "length" gets its loop record."""
@@ -250,6 +337,8 @@ def build_graph(llm, client: EventServiceClient, design: str = "B2", count_token
                "latency_s": time.perf_counter() - t0, "result": out}
         if name == "search_procedures":  # v1.3: the k the model asked for and the k the search used
             rec["k_requested"] = (args or {}).get("k")
+            if search_mode != "hybrid":  # arms v1 Arm 3 (default records unchanged)
+                rec["search_mode"] = search_mode
             try:
                 rec["k_used"] = search_k(rec["k_requested"])
             except (TypeError, ValueError):
@@ -287,7 +376,7 @@ def build_graph(llm, client: EventServiceClient, design: str = "B2", count_token
                 HumanMessage(f"Question: {question}\n\nTool results already fetched for the IDs named in the question: "
                              + (json.dumps(fetched, default=str) if fetched else "none"))]
         t0 = time.perf_counter()
-        resp = llm.invoke(msgs, format=PLAN_SCHEMA)
+        resp = llm.invoke(msgs, format=PLAN_SCHEMA, **opt_kw)
         dt = time.perf_counter() - t0
         plan = {"needs_procedure": None, "query_raw": None, "query": None, "error": None}
         try:
@@ -300,8 +389,8 @@ def build_graph(llm, client: EventServiceClient, design: str = "B2", count_token
             plan["query"] = " ".join(words[:PLAN_MAX_WORDS]) or None
         except ValueError as e:  # json.JSONDecodeError is a ValueError
             plan["error"] = f"{type(e).__name__}: {e}"
-        s["trace"].append(with_loop({"kind": "plan", "latency_s": dt, "content": resp.content, "plan": plan,
-                                     **call_facts(resp, count, num_ctx, num_predict)}))
+        s["trace"].append(sent(with_loop({"kind": "plan", "latency_s": dt, "content": resp.content, "plan": plan,
+                                          **call_facts(resp, count, num_ctx, num_predict)})))
         msgs_out = list(s["messages"])
         if plan["needs_procedure"] and plan["query"]:
             call = {"name": "search_procedures", "args": {"query": plan["query"], "k": CODE_SEARCH_K},
@@ -313,13 +402,16 @@ def build_graph(llm, client: EventServiceClient, design: str = "B2", count_token
 
     def model_node(s: State) -> State:
         t0 = time.perf_counter()
-        resp = llm_tools.invoke(s["messages"])
+        removed = removed_so_far(s)  # v1.12 (empty unless history_strip)
+        resp = llm_tools.invoke(s["messages"], **opt_kw) if opt_kw else llm_tools.invoke(s["messages"])
         dt = time.perf_counter() - t0
         calls = [{"name": c["name"], "args": c["args"], "id": c.get("id")} for c in (resp.tool_calls or [])]
-        s["trace"].append(with_loop({"kind": "model", "round": s["rounds"] + 1, "latency_s": dt,
-                                     "content": resp.content, "tool_calls": calls,
-                                     **call_facts(resp, count, num_ctx, num_predict)}))
-        return {"messages": s["messages"] + [_history_copy(resp)], "rounds": s["rounds"] + 1, "trace": s["trace"]}
+        rec = sent(with_loop({"kind": "model", "round": s["rounds"] + 1, "latency_s": dt,
+                              "content": resp.content, "tool_calls": calls,
+                              **call_facts(resp, count, num_ctx, num_predict), **removed}))
+        copy = keep(resp, rec)
+        s["trace"].append(rec)
+        return {"messages": s["messages"] + [copy], "rounds": s["rounds"] + 1, "trace": s["trace"]}
 
     def tools_node(s: State) -> State:
         last = s["messages"][-1]
@@ -339,7 +431,7 @@ def build_graph(llm, client: EventServiceClient, design: str = "B2", count_token
             elif (flags.get(F4) and not RunEvidence(s["trace"]).search_called
                   and any(_strs(p.get("chunk_ids")) for p in _items(s.get("report") or {}, "applicable_procedure"))):
                 reason = "invalid_chunk_without_search"  # v1.8 F4: steps cite chunk_ids but nothing was searched
-            if reason:
+            if reason and retrieval:  # arms v1: never a code search without retrieval
                 query = s.get("question", "")
                 if reason == "invalid_chunk_without_search" and flags.get(G2) and s.get("plan_query"):
                     query = s["plan_query"]  # v1.9 G2: F4 searches with the plan query when there is one
@@ -355,7 +447,7 @@ def build_graph(llm, client: EventServiceClient, design: str = "B2", count_token
             msgs.append(HumanMessage("Your JSON report was rejected for these reasons:\n- " + "\n- ".join(shown)
                                      + "\nReturn a corrected JSON report, and nothing else. " + RETRY_KEYS_NOTE))
         else:
-            msgs.append(HumanMessage(REPORT_INSTRUCTION))
+            msgs.append(HumanMessage(report_instruction))
         n = s.get("report_attempts", 0) + 1
         kw = {}
         if flags.get(G5):  # v1.9 G5: the report schema as the Ollama format
@@ -365,23 +457,29 @@ def build_graph(llm, client: EventServiceClient, design: str = "B2", count_token
         if flags.get(H1):  # v1.10 H1: presence penalty on every report call (options replace the whole dict)
             base = kw.get("options") or {"num_ctx": num_ctx, "num_predict": num_predict, "temperature": 0, "seed": 0}
             kw["options"] = {**base, "presence_penalty": H1_PRESENCE_PENALTY}
+        kw.update(opt_kw)  # v1.11: call_options on every report attempt (never together with G3 or H1)
+        removed = removed_so_far(s)  # v1.12 (empty unless history_strip)
         t0 = time.perf_counter()
         resp = llm.invoke(msgs, **kw) if kw else llm.invoke(msgs)  # all G flags off: the v1.8 call
         dt = time.perf_counter() - t0
         facts = call_facts(resp, count, num_ctx, num_predict)
-        rec = {"kind": "report", "attempt": n, "latency_s": dt, "content": resp.content, **facts}
+        rec = {"kind": "report", "attempt": n, "latency_s": dt, "content": resp.content, **facts, **removed}
         if kw:
             rec["sampling"] = kw.get("options") or {"temperature": 0, "seed": 0}
             rec["format_schema"] = "format" in kw
-        s["trace"].append(with_loop(rec))
+        rec = sent(with_loop(rec))
+        copy = keep(resp, rec)  # v1.12: the history copy (and history_strip_tokens when history_strip)
+        s["trace"].append(rec)
         t0 = time.perf_counter()
         previous = (s.get("report"), s.get("problems") or []) if n > 1 else None
         rep, problems, ignored, kept, repairs, changes = assemble(resp.content or "", s.get("question", ""),
                                                                   RunEvidence(s["trace"]), previous=previous,
-                                                                  question_id=s.get("question_id"), flags=flags)
+                                                                  question_id=s.get("question_id"), flags=flags,
+                                                                  retrieval=retrieval)
         if facts["cut_at_length"]:  # v1.6: a reply cut at num_predict is never accepted
             problems = [LENGTH_CUT_PROBLEM] + [p for p in problems if p != LENGTH_CUT_PROBLEM]
-        s["trace"].append({"kind": "validate", "attempt": n, "latency_s": time.perf_counter() - t0,
+        s["trace"].append({**({} if retrieval else {"retrieval": False}),  # arms v1: only on Arm 1 records
+                           "kind": "validate", "attempt": n, "latency_s": time.perf_counter() - t0,
                            "problems": problems, "ignored_model_keys": ignored, "kept_from_previous_attempt": kept,
                            "quote_repairs": repairs, "retry_steps_only": changes["retry_steps_only"],
                            "code_filled_event_ids": changes["code_filled_event_ids"],
@@ -389,7 +487,7 @@ def build_graph(llm, client: EventServiceClient, design: str = "B2", count_token
                            "short_whole_unit_quotes": changes["short_whole_unit_quotes"],
                            "quote_selection": changes["quote_selection"],
                            "flags": dict(flags), "cut_at_length": facts["cut_at_length"]})
-        return {"messages": msgs + [_history_copy(resp)], "report_attempts": n, "trace": s["trace"],
+        return {"messages": msgs + [copy], "report_attempts": n, "trace": s["trace"],
                 "report": rep, "problems": problems, "final_valid": rep is not None and not problems,
                 "ignored_keys": ignored}
 

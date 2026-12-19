@@ -100,6 +100,11 @@ v1.10 (results/assistant/dev_run_v1_10_report.md). H flags (absent = off; all H 
   appearance is inside (field: "<section>" or "<section>[].<key>", from the nearest preceding "key": of the reply
   text, which may be cut; None if no key precedes it) and the count per field (fields). end_field is the field the
   reply's last character is inside (where a cut reply stopped), with or without a loop.
+Arms v1 (retrieval ablation, results/assistant/arms_rule_v1.txt): assemble / validate_report / schema_problems take
+retrieval (default True = everything above, unchanged). retrieval=False is the Arm 1 entry (no search_procedures
+tool): steps follow ProcedureStepNoRetrieval (chunk_ids and quote may be empty) and rules 5, 7 and 8 are skipped
+(rule 5 is the rule the arms rule text calls "rule 4"; run_log_arms_rule_v1.txt, I1). SCHEMA_HINT_NO_RETRIEVAL is
+SCHEMA_HINT with a step template without chunk_ids and quote.
 """
 import copy
 import json
@@ -243,6 +248,19 @@ class ZoneEntry(BaseModel):
     by_collision_type: dict[str, int] = Field(default_factory=dict)
 
 
+class ProcedureStepNoRetrieval(BaseModel):
+    """Arms v1 (Arm 1, retrieval=False): a step written without the procedure library; chunk_ids and quote may be
+    empty (results/assistant/arms_rule_v1.txt)."""
+    text: str = Field(min_length=1)
+    chunk_ids: list[str] = Field(default_factory=list)
+    quote: str = ""
+
+
+class ModelReportNoRetrieval(ModelReport):
+    """Arms v1 (Arm 1): ModelReport with ProcedureStepNoRetrieval steps."""
+    applicable_procedure: list[ProcedureStepNoRetrieval] = Field(default_factory=list)
+
+
 class IncidentReport(ModelReport):
     """The full report: model-written sections + code-filled sections."""
     event_status_and_confidence: list[EventEntry] = Field(default_factory=list)
@@ -259,6 +277,10 @@ SCHEMA_HINT = json.dumps({
                                        f"at least {QUOTE_MIN_WORDS} words>"}],
     "interpretation": "short interpretation, clearly separated from the facts",
     "not_available": ["what was asked for but is absent or unknown in the tool results, with the reason"]}, indent=1)
+# Arms v1 (Arm 1, retrieval=False): the same template with a step that has no chunk_ids and no quote
+SCHEMA_HINT_NO_RETRIEVAL = json.dumps({
+    **json.loads(SCHEMA_HINT),
+    "applicable_procedure": [{"text": "one procedure step", "chunk_ids": [], "quote": ""}]}, indent=1)
 
 
 # ---- this run's tool results
@@ -382,9 +404,11 @@ def load_raw(text: str) -> dict:
     return raw
 
 
-def schema_problems(raw: dict) -> list[str]:
+def schema_problems(raw: dict, retrieval: bool = True) -> list[str]:
+    """Arms v1: retrieval=False checks against ModelReportNoRetrieval (steps may have empty chunk_ids and quote)."""
+    model = ModelReport if retrieval else ModelReportNoRetrieval
     try:
-        ModelReport.model_validate({k: raw[k] for k in MODEL_KEYS if k in raw})
+        model.model_validate({k: raw[k] for k in MODEL_KEYS if k in raw})
         return []
     except ValidationError as e:
         return ["the JSON does not match the report schema: " + "; ".join(
@@ -719,9 +743,12 @@ def _mentions(text: str, phrase: str) -> bool:
 
 
 def validate_report(raw: dict, question: str, ev: RunEvidence, flags: Optional[dict] = None,
-                    notes: Optional[dict] = None) -> list[str]:
+                    notes: Optional[dict] = None, retrieval: bool = True) -> list[str]:
     """Rules 1-9 (rule 9 and the F1/F3 parts of rule 7 only with their flags on; flags None = v1.7 validator).
-    notes (optional dict) receives 'short_whole_unit_quotes': the step indexes whose short quote F1 accepted."""
+    notes (optional dict) receives 'short_whole_unit_quotes': the step indexes whose short quote F1 accepted.
+    Arms v1: retrieval=False (Arm 1, no procedure library) skips the rules that need a search or a quote: 5 (no-entity
+    question), 7 (evidence quote) and 8 (step-quote overlap); every other rule is unchanged (rule 1 still rejects a
+    cited chunk_id that no search returned)."""
     flags = flags or {}
     problems = []
     accepted_short = []
@@ -745,7 +772,7 @@ def validate_report(raw: dict, question: str, ev: RunEvidence, flags: Optional[d
                                 f"return in this run: remove this procedure step; no retrieved passage supports it")
 
     # 7 evidence quote: copied word for word from one of the step's cited passages (this run's search results)
-    for i, p in enumerate(steps):
+    for i, p in enumerate(steps if retrieval else []):  # arms v1: off without retrieval
         passages = [t for cid in _strs(p.get("chunk_ids")) for t in ev.chunk_texts.get(cid, [])]
         if not any(cid in ev.chunk_ids for cid in _strs(p.get("chunk_ids"))):
             continue  # rule 1 already says to remove this step
@@ -761,7 +788,7 @@ def validate_report(raw: dict, question: str, ev: RunEvidence, flags: Optional[d
 
     # 8 step-quote overlap: the step's content words come from its quote (reported together with rule 7 problems,
     # so one retry can fix both)
-    for i, p in enumerate(steps):
+    for i, p in enumerate(steps if retrieval else []):  # arms v1: off without retrieval
         if not any(cid in ev.chunk_ids for cid in _strs(p.get("chunk_ids"))) or not _text(p.get("quote")).strip():
             continue
         share = overlap_share(_text(p.get("text")), _text(p.get("quote")))
@@ -807,8 +834,8 @@ def validate_report(raw: dict, question: str, ev: RunEvidence, flags: Optional[d
     if not (facts or steps or not_avail):
         problems.append("the report is empty: observed_facts, applicable_procedure and not_available have no items")
 
-    # 5 a question with no event or zone is answered from the procedure library
-    if not q_events and not q_zones:
+    # 5 a question with no event or zone is answered from the procedure library (arms v1: off without retrieval)
+    if retrieval and not q_events and not q_zones:
         if not ev.search_called:
             problems.append(SEARCH_NOT_CALLED)
         has_step = any(_strs(p.get("chunk_ids")) for p in steps)
@@ -848,7 +875,7 @@ def _problem_keys(problems: list[str]) -> set[str]:
 
 
 def assemble(text: str, question: str, ev: RunEvidence, previous: Optional[tuple[Optional[dict], list[str]]] = None,
-             question_id: Optional[str] = None, flags: Optional[dict] = None
+             question_id: Optional[str] = None, flags: Optional[dict] = None, retrieval: bool = True
              ) -> tuple[Optional[dict], list[str], list[str], list[str], list[dict], dict]:
     """Parse the model's reply, add the code-filled sections, fill event_ids (v1.5), repair quotes (v1.4), validate.
     previous: (the previous attempt's report, its problems) for a retry. A model-written key that this reply leaves
@@ -862,7 +889,9 @@ def assemble(text: str, question: str, ev: RunEvidence, previous: Optional[tuple
     validation uses the flags. changes also has "chunk_reattribution" (F2 records) and "short_whole_unit_quotes" (the
     step indexes whose short quote F1 accepted).
     The report is returned even when it has problems (the graph decides what to do with it); it is None only when no
-    JSON object could be read."""
+    JSON object could be read.
+    Arms v1: retrieval=False (Arm 1) uses the no-retrieval schema (ModelReportNoRetrieval) and validator
+    (validate_report(retrieval=False)); the default True is unchanged."""
     changes = {"retry_steps_only": False, "code_filled_event_ids": [], "chunk_reattribution": [],
                "short_whole_unit_quotes": [], "quote_selection": []}
     steps = retry_steps(text) if previous is not None else None
@@ -888,9 +917,9 @@ def assemble(text: str, question: str, ev: RunEvidence, previous: Optional[tuple
     changes["quote_selection"] = select_quotes(raw, ev, flags, question_id)  # v1.9 G1 (off: [])
     repairs = repair_quotes(raw, ev, question_id)
     notes = {}
-    problems = schema_problems(raw) + validate_report(raw, question, ev, flags, notes)
+    problems = schema_problems(raw, retrieval) + validate_report(raw, question, ev, flags, notes, retrieval)
     changes["short_whole_unit_quotes"] = notes.get("short_whole_unit_quotes", [])
     model = {k: raw[k] for k in MODEL_KEYS if k in raw}
-    if not schema_problems(raw):
-        model = ModelReport.model_validate(model).model_dump()
+    if not schema_problems(raw, retrieval):
+        model = (ModelReport if retrieval else ModelReportNoRetrieval).model_validate(model).model_dump()
     return {**model, **code_sections(ev)}, problems, ignored, kept, repairs, changes

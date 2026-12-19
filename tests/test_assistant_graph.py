@@ -1871,7 +1871,13 @@ def test_v18_rule9_through_the_graph_retry_fixes_the_wording():
 def test_v18_runner_models_dict():
     # v1.9: each entry also has version, prompt and flags; "instruct" and "thinking" keep v1.8 (G off, v1_8 prompt)
     # v1.10: four more entries (instruct_v110_A1-A4, test_v110_runner_entries); these three are unchanged
-    assert set(S.MODELS) == {"instruct", "thinking", "instruct_v19"} | {f"instruct_v110_A{i}" for i in range(1, 5)}
+    # v1.11: one more entry (thinking_v1_11_T1, test_v111_t1_entry_...)
+    # arms v1: one more entry (thinking_arm1_noretrieval, test_arms_arm1_entry_...)
+    # arms v1 Arm 3: one more entry (thinking_arm3_fts, test_arms_arm3_entry_...)
+    # v1.12: one more entry (thinking_v1_12_T2, test_v112_t2_entry_...)
+    assert set(S.MODELS) == ({"instruct", "thinking", "instruct_v19"} | {f"instruct_v110_A{i}" for i in range(1, 5)}
+                             | {"thinking_v1_11_T1", "thinking_arm1_noretrieval", "thinking_arm3_fts",
+                                "thinking_v1_12_T2"})
     assert {k: S.MODELS[k] for k in ("instruct", "thinking", "instruct_v19")} == {
         "instruct": {"tag": V17_MODEL, "digest": V17_DIGEST,
                      "options": {"num_ctx": 8192, "num_predict": 2048, "think": False},
@@ -2334,3 +2340,690 @@ def test_v110_h3_records_loops_only_for_length_replies_and_only_with_the_flag():
     strip = lambda o: [{k: v for k, v in t.items() if k not in ("loop", "flags", "latency_s")}  # noqa: E731
                        for t in o["trace"]]
     assert strip(out) == strip(out_off)
+
+
+# ---- v1.11: thinking_v1_11_T1 = THINKING v1.8 + the Qwen3-4B-Thinking-2507 model-card sampling (seed = run number)
+T1_SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0, "presence_penalty": 0, "repeat_penalty": 1}
+THINK_OPTS = {"num_ctx": 8192, "num_predict": 8192}
+V111_SCRIPTS = [
+    [call("search_procedures", {"query": "v"}), "done", json.dumps(GOOD)],                 # valid at once, 2 rounds
+    ["done", json.dumps(INVENTED), json.dumps(GOOD)],                                      # F4 code search, attempt 2
+    [call("search_procedures", {"query": "v"}), "done", json.dumps(NO_INTERP), json.dumps(GOOD)],  # plain retry
+    ["done", reply(CUT_LOOP, 3000, 8192, "length"), json.dumps(GOOD)],                     # length cut, attempt 2
+    ["done", json.dumps(INVENTED), json.dumps(INVENTED)],                                  # invalid after 2 attempts
+]
+_words = lambda t: len(t.split())  # noqa: E731
+
+
+def _load_v110_graph():
+    """The archived v1.10 graph module (results/assistant/archive_assistant_v1_10_code), imported as its own package."""
+    import importlib
+    d = REPO / "results" / "assistant" / "archive_assistant_v1_10_code"
+    spec = importlib.util.spec_from_file_location("assistant_v110_archive", d / "__init__.py",
+                                                  submodule_search_locations=[str(d)])
+    pkg = importlib.util.module_from_spec(spec)
+    sys.modules["assistant_v110_archive"] = pkg
+    spec.loader.exec_module(pkg)
+    return importlib.import_module("assistant_v110_archive.graph")
+
+
+def test_v111_t1_entry_is_the_thinking_entry_plus_the_model_card_sampling():
+    t1, th = S.MODELS["thinking_v1_11_T1"], S.MODELS["thinking"]
+    assert t1 == {**th, "version": "v1.11-T1", "flags": {**V19_G_OFF, **V110_H_OFF}, "sampling": T1_SAMPLING}
+    assert t1["tag"] == "qwen3:4b" and t1["digest"] == V16_DIGEST and t1["prompt"] == "assistant_system_v1_8.txt"
+    assert t1["options"] == {**THINK_OPTS, "think": False} and S.entry_prompt_problem(t1) is None
+    assert "sampling" not in th and all("sampling" not in m for k, m in S.MODELS.items() if k != "thinking_v1_11_T1")
+
+
+@pytest.mark.parametrize("replies", V111_SCRIPTS)
+def test_v111_t1_sends_the_model_card_options_on_every_model_and_report_call(replies):
+    t1 = S.MODELS["thinking_v1_11_T1"]
+    want = {**THINK_OPTS, **T1_SAMPLING, "seed": 1}
+    assert S.entry_call_options(t1, 1) == want
+    llm = FakeLLMKw(list(replies))
+    out = G.run(G.build_graph(llm, FakeClient(), "B2", count_tokens=_words, num_ctx=8192, num_predict=8192,
+                              flags={**G.FLAGS, **t1["flags"]}, call_options=S.entry_call_options(t1, 1)),
+                Q1, system_prompt="SYS")
+    calls = [t for t in out["trace"] if t["kind"] in ("model", "report", "plan")]
+    assert len(llm.kwargs) == len(calls) == len(replies)  # every call, report attempt 2 included
+    assert llm.kwargs == [{"options": want}] * len(replies)
+    assert [t["options_sent"] for t in calls] == [want] * len(calls)
+    assert not any("options_sent" in t for t in out["trace"] if t["kind"] in ("tool", "validate"))
+
+
+def test_v111_t1_options_reach_the_ollama_request_also_through_bind_tools(monkeypatch):
+    import httpx
+    from langchain_ollama import ChatOllama
+    caps = {"capabilities": ["completion", "tools", "thinking"]}
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: type("R", (), {"json": lambda self: caps})())
+    llm = G.make_llm("qwen3:4b", num_ctx=8192, num_predict=8192, think=False)
+    want = S.entry_call_options(S.MODELS["thinking_v1_11_T1"], 2)
+    p = llm._chat_params([HumanMessage("x")], options=want)
+    assert p["options"] == want and p["think"] is False  # the options replace the whole dict; think is separate
+    assert llm._chat_params([HumanMessage("x")])["options"] == {**THINK_OPTS, "temperature": 0, "seed": 0}  # T0
+
+    class Stop(Exception):
+        pass
+    seen, orig = {}, ChatOllama._chat_params
+
+    def spy(self, messages, stop=None, **kw):
+        seen.update(orig(self, messages, stop, **kw))
+        raise Stop
+    monkeypatch.setattr(ChatOllama, "_chat_params", spy)
+    with pytest.raises(Stop):
+        llm.bind_tools(make_tools(FakeClient(), "B2")).invoke([HumanMessage("x")], options=want)
+    assert seen["options"] == want and seen["think"] is False and seen["tools"]
+
+
+@pytest.mark.parametrize("replies", V111_SCRIPTS)
+def test_v111_old_thinking_entry_makes_the_same_calls_as_the_v110_archive(replies):
+    v110 = _load_v110_graph()
+    th = S.MODELS["thinking"]
+    assert [S.entry_call_options(th, k) for k in (1, 2, 3)] == [None, None, None]
+    flags = {**G.FLAGS, **th["flags"]}
+    llm_old, llm_new = FakeLLMKw(list(replies)), FakeLLMKw(list(replies))
+    out_old = v110.run(v110.build_graph(llm_old, FakeClient(), "B2", count_tokens=_words, num_ctx=8192,
+                                        num_predict=8192, flags=dict(flags)), Q1, system_prompt="SYS")
+    out_new = G.run(G.build_graph(llm_new, FakeClient(), "B2", count_tokens=_words, num_ctx=8192, num_predict=8192,
+                                  flags=dict(flags), call_options=S.entry_call_options(th, 1)), Q1, system_prompt="SYS")
+    assert _no_latency(out_new) == _no_latency(out_old)
+    assert llm_new.kwargs == llm_old.kwargs and llm_new.seen == llm_old.seen
+    assert llm_new.kwargs == [{}] * len(replies)  # no options argument: the ChatOllama defaults (temperature 0, seed 0)
+    assert not any("options_sent" in t for t in out_new["trace"])
+
+
+def test_v111_t1_seed_is_the_run_number_and_the_report_shows_the_options(tmp_path):
+    t1 = S.MODELS["thinking_v1_11_T1"]
+    assert [S.entry_call_options(t1, k)["seed"] for k in (1, 2, 3)] == [1, 2, 3]
+    q = {"id": "q2", "kind": "status_fact", "expected_tools": ["get_event"], "expected_args": {},
+         "checks": {"status_entry": "evt_900002"}, "question": "Status of evt_900002?"}
+    llm = FakeLLMKw(["done", json.dumps(BASE)] * 3)
+    graphs = {k: G.build_graph(llm, FakeClient(), "B2", count_tokens=_words, num_ctx=8192, num_predict=8192,
+                               flags={**G.FLAGS, **t1["flags"]}, call_options=S.entry_call_options(t1, k))
+              for k in (1, 2, 3)}
+    out_dir = tmp_path / "runs"
+    out_dir.mkdir()
+    rows = S.run_all([q], lambda question, qid, k: G.run(graphs[k], question, "SYS", question_id=qid), None, out_dir,
+                     repeats=3, pass_repeat=True)
+    assert [r["repeat"] for r in rows] == [1, 2, 3]
+    assert [kw["options"]["seed"] for kw in llm.kwargs] == [1, 1, 2, 2, 3, 3]
+    for k in (1, 2, 3):
+        tr = json.loads((out_dir / f"run{k}" / "q2.json").read_text(encoding="utf-8"))["trace"]
+        sent = [t["options_sent"] for t in tr if t["kind"] in ("model", "report")]
+        assert sent == [{**THINK_OPTS, **T1_SAMPLING, "seed": k}] * 2
+    meta = {"questions_file": "q.json", "run_utc": "now", "inputs_sha256": {"q.json": "0" * 64}, "repeats": 3,
+            "system_prompt_sha256": "1" * 64, "warmup_s": 1.0, "warmup_answer": "OK", "gpu_used_before": "1 MiB",
+            "gpu_used_after": "2 MiB", "ollama_ps": [], "num_ctx": 8192, "num_predict": 8192,
+            "call_options": {str(k): S.entry_call_options(t1, k) for k in (1, 2, 3)}}
+    text = "\n".join(S.report_lines(meta, rows, out_dir))
+    assert "options of every model and report call {'num_ctx': 8192, 'num_predict': 8192, 'temperature': 0.6" in text
+    assert "with seed = run number" in text and "temperature 0, seed 0" not in text
+
+
+def test_v111_call_options_are_refused_with_g3_or_h1():
+    for f in ({G3: True}, {H1: True}):
+        with pytest.raises(ValueError):
+            G.build_graph(FakeLLMKw([]), FakeClient(), "B2", flags=f, call_options={"temperature": 0.6})
+
+
+# ---- arms v1 (results/assistant/arms_rule_v1.txt): Arm 1 = THINKING T0 without retrieval (thinking_arm1_noretrieval)
+from assistant.report import F4, SCHEMA_HINT_NO_RETRIEVAL  # noqa: E402
+
+ARM1_SENT = ("No procedure library is available. You may write procedure steps from general knowledge; leave "
+             "chunk_ids and quote empty.")
+NR_STEP = {"text": "Confirm the incident on the CCTV feed before dispatching responders.", "chunk_ids": [], "quote": ""}
+NR_GOOD = {**GOOD, "applicable_procedure": [NR_STEP]}
+NR_NO_ENTITY = {"observed_facts": [], "applicable_procedure": [NR_STEP], "interpretation": "Verify first.",
+                "not_available": []}
+EV_NO_SEARCH = RunEvidence(trace_of(("get_event", {"event_id": "evt_900001"})))
+ARMS_ARCHIVE_SHA = {"__init__.py": "a7552adae7bbac6b20dfe71a8a0704cd4e12c28dd418ae1020aad6dd850e3557",
+                    "graph.py": "72081c87f6ea689fa913a259f533e10d86bb404d6730a2dde7f342f0f67e1ad4",
+                    "report.py": "013eac7895fc221d68ab1a2125b59bda59939723969b7985653f46d0dc6c8643",
+                    "tools.py": "4e6a60218071f6d9b1c836d0b5858d920fb9e937eb2a1ac33fa25e6c57c44ff9"}
+
+
+def _arm1_graph(llm, client=None):
+    a1 = S.MODELS["thinking_arm1_noretrieval"]
+    return G.build_graph(llm, client or FakeClient(), "B2", count_tokens=_words, num_ctx=8192, num_predict=8192,
+                         flags={**G.FLAGS, **a1["flags"]}, retrieval=a1["retrieval"])
+
+
+def _load_arms_archive_graph():
+    """The archived pre-arms graph module (results/assistant/archive_arms_v1_code), imported as its own package
+    without writing bytecode into the archive."""
+    import importlib
+    d = REPO / "results" / "assistant" / "archive_arms_v1_code"
+    for f, h in ARMS_ARCHIVE_SHA.items():
+        assert hashlib.sha256((d / f).read_bytes()).hexdigest() == h
+    old = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location("assistant_arms_archive", d / "__init__.py",
+                                                      submodule_search_locations=[str(d)])
+        pkg = importlib.util.module_from_spec(spec)
+        sys.modules["assistant_arms_archive"] = pkg
+        spec.loader.exec_module(pkg)
+        return importlib.import_module("assistant_arms_archive.graph")
+    finally:
+        sys.dont_write_bytecode = old
+
+
+def test_arms_arm1_entry_is_the_thinking_entry_without_retrieval():
+    a1, th = S.MODELS["thinking_arm1_noretrieval"], S.MODELS["thinking"]
+    assert a1 == {**th, "version": "arms-v1-arm1", "prompt": "assistant_system_v1_8_arm1.txt",
+                  "flags": {**V19_G_OFF, **V110_H_OFF, F4: False}, "retrieval": False}
+    assert a1["tag"] == "qwen3:4b" and a1["digest"] == V16_DIGEST and a1["options"] == {**THINK_OPTS, "think": False}
+    assert S.entry_call_options(a1, 1) is None  # temperature 0, seed 0 as THINKING (no options argument)
+    assert S.entry_prompt_problem(a1) is None
+    assert S.entry_prompt_problem({**a1, "prompt": "assistant_system_v1_8.txt"})  # negative: the T0 prompt is refused
+    assert all("retrieval" not in m for k, m in S.MODELS.items() if k != "thinking_arm1_noretrieval")
+
+
+def test_arms_arm1_prompt_is_v18_with_only_the_retrieval_instructions_replaced():
+    v18 = (REPO / "prompts" / "assistant_system_v1_8.txt").read_text(encoding="utf-8")
+    arm1 = (REPO / "prompts" / "assistant_system_v1_8_arm1.txt").read_text(encoding="utf-8")
+    want = (v18.replace("- search_procedures(query, k): passages from the traffic incident management procedure "
+                        "library, each with a chunk_id.\n", "")
+               .replace("depends on stored data or on a procedure.", "depends on stored data.")
+               .replace("cites its event_id; every sentence about a procedure cites the chunk_id of the passage it "
+                        "comes from, and says only what that passage says. Do not cite a chunk_id that you did not "
+                        "receive from search_procedures.\n", f"cites its event_id.\n- {ARM1_SENT}\n")
+               .replace("if the tools and the passages do not contain", "if the tools do not contain"))
+    assert arm1 == want and arm1 != v18
+    assert arm1.count(ARM1_SENT) == 1 and "search_procedures" not in arm1 and "passage" not in arm1
+    assert G.NO_RETRIEVAL_SENTENCE == ARM1_SENT
+
+
+def test_arms_arm1_report_instruction_replaces_only_the_retrieval_sentences():
+    ri, nr = G.REPORT_INSTRUCTION, G.REPORT_INSTRUCTION_NO_RETRIEVAL
+    v110 = _load_v110_graph()
+    assert ri == v110.REPORT_INSTRUCTION  # the default report instruction is unchanged
+    assert nr.count(ARM1_SENT) == 1 and SCHEMA_HINT_NO_RETRIEVAL in nr
+    assert "search_procedures" not in nr and "chunk_ids that the tools" not in nr and "word for word" not in nr
+    assert json.loads(SCHEMA_HINT_NO_RETRIEVAL)["applicable_procedure"] == [
+        {"text": "one procedure step", "chunk_ids": [], "quote": ""}]
+    # everything after the replaced sentences is the same text
+    assert nr.split(ARM1_SENT)[1] == ri.split("leave the step out.")[1]
+
+
+@pytest.mark.parametrize("replies, question", [
+    (["done", json.dumps(NR_GOOD)], Q1),                                                   # event question, valid
+    (["done", json.dumps(NR_NO_ENTITY)], NO_ENTITY_Q),                                     # no-entity, rule 5 off
+    (["done", json.dumps({**NR_NO_ENTITY, "interpretation": ""}), json.dumps(NR_NO_ENTITY)], NO_ENTITY_Q),  # retry
+    ([call("search_procedures", {"query": "v"}), "done", json.dumps(NR_GOOD)], Q1),         # unbound search attempt
+    (["done", json.dumps(INVENTED), json.dumps(INVENTED)], Q1),                           # invented chunk: no F4 search
+])
+def test_arms_arm1_has_no_search_tool_and_never_calls_search(replies, question):
+    client, llm = FakeClient(), FakeLLMKw(list(replies))
+    out = G.run(_arm1_graph(llm, client), question, system_prompt="SYS")
+    assert "search_procedures" not in llm.tool_names and len(llm.tool_names) == 3
+    assert not any(p.startswith("/procedures") for p, _ in client.calls)  # no search request ever reaches the API
+    assert not any(t.get("code_search") or t.get("plan_search") for t in out["trace"])
+    assert all(t["result"] == {"error": "unknown tool search_procedures"} for t in out["trace"]
+               if t["kind"] == "tool" and t["name"] == "search_procedures")
+    first_report = [m for m in llm.seen[len(replies) - out["report_attempts"]] if isinstance(m, HumanMessage)][-1]
+    assert first_report.content == G.REPORT_INSTRUCTION_NO_RETRIEVAL
+    assert all(t["retrieval"] is False for t in out["trace"] if t["kind"] == "validate")
+    assert llm.kwargs == [{}] * len(replies)
+    if replies[-1] != json.dumps(INVENTED):
+        assert out["valid"] and out["report"]["applicable_procedure"] == [NR_STEP]
+    else:  # rule 1 still rejects a chunk_id that no search returned
+        assert not out["valid"] and any("cites chunk_id 123456" in p for p in out["problems"])
+
+
+def test_arms_arm1_validator_accepts_empty_chunk_ids_and_quote_and_enforces_every_other_rule():
+    assert assemble(json.dumps(NR_GOOD), Q1, EV_NO_SEARCH, flags=G.FLAGS, retrieval=False)[1] == []
+    bare = {**NR_GOOD, "applicable_procedure": [{"text": NR_STEP["text"]}]}  # keys left out: also accepted
+    rep, probs = assemble(json.dumps(bare), Q1, EV_NO_SEARCH, flags=G.FLAGS, retrieval=False)[:2]
+    assert probs == [] and rep["applicable_procedure"] == [NR_STEP]
+    ev0 = RunEvidence([])
+    assert assemble(json.dumps(NR_NO_ENTITY), NO_ENTITY_Q, ev0, flags=G.FLAGS, retrieval=False)[1] == []
+    # negative: the default validator rejects the same reports (schema, rule 5)
+    assert any("does not match the report schema" in p
+               for p in assemble(json.dumps(NR_GOOD), Q1, EV_NO_SEARCH, flags=G.FLAGS)[1])
+    assert SEARCH_NOT_CALLED_TXT in assemble(json.dumps(NR_NO_ENTITY), NO_ENTITY_Q, ev0, flags=G.FLAGS)[1]
+    # every other rule is still enforced without retrieval
+    bad = {
+        "rule 1 chunk": ({**NR_GOOD, "applicable_procedure": [{**NR_STEP, "chunk_ids": ["DOC-Z#p001#c01"]}]}, Q1,
+                         "cites chunk_id DOC-Z#p001#c01"),
+        "rule 1 event": ({**NR_GOOD, "observed_facts": [{"text": "x", "event_ids": ["evt_900002"]}]}, Q1,
+                         "cites event_id evt_900002"),
+        "rule 2": (NR_GOOD, "Report on evt_900001 and evt_900002.", "evt_900002 is named in the question"),
+        "rule 3": ({**NR_GOOD, "observed_facts": [{"text": "evt_900001 was a rear-end crash.",
+                                                   "event_ids": ["evt_900001"]}]}, Q1, "states collision type"),
+        "rule 4": ({**NR_GOOD, "interpretation": ""}, Q1, "interpretation is empty"),
+        "rule 4 empty": ({"observed_facts": [], "applicable_procedure": [], "interpretation": "x",
+                          "not_available": []}, Q1, "the report is empty"),
+        "rule 6": ({**NR_GOOD, "interpretation": "It happened at 14:05."}, Q1, "clock time or date"),
+        "rule 9": ({**NR_GOOD, "interpretation": "There was no rollover."}, "Did evt_900001 roll over?",
+                   "states whether a rollover happened"),
+        "schema": ({**NR_GOOD, "applicable_procedure": [{"text": "", "chunk_ids": [], "quote": ""}]}, Q1,
+                   "does not match the report schema"),
+    }
+    for name, (r, q, want) in bad.items():
+        probs = assemble(json.dumps(r), q, EV_NO_SEARCH, flags=G.FLAGS, retrieval=False)[1]
+        assert any(want in p for p in probs), (name, probs)
+        assert probs == [p for p in assemble(json.dumps(r), q, EV_NO_SEARCH, flags=G.FLAGS)[1]
+                         if p != SEARCH_NOT_CALLED_TXT and "report schema" not in p] or name == "schema", name
+
+
+SEARCH_NOT_CALLED_TXT = "the question names no event or zone, but search_procedures was not called in this run"
+
+
+def test_arms_arm1_is_refused_with_f4_or_g2():
+    for f in ({F4: True}, {G2: True}):
+        with pytest.raises(ValueError):
+            G.build_graph(FakeLLMKw([]), FakeClient(), "B2", flags=f, retrieval=False)
+
+
+@pytest.mark.parametrize("replies", V111_SCRIPTS)
+@pytest.mark.parametrize("entry", ["thinking", "thinking_v1_11_T1"])
+def test_arms_thinking_and_t1_entries_make_the_same_calls_as_the_arms_archive(entry, replies):
+    old_g = _load_arms_archive_graph()
+    m = S.MODELS[entry]
+    flags = {**G.FLAGS, **m["flags"]}
+    co = S.entry_call_options(m, 1)
+    cl_old, cl_new = FakeClient(), FakeClient()
+    llm_old, llm_new = FakeLLMKw(list(replies)), FakeLLMKw(list(replies))
+    out_old = old_g.run(old_g.build_graph(llm_old, cl_old, "B2", count_tokens=_words, num_ctx=8192, num_predict=8192,
+                                          flags=dict(flags), call_options=co), Q1, system_prompt="SYS")
+    out_new = G.run(G.build_graph(llm_new, cl_new, "B2", count_tokens=_words, num_ctx=8192, num_predict=8192,
+                                  flags=dict(flags), call_options=co), Q1, system_prompt="SYS")
+    assert _no_latency(out_new) == _no_latency(out_old)
+    assert llm_new.kwargs == llm_old.kwargs and llm_new.seen == llm_old.seen and llm_new.tool_names == llm_old.tool_names
+    assert cl_new.calls == cl_old.calls
+    assert not any("retrieval" in t for t in out_new["trace"])
+
+
+def test_arms_questions_are_read_from_the_hash_checked_sources():
+    A = REPO / "results" / "assistant"
+    spec = json.loads((A / "arms_questions_v1.json").read_text(encoding="utf-8"))
+    qs, inputs = S.arms_questions(spec, A)
+    assert [q["id"] for q in qs] == [a["id"] for a in spec["questions"]] and len(qs) == 19
+    assert all("search_procedures" in q["expected_tools"] for q in qs)
+    assert set(inputs) >= {"dev_questions_assistant_v2.json", "scenario_questions_w13_v2.json"}
+    with pytest.raises(SystemExit):  # negative: an id with the wrong kind is refused
+        S.arms_questions({**spec, "questions": [{**spec["questions"][0], "kind": "zone_summary"}]}, A)
+
+
+# ---- arms v1 Arm 3 (results/assistant/arms_rule_v1_arm3.txt): thinking_arm3_fts = thinking + search_mode "fts"
+ARM3_ARCHIVE_SHA = {"__init__.py": "a7552adae7bbac6b20dfe71a8a0704cd4e12c28dd418ae1020aad6dd850e3557",
+                    "graph.py": "f1a6c1ba58432d2e26464c593cf01b65cc08d1883270d728ccc0fc0156673f52",
+                    "report.py": "714f78644ca346158e34a3636fadbef25784778b59f99dd382fb8987ff5a3807",
+                    "tools.py": "4e6a60218071f6d9b1c836d0b5858d920fb9e937eb2a1ac33fa25e6c57c44ff9"}
+ARM3_SCRIPTS = [
+    [call("search_procedures", {"query": "v"}), "done", json.dumps(GOOD)],                 # model search
+    ["done", json.dumps(INVENTED), json.dumps(GOOD)],                                      # F4 code search
+    [call("search_procedures", {"query": "v", "k": 7}), call("search_procedures", {"query": "w"}, "c2"), "done",
+     json.dumps(INVENTED), json.dumps(GOOD)],                                              # two model searches, retry
+]
+
+
+def _arm3_graph(llm, client, search_mode=None):
+    m = S.MODELS["thinking_arm3_fts"]
+    return G.build_graph(llm, client, "B2", count_tokens=_words, num_ctx=8192, num_predict=8192,
+                         flags={**G.FLAGS, **m["flags"]}, search_mode=search_mode or m["search_mode"])
+
+
+def _load_arm3_archive_graph():
+    """The archived pre-Arm-3 graph module (results/assistant/archive_arms_v1_arm3_code), imported as its own package
+    without writing bytecode into the archive."""
+    import importlib
+    d = REPO / "results" / "assistant" / "archive_arms_v1_arm3_code"
+    for f, h in ARM3_ARCHIVE_SHA.items():
+        assert hashlib.sha256((d / f).read_bytes()).hexdigest() == h
+    old = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location("assistant_arm3_archive", d / "__init__.py",
+                                                      submodule_search_locations=[str(d)])
+        pkg = importlib.util.module_from_spec(spec)
+        sys.modules["assistant_arm3_archive"] = pkg
+        spec.loader.exec_module(pkg)
+        return importlib.import_module("assistant_arm3_archive.graph")
+    finally:
+        sys.dont_write_bytecode = old
+
+
+def test_arms_arm3_entry_is_the_thinking_entry_with_fts_search():
+    a3, th = S.MODELS["thinking_arm3_fts"], S.MODELS["thinking"]
+    assert a3 == {**th, "version": "arms-v1-arm3", "search_mode": "fts"}
+    assert a3["prompt"] == "assistant_system_v1_8.txt" and a3["flags"] == th["flags"] and "retrieval" not in a3
+    assert S.entry_call_options(a3, 1) is None and S.entry_prompt_problem(a3) is None
+    assert all("search_mode" not in m for k, m in S.MODELS.items() if k != "thinking_arm3_fts")
+
+
+@pytest.mark.parametrize("replies", ARM3_SCRIPTS)
+def test_arms_arm3_sends_mode_fts_on_every_search_model_and_f4(replies):
+    cl3, cl0 = FakeClient(), FakeClient()
+    llm3, llm0 = FakeLLMKw(list(replies)), FakeLLMKw(list(replies))
+    out3 = G.run(_arm3_graph(llm3, cl3), Q1, system_prompt="SYS")
+    out0 = G.run(_arm3_graph(llm0, cl0, search_mode="hybrid"), Q1, system_prompt="SYS")  # the thinking graph
+    searches = [(p, q) for p, q in cl3.calls if p == "/procedures/search"]
+    assert searches and all(q.get("mode") == "fts" for _, q in searches)
+    assert all("mode" not in q for p, q in cl0.calls)  # negative: the default sends no mode
+    recs = [t for t in out3["trace"] if t["kind"] == "tool" and t["name"] == "search_procedures"]
+    assert len(recs) == len(searches) and all(t["search_mode"] == "fts" for t in recs)
+    if replies[0] == "done":  # the F4 code search also sends mode=fts
+        assert [t.get("code_search_reason") for t in recs] == ["invalid_chunk_without_search"]
+    # everything else is the thinking graph: same calls without the mode parameter, same trace without search_mode
+    assert [(p, {k: v for k, v in q.items() if k != "mode"}) for p, q in cl3.calls] == cl0.calls
+    strip = lambda o: _no_latency([{k: v for k, v in t.items() if k != "search_mode"} for t in o["trace"]])  # noqa
+    assert strip(out3) == strip(out0) and out3["report"] == out0["report"] and out3["valid"] == out0["valid"]
+    assert llm3.seen == llm0.seen and llm3.kwargs == llm0.kwargs and llm3.tool_names == llm0.tool_names
+
+
+def test_arms_arm3_mode_checks():
+    with pytest.raises(ValueError):
+        make_tools(FakeClient(), "B2", search_mode="vector")  # vector / hybrid_norerank are not tool modes
+    with pytest.raises(ValueError):
+        G.build_graph(FakeLLMKw([]), FakeClient(), "B2", flags={F4: False}, retrieval=False, search_mode="fts")
+    with pytest.raises(ValueError):
+        G.build_graph(FakeLLMKw([]), FakeClient(), "B2", search_mode="bm25")
+
+
+@pytest.mark.parametrize("replies", V111_SCRIPTS)
+@pytest.mark.parametrize("entry", ["thinking", "thinking_v1_11_T1", "thinking_arm1_noretrieval"])
+def test_arms_arm3_older_entries_make_the_same_calls_as_the_arm3_archive(entry, replies):
+    old_g = _load_arm3_archive_graph()
+    m = S.MODELS[entry]
+    flags = {**G.FLAGS, **m["flags"]}
+    kw = dict(count_tokens=_words, num_ctx=8192, num_predict=8192, call_options=S.entry_call_options(m, 1),
+              **({} if m.get("retrieval", True) else {"retrieval": False}))
+    if not m.get("retrieval", True):  # Arm 1 rejects GOOD (its chunk was never searched): one more reply to retry
+        replies = list(replies) + [json.dumps(NR_GOOD)]
+    cl_old, cl_new = FakeClient(), FakeClient()
+    llm_old, llm_new = FakeLLMKw(list(replies)), FakeLLMKw(list(replies))
+    out_old = old_g.run(old_g.build_graph(llm_old, cl_old, "B2", flags=dict(flags), **kw), Q1, system_prompt="SYS")
+    out_new = G.run(G.build_graph(llm_new, cl_new, "B2", flags=dict(flags), **kw), Q1, system_prompt="SYS")
+    assert _no_latency(out_new) == _no_latency(out_old)
+    assert llm_new.kwargs == llm_old.kwargs and llm_new.seen == llm_old.seen and llm_new.tool_names == llm_old.tool_names
+    assert cl_new.calls == cl_old.calls and all("mode" not in q for _, q in cl_new.calls)
+    assert not any("search_mode" in t for t in out_new["trace"])
+
+
+# ---- v1.12 (results/assistant/model_choice_rule_v1_12.txt, arms_rule_v1_arm1b.txt, arms_rule_v1_arm3b.txt):
+# thinking_v1_12_T2 (num_ctx 32768, options on every call, history_strip) and the arms v1b entries on --base t0|t2
+V112_ARCHIVE = REPO / "results" / "assistant" / "archive_v1_12_code"
+V112_ARCHIVE_SHA = {"__init__.py": "a7552adae7bbac6b20dfe71a8a0704cd4e12c28dd418ae1020aad6dd850e3557",
+                    "graph.py": "2d876329c8611ebf4d408c3de78a029c2e2893b41fb6698a1a51d2d48e8df4fb",
+                    "report.py": "714f78644ca346158e34a3636fadbef25784778b59f99dd382fb8987ff5a3807",
+                    "tools.py": "920014e822aa153071cedf53520b03ad9b1532a5f0fac8a401bc6b8af031f237",
+                    "run_assistant_dev.py": "c122b2a9e72c794fed8fc73a623d25f7ac102e9de7fb21b670fc653dff975e4d"}
+T2_OPTS = {"num_ctx": 32768, "num_predict": 8192, "temperature": 0, "seed": 0}
+ARM1B_LINE = ("- Not available: if the tools do not contain an event fact (for example weather, injuries, vehicle makes, "
+              "names, or anything outside the stored fields), say that it is not available.")
+OPEN_THINK = "I should look up the event and then search the procedures before I answer"  # no </think>: all thinking
+
+
+def _v112_archive_check():
+    for f, h in V112_ARCHIVE_SHA.items():
+        assert hashlib.sha256((V112_ARCHIVE / f).read_bytes()).hexdigest() == h, f
+
+
+def _load_v112_archive_graph():
+    """The archived pre-v1.12 graph module (results/assistant/archive_v1_12_code), imported as its own package
+    without writing bytecode into the archive."""
+    import importlib
+    _v112_archive_check()
+    old = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location("assistant_v112_archive", V112_ARCHIVE / "__init__.py",
+                                                      submodule_search_locations=[str(V112_ARCHIVE)])
+        pkg = importlib.util.module_from_spec(spec)
+        sys.modules["assistant_v112_archive"] = pkg
+        spec.loader.exec_module(pkg)
+        return importlib.import_module("assistant_v112_archive.graph")
+    finally:
+        sys.dont_write_bytecode = old
+
+
+def _load_v112_archive_runner():
+    """The archived pre-v1.12 runner (its graph import resolves to the current src/assistant package)."""
+    _v112_archive_check()
+    old = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location("run_assistant_dev_v112_archive",
+                                                      V112_ARCHIVE / "run_assistant_dev.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.dont_write_bytecode = old
+
+
+def _entry_graph_kw(m):
+    """The build_graph keyword arguments the runner uses for entry m (one graph, run 1)."""
+    o = m["options"]
+    return dict(count_tokens=_words, num_ctx=o["num_ctx"], num_predict=o["num_predict"],
+                flags={**G.FLAGS, **m["flags"]}, call_options=S.entry_call_options(m, 1),
+                **({} if m.get("retrieval", True) else {"retrieval": False}),
+                **({"search_mode": m["search_mode"]} if m.get("search_mode", "hybrid") != "hybrid" else {}),
+                **({"history_strip": True} if m.get("history_strip") else {}))
+
+
+def test_v112_t2_entry_is_the_thinking_entry_with_32768_greedy_options_and_history_strip():
+    t2, th = S.MODELS["thinking_v1_12_T2"], S.MODELS["thinking"]
+    assert t2 == {**th, "version": "v1.12-T2", "options": {"num_ctx": 32768, "num_predict": 8192, "think": False},
+                  "call_options": T2_OPTS, "history_strip": True}
+    assert t2["tag"] == "qwen3:4b" and t2["digest"] == V16_DIGEST and t2["prompt"] == "assistant_system_v1_8.txt"
+    assert t2["flags"] == th["flags"] == V19_G_OFF and S.entry_prompt_problem(t2) is None
+    assert [S.entry_call_options(t2, k) for k in (1, 2, 3)] == [T2_OPTS] * 3
+    S.entry_call_options(t2, 1)["seed"] = 99  # a copy: the entry is not changed
+    assert t2["call_options"] == T2_OPTS
+    assert all("call_options" not in m and "history_strip" not in m for k, m in S.MODELS.items()
+               if k != "thinking_v1_12_T2")
+
+
+@pytest.mark.parametrize("replies", V111_SCRIPTS)
+def test_v112_t2_sends_its_options_on_every_model_and_report_call(replies):
+    t2 = S.MODELS["thinking_v1_12_T2"]
+    llm = FakeLLMKw(list(replies))
+    out = G.run(G.build_graph(llm, FakeClient(), "B2", **_entry_graph_kw(t2)), Q1, system_prompt="SYS")
+    calls = [t for t in out["trace"] if t["kind"] in ("model", "report", "plan")]
+    assert len(llm.kwargs) == len(calls) == len(replies)  # every call, report attempt 2 included
+    assert llm.kwargs == [{"options": T2_OPTS}] * len(replies)
+    assert [t["options_sent"] for t in calls] == [T2_OPTS] * len(calls)
+    assert all("history_tokens_removed" in t and "history_strip_tokens" in t for t in calls)
+    assert not any("options_sent" in t or "history_tokens_removed" in t for t in out["trace"]
+                   if t["kind"] in ("tool", "validate"))
+
+
+def test_v112_t2_context_check_uses_32768():
+    t2 = S.MODELS["thinking_v1_12_T2"]
+    llm = FakeLLMKw([reply("done", prompt=20000, ev=9000), reply(json.dumps(BASE), prompt=24000, ev=9000)])
+    out = G.run(G.build_graph(llm, FakeClient(), "B2", **_entry_graph_kw(t2)), "Status of evt_900002?",
+                system_prompt="SYS")
+    c = _calls(out)
+    assert [t["prompt_plus_eval"] for t in c] == [29000, 33000]
+    assert [t["over_num_ctx"] for t in c] == [False, True]  # over 32768, not over 8192
+
+
+def _strip_script():
+    """Round 1: a tool call made from inside the thinking (no </think>); round 2: a closed reply; then a valid
+    report on attempt 2 (attempt 1 is cut off without </think>)."""
+    return [reply(OPEN_THINK, prompt=100, ev=15, tool_calls=[SEARCH_CALL]),
+            reply("<think>ok</think>done", prompt=200, ev=5),
+            reply("still thinking about the steps", prompt=300, ev=5),
+            reply("<think>fine</think>" + json.dumps(GOOD), prompt=400, ev=50)]
+
+
+def test_v112_history_strip_empties_replies_without_think_close_and_records_the_tokens():
+    flags = {**G.FLAGS, **S.MODELS["thinking"]["flags"]}
+    kw = dict(count_tokens=_words, num_ctx=32768, num_predict=8192, flags=flags, call_options=T2_OPTS)
+    llm_on, llm_off = FakeLLMKw(_strip_script()), FakeLLMKw(_strip_script())
+    out_on = G.run(G.build_graph(llm_on, FakeClient(), "B2", history_strip=True, **kw), Q1, system_prompt="SYS")
+    out_off = G.run(G.build_graph(llm_off, FakeClient(), "B2", **kw), Q1, system_prompt="SYS")
+    n_open, n_cut = _words(OPEN_THINK), _words("still thinking about the steps")
+    # the history sent with round 2: round 1's reply has an empty content, its tool call kept
+    ai_on = [m for m in llm_on.seen[1] if isinstance(m, AIMessage)]
+    ai_off = [m for m in llm_off.seen[1] if isinstance(m, AIMessage)]
+    assert ai_on[-1].content == "" and ai_on[-1].tool_calls == ai_off[-1].tool_calls and ai_on[-1].tool_calls
+    assert ai_off[-1].content == OPEN_THINK  # negative: without history_strip the thinking stays in the history
+    # a closed reply keeps its answer (strip_think as before)
+    assert [m.content for m in llm_on.seen[2] if isinstance(m, AIMessage)][-1] == "done"
+    # report attempt 2 sees attempt 1 emptied
+    assert [m.content for m in llm_on.seen[3] if isinstance(m, AIMessage)][-1] == ""
+    assert [m.content for m in llm_off.seen[3] if isinstance(m, AIMessage)][-1] == "still thinking about the steps"
+    c = _calls(out_on)
+    assert [t["history_strip_tokens"] for t in c] == [n_open, 0, n_cut, 0]
+    assert [t["history_tokens_removed"] for t in c] == [0, n_open, n_open, n_open + n_cut]
+    assert out_on["valid"] and out_on["report"] == out_off["report"] and out_on["report_attempts"] == 2
+    # the trace is otherwise the same (the replies are scripted)
+    strip = lambda o: _no_latency([{k: v for k, v in t.items() if k not in ("history_strip_tokens",  # noqa: E731
+                                                                            "history_tokens_removed")}
+                                   for t in o["trace"]])
+    assert strip(out_on) == strip(out_off)
+    assert not any("history_strip_tokens" in t or "history_tokens_removed" in t for t in out_off["trace"])
+
+
+@pytest.mark.parametrize("replies", V111_SCRIPTS)
+@pytest.mark.parametrize("entry", sorted(k for k in S.MODELS if k != "thinking_v1_12_T2"))
+def test_v112_existing_entries_make_the_same_calls_as_the_v112_archive(entry, replies):
+    old_g = _load_v112_archive_graph()
+    m = S.MODELS[entry]
+    kw = _entry_graph_kw(m)
+    assert "history_strip" not in kw
+    pad = [json.dumps(GOOD if m.get("retrieval", True) else NR_GOOD)] * 4  # spare replies (retries, G2 plan, G3)
+    replies = list(replies) + pad
+    cl_old, cl_new = FakeClient(), FakeClient()
+    llm_old, llm_new = FakeLLMKw(list(replies)), FakeLLMKw(list(replies))
+    out_old = old_g.run(old_g.build_graph(llm_old, cl_old, "B2", **kw), Q1, system_prompt="SYS")
+    out_new = G.run(G.build_graph(llm_new, cl_new, "B2", **kw), Q1, system_prompt="SYS")
+    assert _no_latency(out_new) == _no_latency(out_old)
+    assert llm_new.kwargs == llm_old.kwargs and llm_new.seen == llm_old.seen and llm_new.tool_names == llm_old.tool_names
+    assert cl_new.calls == cl_old.calls
+    assert not any("history_strip_tokens" in t or "history_tokens_removed" in t for t in out_new["trace"])
+
+
+def test_v112_runner_entries_and_options_of_existing_entries_are_unchanged():
+    old = _load_v112_archive_runner()
+    assert set(S.MODELS) == set(old.MODELS) | {"thinking_v1_12_T2"}
+    for k, m in old.MODELS.items():
+        assert S.MODELS[k] == m, k
+        assert [S.entry_call_options(m, r) for r in (1, 2, 3)] == [old.entry_call_options(m, r) for r in (1, 2, 3)]
+        assert S.entry_prompt_problem(m) == old.entry_prompt_problem(m)
+    assert S.ARMS_SOURCES == old.ARMS_SOURCES
+
+
+def test_v112_report_header_shows_the_fixed_t2_options(tmp_path):
+    t2 = S.MODELS["thinking_v1_12_T2"]
+    q = {"id": "q2", "kind": "status_fact", "expected_tools": ["get_event"], "expected_args": {},
+         "checks": {"status_entry": "evt_900002"}, "question": "Status of evt_900002?"}
+    graph = G.build_graph(FakeLLMKw(["done", json.dumps(BASE)] * 3), FakeClient(), "B2", **_entry_graph_kw(t2))
+    out_dir = tmp_path / "runs"
+    out_dir.mkdir()
+    rows = S.run_all([q], lambda question, qid: G.run(graph, question, "SYS", question_id=qid), None, out_dir,
+                     repeats=3)
+    meta = {"questions_file": "q.json", "run_utc": "now", "inputs_sha256": {"q.json": "0" * 64}, "repeats": 3,
+            "system_prompt_sha256": "1" * 64, "warmup_s": 1.0, "warmup_answer": "OK", "gpu_used_before": "1 MiB",
+            "gpu_used_after": "2 MiB", "ollama_ps": [], "num_ctx": 32768, "num_predict": 8192,
+            "call_options": {str(k): S.entry_call_options(t2, k) for k in (1, 2, 3)}}
+    text = "\n".join(S.report_lines(meta, rows, out_dir))
+    assert ("options of every model and report call {'num_ctx': 32768, 'num_predict': 8192, 'temperature': 0, "
+            "'seed': 0}, thinking off, num_ctx 32768") in text
+    assert "seed = run number" not in text
+
+
+def test_v112_arms_b_entries_on_each_base():
+    th, t2 = S.MODELS["thinking"], S.MODELS["thinking_v1_12_T2"]
+    assert S.BASES == {"t0": "thinking", "t2": "thinking_v1_12_T2"}
+    assert set(S.ARMS_B) == {"thinking_arm1b_noretrieval", "thinking_arm3b_fts_or"}
+    assert not set(S.ARMS_B) & set(S.MODELS)
+    a1 = S.MODELS["thinking_arm1_noretrieval"]
+    for base, b in (("t0", th), ("t2", t2)):
+        e1 = S.arm_entry("thinking_arm1b_noretrieval", base)
+        assert e1 == {**b, "version": "arms-v1-arm1b", "prompt": "assistant_system_v1_8_arm1b.txt",
+                      "flags": a1["flags"], "retrieval": False, "base": base, "base_entry": S.BASES[base]}
+        e3 = S.arm_entry("thinking_arm3b_fts_or", base)
+        assert e3 == {**b, "version": "arms-v1-arm3b", "search_mode": "fts_or", "base": base,
+                      "base_entry": S.BASES[base]}
+        for e in (e1, e3):
+            assert S.entry_prompt_problem(e) is None
+            assert S.entry_call_options(e, 1) == (None if base == "t0" else T2_OPTS)
+            assert e["options"]["num_ctx"] == (8192 if base == "t0" else 32768)
+            assert e.get("history_strip", False) is (base == "t2")
+        assert S.entry_prompt_problem({**e1, "prompt": "assistant_system_v1_8_arm1.txt"})  # negative: Arm 1's prompt
+    # t0 Arm 1b = Arm 1 except version and prompt; t0 Arm 3b = Arm 3 except version and search mode
+    e1 = S.arm_entry("thinking_arm1b_noretrieval", "t0")
+    assert {k: v for k, v in e1.items() if k not in ("version", "prompt", "base", "base_entry")} == {
+        k: v for k, v in a1.items() if k not in ("version", "prompt")}
+    assert S.entry_prompt_problem({**a1}) is None  # Arm 1 keeps its own prompt
+
+
+def test_v112_arm1b_prompt_is_arm1_with_only_the_not_available_line_replaced():
+    arm1 = (REPO / "prompts" / "assistant_system_v1_8_arm1.txt").read_bytes()
+    arm1b = (REPO / "prompts" / "assistant_system_v1_8_arm1b.txt").read_bytes()
+    l1, l1b = arm1.split(b"\n"), arm1b.split(b"\n")
+    assert len(l1) == len(l1b) and b"\r" not in arm1b and b"\r" not in arm1
+    diff = [i for i, (x, y) in enumerate(zip(l1, l1b)) if x != y]
+    assert diff == [15]  # line 16 only
+    assert l1[15].decode("utf-8").endswith(" Do not fill gaps with general knowledge.")
+    assert l1b[15].decode("utf-8") == ARM1B_LINE
+    assert ARM1_SENT in arm1b.decode("utf-8")  # the no-library sentence (I2 instruction) is kept
+
+
+@pytest.mark.parametrize("base", ["t0", "t2"])
+@pytest.mark.parametrize("replies, question", [
+    (["done", json.dumps(NR_GOOD)], Q1),
+    ([call("search_procedures", {"query": "v"}), "done", json.dumps(NR_GOOD)], Q1),         # unbound search attempt
+    (["done", json.dumps(INVENTED), json.dumps(INVENTED)], Q1),                           # invented chunk: no F4 search
+])
+def test_v112_arm1b_makes_no_search_on_either_base(base, replies, question):
+    e = S.arm_entry("thinking_arm1b_noretrieval", base)
+    client, llm = FakeClient(), FakeLLMKw(list(replies))
+    out = G.run(G.build_graph(llm, client, "B2", **_entry_graph_kw(e)), question, system_prompt="SYS")
+    assert "search_procedures" not in llm.tool_names and len(llm.tool_names) == 3
+    assert not any(p.startswith("/procedures") for p, _ in client.calls)
+    assert not any(t.get("code_search") for t in out["trace"])
+    first_report = [m for m in llm.seen[len(replies) - out["report_attempts"]] if isinstance(m, HumanMessage)][-1]
+    assert first_report.content == G.REPORT_INSTRUCTION_NO_RETRIEVAL  # I2 unchanged
+    assert llm.kwargs == ([{}] if base == "t0" else [{"options": T2_OPTS}]) * len(replies)
+
+
+@pytest.mark.parametrize("base", ["t0", "t2"])
+@pytest.mark.parametrize("replies", ARM3_SCRIPTS)
+def test_v112_arm3b_sends_mode_fts_or_on_every_search(base, replies):
+    e = S.arm_entry("thinking_arm3b_fts_or", base)
+    cl, llm = FakeClient(), FakeLLMKw(list(replies))
+    out = G.run(G.build_graph(llm, cl, "B2", **_entry_graph_kw(e)), Q1, system_prompt="SYS")
+    searches = [q for p, q in cl.calls if p == "/procedures/search"]
+    assert searches and all(q.get("mode") == "fts_or" for q in searches)
+    recs = [t for t in out["trace"] if t["kind"] == "tool" and t["name"] == "search_procedures"]
+    assert len(recs) == len(searches) and all(t["search_mode"] == "fts_or" for t in recs)
+    if replies[0] == "done":  # the F4 code search also sends mode=fts_or
+        assert [t.get("code_search_reason") for t in recs] == ["invalid_chunk_without_search"]
+    # the same run as the base entry's hybrid graph apart from the mode
+    b = S.MODELS[S.BASES[base]]
+    cl0, llm0 = FakeClient(), FakeLLMKw(list(replies))
+    out0 = G.run(G.build_graph(llm0, cl0, "B2", **_entry_graph_kw(b)), Q1, system_prompt="SYS")
+    assert [(p, {k: v for k, v in q.items() if k != "mode"}) for p, q in cl.calls] == cl0.calls
+    assert llm.seen == llm0.seen and llm.kwargs == llm0.kwargs and out["report"] == out0["report"]
+
+
+def test_v112_fts_or_tool_mode_and_checks():
+    cl = FakeClient()
+    tools = {t.name: t for t in make_tools(cl, "B2", search_mode="fts_or")}
+    tools["search_procedures"].invoke({"query": "verify", "k": 5})
+    assert cl.calls[-1][1].get("mode") == "fts_or"
+    with pytest.raises(ValueError):
+        G.build_graph(FakeLLMKw([]), FakeClient(), "B2", flags={F4: False}, retrieval=False, search_mode="fts_or")
+
+
+@pytest.mark.parametrize("argv", [["--model", "thinking_arm1b_noretrieval"], ["--model", "thinking_arm3b_fts_or"],
+                                  ["--model", "thinking", "--base", "t0"],
+                                  ["--model", "thinking_v1_12_T2", "--base", "t2"]])
+def test_v112_runner_base_flag_is_required_for_arms_b_and_refused_otherwise(monkeypatch, argv):
+    monkeypatch.setattr(sys, "argv", ["run_assistant_dev.py", *argv])
+    with pytest.raises(SystemExit) as e:
+        S.main()
+    assert "--base is required" in str(e.value.code)
+
+
+def test_v112_runner_base_choices(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["run_assistant_dev.py", "--model", "thinking_arm3b_fts_or", "--base", "t1"])
+    with pytest.raises(SystemExit) as e:
+        S.main()
+    assert e.value.code == 2  # argparse: invalid choice

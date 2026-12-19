@@ -9,6 +9,13 @@ Search (search_procedures): full-text top 20 (ts_rank_cd with websearch_to_tsque
 with BAAI/bge-reranker-base -> top k (default 5).
 Models: BAAI/bge-small-en-v1.5 (MIT) for embeddings, BAAI/bge-reranker-base (MIT) for reranking; both on CPU, loaded
 once (lazily) from the local Hugging Face cache at the pinned revisions in configs/procedure_models.json.
+Arms v1 Arm 3 (results/assistant/arms_rule_v1_arm3.txt): search_procedures(mode=...). "hybrid" (the default) is the
+search above, unchanged. "fts" is the full-text search alone: the same SQL as its full-text part (websearch_to_tsquery
+('english', q), ORDER BY ts_rank_cd DESC, chunk_id) with LIMIT k, and the same result fields; no embedding, no RRF, no
+reranker. In fts mode score = ts_rank_cd, rrf_score = 0.0 (no fusion), fts_rank = the rank, vec_rank = None.
+v1.12 Arm 3b (results/assistant/arms_rule_v1_arm3b.txt): mode="fts_or" = keyword search in OR mode: the lexemes of
+plainto_tsquery('english', q) joined with | (replace(plainto_tsquery(...)::text, ' & ', ' | ')::tsquery), ranked by
+ts_rank_cd DESC, chunk_id, top k; the same fields as fts. No embedding, no RRF, no reranker.
 """
 import json
 import os
@@ -25,6 +32,7 @@ REPO = Path(__file__).resolve().parents[2]
 MODELS_CONFIG = REPO / "configs" / "procedure_models.json"
 EMBED_DIM = 384
 FTS_K, VEC_K, RRF_K, RERANK_K = 20, 20, 60, 20
+SEARCH_MODES = ("hybrid", "fts", "fts_or")  # arms v1 Arm 3; v1.12 Arm 3b: fts_or
 
 procedures_metadata = MetaData()
 
@@ -76,12 +84,46 @@ def embed_query(q: str):
     return embedder().encode([prefix + q], normalize_embeddings=True, show_progress_bar=False)[0]
 
 
-def search_procedures(conn: Connection, query: str, k: int = 5, rerank: bool = True) -> list[dict[str, Any]]:
+def search_fts(conn: Connection, q: str, k: int) -> list[dict[str, Any]]:
+    """Arms v1 Arm 3: the full-text search alone (read-only), top k in the order of the hybrid search's full-text
+    list; the same fields as search_procedures (score = ts_rank_cd, rrf_score = 0.0, vec_rank = None)."""
+    rows = conn.execute(text(
+        "SELECT chunk_id, doc_id, section_path, page_start, page_end, timeline_stage, text, "
+        "ts_rank_cd(tsv, query) AS rank_cd FROM procedure_chunks, websearch_to_tsquery('english', :q) AS query "
+        "WHERE tsv @@ query ORDER BY ts_rank_cd(tsv, query) DESC, chunk_id LIMIT :n"), {"q": q, "n": k}).all()
+    return [{"chunk_id": r.chunk_id, "doc_id": r.doc_id, "section_path": r.section_path, "page_start": r.page_start,
+             "page_end": r.page_end, "timeline_stage": r.timeline_stage, "score": float(r.rank_cd), "rrf_score": 0.0,
+             "fts_rank": i, "vec_rank": None, "text": r.text} for i, r in enumerate(rows, start=1)]
+
+
+def search_fts_or(conn: Connection, q: str, k: int) -> list[dict[str, Any]]:
+    """v1.12 Arm 3b: keyword search in OR mode (read-only): the lexemes of plainto_tsquery('english', q) joined with
+    |, ranked by ts_rank_cd; top k; the same fields as search_fts."""
+    rows = conn.execute(text(
+        "SELECT chunk_id, doc_id, section_path, page_start, page_end, timeline_stage, text, "
+        "ts_rank_cd(tsv, query) AS rank_cd FROM procedure_chunks, "
+        "(SELECT replace(plainto_tsquery('english', :q)::text, ' & ', ' | ')::tsquery AS query) AS orq "
+        "WHERE tsv @@ query ORDER BY ts_rank_cd(tsv, query) DESC, chunk_id LIMIT :n"), {"q": q, "n": k}).all()
+    return [{"chunk_id": r.chunk_id, "doc_id": r.doc_id, "section_path": r.section_path, "page_start": r.page_start,
+             "page_end": r.page_end, "timeline_stage": r.timeline_stage, "score": float(r.rank_cd), "rrf_score": 0.0,
+             "fts_rank": i, "vec_rank": None, "text": r.text} for i, r in enumerate(rows, start=1)]
+
+
+def search_procedures(conn: Connection, query: str, k: int = 5, rerank: bool = True,
+                      mode: str = "hybrid") -> list[dict[str, Any]]:
     """Hybrid search (read-only). Returns up to k dicts: chunk_id, doc_id, section_path, page_start, page_end,
-    timeline_stage, score (reranker score; the RRF score when rerank=False), rrf_score, fts_rank, vec_rank, text."""
+    timeline_stage, score (reranker score; the RRF score when rerank=False), rrf_score, fts_rank, vec_rank, text.
+    Arms v1 Arm 3: mode="fts" returns search_fts(q, k) instead (the same fields); v1.12: mode="fts_or" returns
+    search_fts_or(q, k)."""
+    if mode not in SEARCH_MODES:
+        raise ValueError(f"mode must be one of {SEARCH_MODES}")
     q = (query or "").strip()
     if not q:
         return []
+    if mode == "fts":  # arms v1 Arm 3
+        return search_fts(conn, q, k)
+    if mode == "fts_or":  # v1.12 Arm 3b
+        return search_fts_or(conn, q, k)
     fts = conn.execute(text(
         "SELECT chunk_id FROM procedure_chunks, websearch_to_tsquery('english', :q) AS query "
         "WHERE tsv @@ query ORDER BY ts_rank_cd(tsv, query) DESC, chunk_id LIMIT :n"), {"q": q, "n": FTS_K}).scalars().all()

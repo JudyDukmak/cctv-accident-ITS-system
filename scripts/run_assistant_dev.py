@@ -72,6 +72,11 @@ v1.10 (results/assistant/dev_run_v1_10_report.md): four INSTRUCT variants for th
   call (graph). "instruct", "thinking" and "instruct_v19" are unchanged (every H flag off). Rows add loops (the H3 loop
   record of every call with one: kind, round/attempt, loop_detected, sentence, count, field, fields, end_field) and
   loop_detected (the number of those calls with a loop); meta adds h1_presence_penalty when H1 is on.
+v1.11 (results/assistant/dev_run_v1_11_report.md): entry thinking_v1_11_T1 = the "thinking" entry (qwen3:4b,
+  assistant_system_v1_8.txt, every G and H flag off, num_ctx 8192, num_predict 8192, think false, 2 report attempts)
+  plus "sampling": the Qwen3-4B-Thinking-2507 model-card values (THINKING_CARD_SAMPLING) sent as the Ollama options of
+  every model and report call, attempt 2 included, with seed = run number (entry_call_options; one graph per run).
+  Entries without "sampling" send exactly what they sent before. meta adds call_options (per run) for such an entry.
 Repeats (v1.1): --repeats N (default 1) runs every question N times. With N > 1 run k goes to <out-dir>/run<k>/ and
   summary.json / report.txt give per question the pass count (e.g. 2/3) for the system and the model score, the
   score of each run, and the totals over all runs.
@@ -80,6 +85,24 @@ Outputs: <out-dir>/[run<k>/]<id>.json (full trace per question), <out-dir>/summa
   _smoke. Refuses to overwrite.
 
   .venv-event-service\\Scripts\\python.exe scripts\\run_assistant_dev.py [--questions F --hashes H] [--only a1,a4] [--repeats N]
+Arms v1 (retrieval ablation, results/assistant/arms_rule_v1.txt): entry thinking_arm1_noretrieval (= thinking with the
+prompt assistant_system_v1_8_arm1.txt, F4 off and "retrieval": False -> graph.build_graph(retrieval=False); no
+/procedures request, not even the warm-up search) and --arms: --questions is an arms file (arms_questions_v1.json:
+id, set, kind; hash file arms_inputs_sha256.txt) and the full questions are read from ARMS_SOURCES, each checked against
+its own hash file. The scorer is unchanged.
+Arms v1 Arm 3 (results/assistant/arms_rule_v1_arm3.txt): entry thinking_arm3_fts (= thinking + "search_mode": "fts" ->
+graph.build_graph(search_mode="fts")): every /procedures/search request of the run (model calls, the F4 code search and
+the warm-up search) sends mode=fts, the full-text search alone. Prompt, flags, report instruction, validator and scorer
+are those of thinking. Other entries build the graph and send the warm-up search exactly as before.
+v1.12 (results/assistant/model_choice_rule_v1_12.txt): entry thinking_v1_12_T2 = thinking with num_ctx 32768 (the client
+and the context check) plus "call_options" {num_ctx 32768, num_predict 8192, temperature 0, seed 0}, sent as the Ollama
+options of every model and report call (one graph; entry_call_options), and "history_strip": True
+(graph.build_graph(history_strip=True): a reply without </think> is kept in the history with an empty content). meta
+adds call_options and history_strip. Arms v1b (arms_rule_v1_arm1b.txt, arms_rule_v1_arm3b.txt): the ARMS_B entries
+thinking_arm1b_noretrieval (Arm 1 with the prompt assistant_system_v1_8_arm1b.txt) and thinking_arm3b_fts_or (every
+search sends mode=fts_or) are built on a base chosen at run time with --base t0|t2 (required for them, refused for the
+other entries): t0 = the thinking entry (num_ctx 8192, no call options), t2 = thinking_v1_12_T2 (arm_entry). meta adds
+base and base_entry. Every other entry makes exactly the calls it made before.
 """
 import argparse
 import hashlib
@@ -96,7 +119,7 @@ import httpx
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from assistant import graph as G  # noqa: E402
-from assistant.report import (G1, G2, G3, G4, G5, H1, H2, H3, OVERLAP_MIN, ROLLOVER_PROBLEM,  # noqa: E402
+from assistant.report import (F4, G1, G2, G3, G4, G5, H1, H2, H3, OVERLAP_MIN, ROLLOVER_PROBLEM,  # noqa: E402
                               RunEvidence, without_returned_ids)
 from assistant.tools import MIN_SEARCH_K, EventServiceClient  # noqa: E402
 
@@ -145,6 +168,77 @@ MODELS = {
     "instruct_v110_A4": {**INSTRUCT_V110, "version": "v1.10-A4", "prompt": "assistant_system_v1_10.txt",
                          "flags": {**V110_BASE, G5: False, G2: False, H1: True, H2: True}},
 }
+# v1.11: the Qwen3-4B-Thinking-2507 model-card sampling (model_choice_rule_v1_11.txt); seed = run number
+THINKING_CARD_SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0, "presence_penalty": 0,
+                          "repeat_penalty": 1}
+MODELS["thinking_v1_11_T1"] = {**MODELS["thinking"], "version": "v1.11-T1",
+                               "flags": {**G_OFF, H1: False, H2: False, H3: False},
+                               "sampling": dict(THINKING_CARD_SAMPLING)}
+# arms v1 (retrieval ablation, results/assistant/arms_rule_v1.txt): Arm 1 = THINKING T0 without the search_procedures
+# tool, the v1_8 prompt with its retrieval instructions replaced, F4 off and the no-retrieval validator (graph
+# build_graph(retrieval=False)); temperature 0, seed 0 as THINKING (no call options)
+MODELS["thinking_arm1_noretrieval"] = {**MODELS["thinking"], "version": "arms-v1-arm1",
+                                       "prompt": "assistant_system_v1_8_arm1.txt",
+                                       "flags": {**G_OFF, H1: False, H2: False, H3: False, F4: False},
+                                       "retrieval": False}
+# arms v1 Arm 3 (results/assistant/arms_rule_v1_arm3.txt): THINKING T0 (the thinking entry unchanged) with every
+# search_procedures request answered by the full-text search alone (graph build_graph(search_mode="fts"))
+MODELS["thinking_arm3_fts"] = {**MODELS["thinking"], "version": "arms-v1-arm3", "search_mode": "fts"}
+# v1.12 T2 (results/assistant/model_choice_rule_v1_12.txt): THINKING with a 32768 context, the options sent on every
+# model and report call (greedy: temperature 0, seed 0) and replies without </think> emptied in the history
+MODELS["thinking_v1_12_T2"] = {**MODELS["thinking"], "version": "v1.12-T2",
+                               "options": {"num_ctx": 32768, "num_predict": 8192, "think": False},
+                               "call_options": {"num_ctx": 32768, "num_predict": 8192, "temperature": 0, "seed": 0},
+                               "history_strip": True}
+# v1.12 arms v1b: the base entry of --base, and the arm entries built on it (arm_entry)
+BASES = {"t0": "thinking", "t2": "thinking_v1_12_T2"}
+ARMS_B = {"thinking_arm1b_noretrieval": {"version": "arms-v1-arm1b", "prompt": "assistant_system_v1_8_arm1b.txt",
+                                         "flags": {H1: False, H2: False, H3: False, F4: False}, "retrieval": False},
+          "thinking_arm3b_fts_or": {"version": "arms-v1-arm3b", "search_mode": "fts_or"}}
+
+
+def arm_entry(name: str, base: str) -> dict:
+    """v1.12: the arms v1b entry `name` on the base entry BASES[base] (its model, options, call options, history
+    rule and flags; the arm's flags over the base's flags)."""
+    b, arm = MODELS[BASES[base]], ARMS_B[name]
+    return {**b, **arm, "flags": {**b["flags"], **arm.get("flags", {})}, "base": base, "base_entry": BASES[base]}
+# arms v1: an arms question file (--arms) lists id, set and kind; the full questions come from these files, each
+# checked against its own hash file
+ARMS_SOURCES = {"dev": ("dev_questions_assistant_v2.json", "dev_v1_4_inputs_sha256.txt"),
+                "scenario_v2": ("scenario_questions_w13_v2.json", "scenario_w13_v2_inputs_sha256.txt")}
+
+
+def arms_questions(spec, folder):
+    """arms v1: the full questions of an arms file (spec: {"sources": {file: sha256}, "questions": [{id, set, kind}]})
+    in its order, from ARMS_SOURCES in folder (each source checked with check_inputs and against the sha256 the arms
+    file lists). Returns (questions, {file: sha256} of every checked input)."""
+    inputs, by_set = {}, {}
+    for s, (qf, hf) in ARMS_SOURCES.items():
+        inputs.update(check_inputs(folder / qf, folder / hf))
+        if spec["sources"].get(qf) != sha(folder / qf):
+            sys.exit(f"ERROR: {qf} differs from the sha256 listed in the arms file")
+        by_set[s] = {q["id"]: q for q in json.loads((folder / qf).read_text(encoding="utf-8"))["questions"]}
+    qs = []
+    for a in spec["questions"]:
+        q = by_set.get(a["set"], {}).get(a["id"])
+        if q is None or q["kind"] != a["kind"]:
+            sys.exit(f"ERROR: arms question {a} not found in {a['set']} with that kind")
+        qs.append(q)
+    if len({q["id"] for q in qs}) != len(qs):
+        sys.exit("ERROR: duplicate question ids in the arms file")
+    return qs, inputs
+
+
+def entry_call_options(entry, run: int):
+    """v1.11: None for an entry without "sampling" (its calls send no options argument, as before); otherwise the
+    Ollama options of every call of run `run`: num_ctx, num_predict, the sampling values and seed = run.
+    v1.12: an entry with "call_options" sends those (the same in every run)."""
+    if entry.get("call_options"):
+        return dict(entry["call_options"])
+    if not entry.get("sampling"):
+        return None
+    o = entry["options"]
+    return {"num_ctx": o["num_ctx"], "num_predict": o["num_predict"], **entry["sampling"], "seed": run}
 
 
 def entry_prompt_problem(entry):
@@ -153,6 +247,10 @@ def entry_prompt_problem(entry):
     f = entry["flags"]
     want = ("assistant_system_v1_10.txt" if f.get(H2) else "assistant_system_v1_9.txt" if f.get(G4)
             else "assistant_system_v1_8.txt")
+    if entry.get("retrieval") is False:  # arms v1: Arm 1 (no G4/H2 prompt change is combined with it)
+        arm1 = ("assistant_system_v1_8_arm1b.txt" if entry.get("version") == "arms-v1-arm1b"  # v1.12 Arm 1b
+                else "assistant_system_v1_8_arm1.txt")
+        want = arm1 if not (f.get(H2) or f.get(G4)) else "(none: Arm 1 with G4 or H2)"
     return None if entry["prompt"] == want else f"prompt {entry['prompt']} does not match the flags (expected {want})"
 DESIGN = "B2"
 API, OLLAMA = "http://localhost:8000", "http://localhost:11434"
@@ -381,10 +479,17 @@ def main():
     ap.add_argument("--out-dir", default="", help="output folder (default dev_runs_v1 or heldout_runs_v1)")
     ap.add_argument("--only", default="", help="smoke test: comma-separated question ids (output folder + _smoke)")
     ap.add_argument("--repeats", type=int, default=1, help="run every question N times (run<k>/ subfolders if N > 1)")
-    ap.add_argument("--model", required=True, choices=sorted(MODELS), help="v1.8: the MODELS entry to run")
+    ap.add_argument("--model", required=True, choices=sorted(MODELS) + sorted(ARMS_B),
+                    help="v1.8: the MODELS entry to run (v1.12: or an ARMS_B entry, with --base)")
+    ap.add_argument("--arms", action="store_true", help="arms v1: --questions is an arms file (id, set, kind); the "
+                                                        "full questions come from ARMS_SOURCES")
+    ap.add_argument("--base", choices=sorted(BASES), default=None,
+                    help="v1.12: the base of an ARMS_B entry (t0 = thinking, t2 = thinking_v1_12_T2)")
     args = ap.parse_args()
     mk = args.model
-    M = MODELS[mk]
+    if (mk in ARMS_B) != (args.base is not None):
+        sys.exit(f"ERROR: --base is required for {sorted(ARMS_B)} and not used with other entries")
+    M = arm_entry(mk, args.base) if mk in ARMS_B else MODELS[mk]
     opts = M["options"]
     if entry_prompt_problem(M):  # v1.10
         sys.exit(f"ERROR: {mk}: {entry_prompt_problem(M)}")
@@ -400,6 +505,10 @@ def main():
         sys.exit(f"ERROR: {out_dir} exists; refusing to overwrite")
     inputs = check_inputs(qfile, hfile)
     spec = json.loads(qfile.read_text(encoding="utf-8"))
+    if args.arms:  # arms v1: the full questions from the source files (each hash-checked)
+        arms_qs, src_inputs = arms_questions(spec, qfile.parent)
+        inputs.update(src_inputs)
+        spec = {"questions": arms_qs}
     check_questions(spec)
     http = httpx.Client(timeout=120)
     if ollama_digest(http, M["tag"]) != M["digest"]:
@@ -409,8 +518,17 @@ def main():
     llm = G.make_llm(M["tag"], num_ctx=opts["num_ctx"], num_predict=opts["num_predict"], think=opts["think"])
     client = EventServiceClient(API)
     flags = {**G.FLAGS, **M["flags"]}  # v1.9: the entry's G flags over graph.FLAGS
+    retrieval = M.get("retrieval", True)  # arms v1: False only for the Arm 1 entry
+    search_mode = M.get("search_mode", "hybrid")  # arms v1 Arm 3: "fts" only for the Arm 3 entry
     graph = G.build_graph(llm, client, DESIGN, num_ctx=opts["num_ctx"], num_predict=opts["num_predict"],
-                          flags=flags)
+                          flags=flags, **({} if retrieval else {"retrieval": False}),
+                          **({} if search_mode == "hybrid" else {"search_mode": search_mode}),
+                          **({"call_options": entry_call_options(M, 1)} if M.get("call_options") else {}),  # v1.12
+                          **({"history_strip": True} if M.get("history_strip") else {}))
+    # v1.11: an entry with "sampling" gets one graph per run (seed = run number); others keep the one graph
+    run_graphs = {k: G.build_graph(llm, client, DESIGN, num_ctx=opts["num_ctx"], num_predict=opts["num_predict"],
+                                   flags=flags, call_options=entry_call_options(M, k))
+                  for k in range(1, args.repeats + 1)} if M.get("sampling") else None
     prompt_file = REPO / "prompts" / M["prompt"]  # v1.9: per entry (G4: v1_9)
     system_prompt = prompt_file.read_text(encoding="utf-8")
     t0 = time.perf_counter()
@@ -418,10 +536,16 @@ def main():
     warm_s = time.perf_counter() - t0
     gpu_warm = gpu_used()  # v1.8: GPU memory after the model is loaded
     print(f"warm-up {warm_s:.1f} s; GPU used before {gpu0}, after loading {gpu_warm}", flush=True)
-    http.get(f"{API}/procedures/search", params={"q": "warm-up", "k": 1})  # loads the retrieval models (unscored)
+    if retrieval:  # arms v1: Arm 1 makes no /procedures request at all
+        http.get(f"{API}/procedures/search", params={"q": "warm-up", "k": 1,  # loads the retrieval models (unscored)
+                                                     **({} if search_mode == "hybrid" else {"mode": search_mode})})
     out_dir.mkdir(parents=True)
-    rows = run_all(qs, lambda question, qid: G.run(graph, question, system_prompt, question_id=qid), http, out_dir,
-                   args.repeats)
+    if run_graphs:  # v1.11
+        rows = run_all(qs, lambda question, qid, k: G.run(run_graphs[k], question, system_prompt, question_id=qid),
+                       http, out_dir, args.repeats, pass_repeat=True)
+    else:
+        rows = run_all(qs, lambda question, qid: G.run(graph, question, system_prompt, question_id=qid), http, out_dir,
+                       args.repeats)
     gpu_peak = gpu_used()
     ps = http.get(f"{OLLAMA}/api/ps").json()
     meta = {"model_key": mk, "model": M["tag"], "digest": M["digest"], "options": opts, "flags": dict(flags),
@@ -438,21 +562,40 @@ def main():
             "warmup_s": warm_s, "warmup_answer": G.strip_think(warm.content)[:40], "gpu_used_before": gpu0,
             "gpu_used_after": gpu_peak, "ollama_ps": [{k: m.get(k) for k in ("name", "size", "size_vram", "context_length")}
                                                        for m in ps.get("models", [])]}
+    if run_graphs:  # v1.11: the options of every model and report call, per run (the warm-up call sends none)
+        meta.update({"temperature": M["sampling"]["temperature"], "seed": "run number",
+                     "call_options": {str(k): entry_call_options(M, k) for k in run_graphs}})
+    if not retrieval:  # arms v1: Arm 1
+        meta.update({"retrieval": False, "tools": sorted(t.name for t in G.make_tools(client, DESIGN)
+                                                         if t.name != "search_procedures"),
+                     "report_instruction_sha256": hashlib.sha256(
+                         G.REPORT_INSTRUCTION_NO_RETRIEVAL.encode("utf-8")).hexdigest()})
+    if search_mode != "hybrid":  # arms v1 Arm 3
+        meta["search_mode"] = search_mode
+    if M.get("call_options"):  # v1.12: the same options on every model and report call of every run
+        meta["call_options"] = {str(k): entry_call_options(M, k) for k in range(1, args.repeats + 1)}
+    if M.get("history_strip"):
+        meta["history_strip"] = True
+    if mk in ARMS_B:  # v1.12 arms v1b
+        meta.update({"base": M["base"], "base_entry": M["base_entry"]})
+    if args.arms:
+        meta["arms_questions_file"] = qfile.name
     write_outputs(meta, rows, out_dir)
     print(report.read_text(encoding="utf-8"))
 
 
-def run_all(qs, run_one, http, out_dir, repeats=1):
+def run_all(qs, run_one, http, out_dir, repeats=1, pass_repeat=False):
     """Run every question `repeats` times (run 1 = all questions, then run 2, ...), score each run, write one trace
     per question and run (<out_dir>/<id>.json, or <out_dir>/run<k>/<id>.json when repeats > 1). run_one(question,
-    question_id) returns a graph.run() result. Returns one row per question and run, tagged with 'repeat'."""
+    question_id) returns a graph.run() result. Returns one row per question and run, tagged with 'repeat'.
+    v1.11: pass_repeat=True calls run_one(question, question_id, k) with the run number k."""
     rows = []
     for k in range(1, repeats + 1):
         d = out_dir if repeats == 1 else out_dir / f"run{k}"
         d.mkdir(parents=True, exist_ok=(repeats == 1))
         for q in qs:
             print(f"{q['id']}{f' (run {k}/{repeats})' if repeats > 1 else ''}: {q['question']}", flush=True)
-            res = run_one(q["question"], q["id"])
+            res = run_one(q["question"], q["id"], k) if pass_repeat else run_one(q["question"], q["id"])
             sc = score(q, res, http)
             rec = {"id": q["id"], "kind": q["kind"], "question": q["question"], "repeat": k, "score": sc, **res}
             (d / f"{q['id']}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n",
@@ -576,7 +719,12 @@ def report_lines(meta, rows, out_dir):
     L = [f"ASSISTANT RUN ({meta['questions_file']}, scorer v1) - {meta['run_utc']}",
          f"model {meta.get('model')} digest {str(meta.get('digest'))[:12]} ({meta.get('model_key')}, "
          f"{meta.get('version', 'v1.8')}) | design "
-         f"{DESIGN} | temperature 0, seed 0, thinking off, num_ctx {meta.get('num_ctx')}, num_predict "
+         f"{DESIGN} | "
+         + ((f"options of every model and report call {next(iter(meta['call_options'].values()))}"
+             + (" with seed = run number" if all(o.get("seed") == int(k) for k, o in meta["call_options"].items())
+                else ""))
+            if meta.get("call_options") else "temperature 0, seed 0")
+         + f", thinking off, num_ctx {meta.get('num_ctx')}, num_predict "
          f"{meta.get('num_predict')}, max {G.MAX_ROUNDS} tool rounds, "
          f"{meta.get('max_report_attempts', G.MAX_REPORT_ATTEMPTS)} report attempts"
          + (f" (attempts 2-3 sampled: {meta['g3_sampling']})" if meta.get("g3_sampling") else ""),

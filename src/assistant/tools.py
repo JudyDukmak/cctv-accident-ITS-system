@@ -14,6 +14,9 @@ tools); explicit values instead of null in the tool OUTPUT only (the stored data
                                     value is recovered with stored_collision_type (the code-filled report sections and
                                     the database keep the plain type in its own field).
 Design B returns the same fields with the stored nulls and without collision_type_status.
+Arms v1 Arm 3 (results/assistant/arms_rule_v1_arm3.txt): make_tools(search_mode=...). "hybrid" (the default) sends the
+search request exactly as before (no mode parameter); "fts" adds mode=fts to every /procedures/search request (the
+full-text search alone; same result fields). v1.12 Arm 3b: "fts_or" adds mode=fts_or (keyword search in OR mode).
 Numeric fields of an event view (FIELD_MEANINGS, also stated in the get_event / get_events descriptions):
   accident_time_s  seconds from the start of the clip
   time_window      [start, end] in seconds from the start of the clip
@@ -30,6 +33,7 @@ from langchain_core.tools import tool
 ROLLOVER_NULL = "not_predicted (the system does not detect rollovers)"
 DEFAULT_API = "http://localhost:8000"
 MIN_SEARCH_K, DEFAULT_SEARCH_K, MAX_SEARCH_K = 3, 5, 10
+SEARCH_MODES = ("hybrid", "fts", "fts_or")  # arms v1 Arm 3, v1.12 Arm 3b (as event_service.procedures.SEARCH_MODES)
 
 
 FIELD_MEANINGS = ("Units: accident_time_s = seconds from the start of the clip; time_window = [start, end] in seconds "
@@ -94,9 +98,12 @@ class EventServiceClient:
         return r.json(), None
 
 
-def make_tools(client: EventServiceClient, design: str = "B2"):
+def make_tools(client: EventServiceClient, design: str = "B2", search_mode: str = "hybrid"):
     if design not in ("B", "B2"):
         raise ValueError("design must be B or B2")
+    if search_mode not in SEARCH_MODES:
+        raise ValueError(f"search_mode must be one of {SEARCH_MODES}")
+    mode_param = {} if search_mode == "hybrid" else {"mode": search_mode}  # arms v1 Arm 3: default request unchanged
 
     @tool
     def get_events(zone: Optional[str] = None, status: Optional[str] = None, collision_type: Optional[str] = None,
@@ -135,7 +142,7 @@ def make_tools(client: EventServiceClient, design: str = "B2"):
         """Search the traffic incident management procedure library (FHWA, MUTCD and other guidance) and return the
         k most relevant passages (at least 3), each with its chunk_id, doc_id, section and pages. Cite the chunk_id
         of every passage you use."""
-        data, err = client.get("/procedures/search", q=query, k=search_k(k))
+        data, err = client.get("/procedures/search", q=query, k=search_k(k), **mode_param)
         if err:
             return {"error": err}
         return {"query": query, "results": [{kk: r[kk] for kk in ("chunk_id", "doc_id", "section_path",
