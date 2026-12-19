@@ -166,3 +166,7 @@ results/type_motion_v2/*sessions*.jsonl
 results/type_vlm8b/stage[34]*sessions*.jsonl
 results/**/*answers_*.jsonl
 results/**/*smoke*.jsonl
+
+# local only: scratch analysis and the superseded retrieval check script
+/scripts/scratch_thinking_loops.py
+/scripts/run_arms_retrieval_check_v1.py
