@@ -1,0 +1,105 @@
+{
+ "purpose": "Retrieval ablation arms v1: the questions whose expected_tools include search_procedures (selection rule fixed in the task; order as in the source files).",
+ "selection_rule": "expected_tools contains 'search_procedures'",
+ "sources": {
+  "dev_questions_assistant_v2.json": "776ac30c5b3334605c94eeb59b0b73433697c7517806b64b570bfbec3d8a6eb2",
+  "scenario_questions_w13_v2.json": "82479efd8d52a27f58c41c8384fc27ff3fdeec03dcc3033ad93b72196dda067e"
+ },
+ "questions": [
+  {
+   "id": "a1",
+   "set": "dev",
+   "kind": "incident_report"
+  },
+  {
+   "id": "a2",
+   "set": "dev",
+   "kind": "incident_report"
+  },
+  {
+   "id": "a7",
+   "set": "dev",
+   "kind": "procedure"
+  },
+  {
+   "id": "h8",
+   "set": "dev",
+   "kind": "procedure"
+  },
+  {
+   "id": "d1",
+   "set": "dev",
+   "kind": "procedure"
+  },
+  {
+   "id": "d2",
+   "set": "dev",
+   "kind": "procedure"
+  },
+  {
+   "id": "d3",
+   "set": "dev",
+   "kind": "procedure"
+  },
+  {
+   "id": "d4",
+   "set": "dev",
+   "kind": "procedure"
+  },
+  {
+   "id": "d5",
+   "set": "dev",
+   "kind": "not_available"
+  },
+  {
+   "id": "d6",
+   "set": "dev",
+   "kind": "procedure"
+  },
+  {
+   "id": "s21",
+   "set": "scenario_v2",
+   "kind": "incident_report"
+  },
+  {
+   "id": "s22",
+   "set": "scenario_v2",
+   "kind": "incident_report"
+  },
+  {
+   "id": "s23",
+   "set": "scenario_v2",
+   "kind": "incident_report"
+  },
+  {
+   "id": "s25",
+   "set": "scenario_v2",
+   "kind": "incident_report"
+  },
+  {
+   "id": "s33",
+   "set": "scenario_v2",
+   "kind": "procedure"
+  },
+  {
+   "id": "s34",
+   "set": "scenario_v2",
+   "kind": "procedure"
+  },
+  {
+   "id": "s35",
+   "set": "scenario_v2",
+   "kind": "procedure"
+  },
+  {
+   "id": "s36",
+   "set": "scenario_v2",
+   "kind": "procedure"
+  },
+  {
+   "id": "s37",
+   "set": "scenario_v2",
+   "kind": "procedure"
+  }
+ ]
+}
